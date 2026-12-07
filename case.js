@@ -16,11 +16,18 @@
 
   const curtain = $(".curtain");
 
+  // the same living lines as on the home hero, drawn over the title area
+  const lineCanvas = $(".cs-hero__lines");
+  const lines = lineCanvas && window.HeroLines
+    ? window.HeroLines(lineCanvas, $(".cs-hero"), { top: 30, span: 1060, alpha: 0.55 })
+    : null;
+
   if (!motion) {
     root.classList.remove("js-anim");
     curtain.classList.remove("is-active");
     document.querySelector(".veil").classList.remove("is-boot");
     $$("a[data-soon]").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+    if (lines) lines.startIntro();
     return;
   }
 
@@ -67,6 +74,8 @@
   /* ---------- smooth scroll ---------- */
   const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
+  // lines ripple a little more while the page is moving
+  if (lines) lenis.on("scroll", (l) => lines.setBoost(Math.min(2.5, Math.abs(l.velocity || 0) / 18)));
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
   lenis.stop();
@@ -182,6 +191,7 @@
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1200)]);
   fontsReady.then(() => {
     ScrollTrigger.refresh();
+    if (lines) lines.startIntro();
     gsap.timeline({ onComplete: () => lenis.start() })
       .to(veil, { autoAlpha: 0, duration: 0.8, ease: "power2.out" }, 0)
       .to("[data-intro]", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)

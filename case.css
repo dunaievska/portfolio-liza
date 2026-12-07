@@ -29,6 +29,7 @@ body.case { background: var(--bg); }
   opacity: 0.55;
   pointer-events: none;
 }
+canvas.cs-hero__wave { opacity: 0.75; }
 .cs-nav {
   position: relative;
   display: flex;
