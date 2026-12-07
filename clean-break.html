@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796686175">
-  <link rel="stylesheet" href="case.css?v=1796686175">
+  <link rel="stylesheet" href="styles.css?v=1796687043">
+  <link rel="stylesheet" href="case.css?v=1796687043">
 </head>
 <body class="case">
 
@@ -106,9 +106,12 @@
             <div data-fade><dt data-count="1">1</dt><dd>TAP TO THE AI COACH</dd></div>
           </dl>
         </div>
-        <figure class="cs-img cs-problem__img" data-img-reveal>
+        <figure class="cs-img cs-problem__img ob" data-ob>
           <img src="assets/clean-break/onboarding.webp" width="1492" height="1520" loading="lazy"
                alt="Onboarding in 3 calm steps: welcome, quit date and get ready screens">
+          <img class="ob__ph" style="--x:53;--y:281" src="assets/clean-break/layers/onb-1.webp" width="392" height="806" loading="lazy" alt="">
+          <img class="ob__ph" style="--x:275;--y:181" src="assets/clean-break/layers/onb-2.webp" width="392" height="806" loading="lazy" alt="">
+          <img class="ob__ph" style="--x:497;--y:281" src="assets/clean-break/layers/onb-3.webp" width="392" height="806" loading="lazy" alt="">
         </figure>
       </div>
     </section>
@@ -255,20 +258,88 @@
       <p class="cs-label" data-fade>( 08 )&nbsp; FINAL DESIGN</p>
       <h2 class="cs-title">FINAL DESIGN</h2>
       <p class="cs-text cs-intro" data-fade>A focus on data visualisation and 2D illustrations in a soft palette — helping users track progress, reduce anxiety and get emotional support throughout their quitting journey.</p>
-      <figure class="cs-img cs-round cs-mock" data-mock="stage">
-        <img src="assets/clean-break/final-hero.webp" width="2720" height="1800" loading="lazy" alt="Five Clean Break screens on iPhones over a deep green background">
+            <figure class="cs-round scene scene--hero" data-scene="stage" role="img" aria-label="Five Clean Break screens on iPhones over a deep green background, with progress cards: 4 days smoke-free, $377 saved, 54 cigarettes not smoked, 10% fewer cravings">
+        <div class="scene__in">
+          <i class="sc-glow" style="--x:680;--y:540;--w:1040;--h:640;background:radial-gradient(closest-side,rgba(143,240,214,.45),rgba(143,240,214,0))"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:1300;--o:.05"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:1000;--o:.06"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:720;--o:.08"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:460;--o:.1"></i>
+          <i class="sc-glow sc-floor" style="--x:680;--y:845;--w:980;--h:150;background:radial-gradient(closest-side,rgba(0,21,18,.55),rgba(0,21,18,0))"></i>
+          <div class="ly" data-depth="0.5"><div class="lm">
+            <div class="ph" style="--pw:230;--cx:250;--cy:480;transform:rotate(14deg)" data-rot="14">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-ai.webp" width="600" height="1299" loading="lazy" alt=""><i class="ph__glare"></i></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="0.5"><div class="lm">
+            <div class="ph" style="--pw:230;--cx:1110;--cy:480;transform:rotate(-14deg)" data-rot="-14">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-comm.webp" width="600" height="1299" loading="lazy" alt=""></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="0.8"><div class="lm">
+            <div class="ph" style="--pw:265;--cx:440;--cy:445;transform:rotate(7deg)" data-rot="7">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-crav.webp" width="600" height="1299" loading="lazy" alt=""></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="0.8"><div class="lm">
+            <div class="ph" style="--pw:265;--cx:920;--cy:445;transform:rotate(-7deg)" data-rot="-7">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-health.webp" width="600" height="1299" loading="lazy" alt=""></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="1.1"><div class="lm">
+            <div class="ph" style="--pw:315;--cx:680;--cy:430;transform:rotate(0deg)" data-rot="0">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-home.webp" width="600" height="1299" loading="lazy" alt=""><i class="ph__glare"></i></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="1.6"><div class="lm">
+            <div class="mc" style="--x:70;--y:120"><span class="mc__ic" style="background:#d8f1ea;color:#0f6e66">⏱</span><span class="mc__t"><b class="mc__v">4d 11h 56m</b><span>smoke-free and counting</span></span></div>
+          </div></div>
+          <div class="ly" data-depth="1.4"><div class="lm">
+            <div class="mc" style="--x:1050;--y:150"><span class="mc__ic" style="background:#fff1c9;color:#c48a00">$</span><span class="mc__t"><b class="mc__v">$377</b><span>saved so far</span></span></div>
+          </div></div>
+          <div class="ly" data-depth="1.8"><div class="lm">
+            <div class="mc" style="--x:1040;--y:640"><span class="mc__ic" style="background:#ffe0dc;color:#d9483b">✕</span><span class="mc__t"><b class="mc__v">54</b><span>cigarettes not smoked</span></span></div>
+          </div></div>
+          <div class="ly" data-depth="1.5"><div class="lm">
+            <div class="mc mc--dark" style="--x:60;--y:660"><span class="mc__ic" style="">↓</span><span class="mc__t"><b class="mc__v">−10%</b><span>cravings this week</span></span></div>
+          </div></div>
+        </div>
       </figure>
       <div class="cs-duo">
         <div>
-          <figure class="cs-img cs-round cs-mock" data-mock="duo">
-            <img src="assets/clean-break/ai-coach.webp" width="1340" height="1440" loading="lazy" alt="AI coach chat screen">
+          <figure class="cs-round scene scene--ai" data-scene="duo" role="img" aria-label="AI coach chat screen with a Quit Coach card and a start breathing button">
+            <div class="scene__in">
+              <i class="sc-glow" style="--x:335;--y:430;--w:560;--h:560;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))"></i>
+          <div class="ly" data-depth="1"><div class="lm">
+            <div class="ph" style="--pw:300;--cx:350;--cy:450;transform:rotate(6deg)" data-rot="6">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-ai.webp" width="600" height="1299" loading="lazy" alt=""><i class="ph__glare"></i></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="1.6"><div class="lm">
+            <div class="mc" style="--x:36;--y:70"><span class="mc__ic" style="background:#d8f1ea;color:#0f6e66">AI</span><span class="mc__t"><b class="mc__v mc__v--s">Quit Coach</b><span>“Cravings pass in 5–10 min. Let’s breathe.”</span></span></div>
+          </div></div>
+          <div class="ly" data-depth="1.9"><div class="lm"><div class="mpill" style="--x:420;--y:600">START BREATHING&nbsp; →</div></div></div>
+            </div>
           </figure>
           <h3 class="cs-sub" data-fade>AI COACH — HELP IN THE MOMENT OF CRAVING</h3>
           <p class="cs-text" data-fade>Breathing exercises, distraction ideas and support — one tap away.</p>
         </div>
         <div>
-          <figure class="cs-img cs-round cs-mock" data-mock="duo">
-            <img src="assets/clean-break/health.webp" width="1340" height="1440" loading="lazy" alt="Health recovery screen">
+          <figure class="cs-round scene scene--health" data-scene="duo" role="img" aria-label="Health recovery screen with cards: 86% lungs cleansing, 90% energy level">
+            <div class="scene__in">
+              <i class="sc-glow" style="--x:335;--y:430;--w:740;--h:740;background:radial-gradient(closest-side,rgba(127,227,207,.35),rgba(127,227,207,0))"></i>
+          <div class="ly" data-depth="1"><div class="lm">
+            <div class="ph" style="--pw:300;--cx:320;--cy:460;transform:rotate(-6deg)" data-rot="-6">
+              <div class="ph__body"><img src="assets/clean-break/layers/screen-health.webp" width="600" height="1299" loading="lazy" alt=""></div>
+            </div>
+          </div></div>
+          <div class="ly" data-depth="1.6"><div class="lm">
+            <div class="mc" style="--x:400;--y:110"><span class="mc__ic" style="background:#ffe0dc;color:#d9483b">♥</span><span class="mc__t"><b class="mc__v">86%</b><span>lungs cleansing</span></span></div>
+          </div></div>
+          <div class="ly" data-depth="1.8"><div class="lm">
+            <div class="mc mc--dark" style="--x:40;--y:560"><span class="mc__ic" style="">↑</span><span class="mc__t"><b class="mc__v">90%</b><span>energy level</span></span></div>
+          </div></div>
+            </div>
           </figure>
           <h3 class="cs-sub" data-fade>HEALTH RECOVERY — PROGRESS YOU CAN SEE</h3>
           <p class="cs-text" data-fade>A body-renewal timeline that turns every smoke-free hour into a visible win.</p>
@@ -351,6 +422,6 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="case.js?v=1796686175"></script>
+  <script src="case.js?v=1796687043"></script>
 </body>
 </html>

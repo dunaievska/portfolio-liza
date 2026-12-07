@@ -209,32 +209,157 @@
       .from(img, { scale: 1.15, duration: 1.8 }, 0);
   });
 
-  /* ---------- final design: mockups with depth ---------- */
-  // the big stage grows out of a rounded card while you scroll to it
-  $$('[data-mock="stage"]').forEach((fig) => {
-    const img = $("img", fig);
-    gsap.timeline({ scrollTrigger: { trigger: fig, start: "top bottom", end: "top 20%", scrub: 0.8 } })
-      .fromTo(fig, { scale: 0.78, y: 120, borderRadius: 80 }, { scale: 1, y: 0, borderRadius: 20, ease: "none" }, 0)
-      .fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none" }, 0);
-  });
+  /* ---------- onboarding: each step is its own phone, it lifts under the cursor ---------- */
+  $$("[data-ob]").forEach((fig) => {
+    const phones = $$(".ob__ph", fig);
+    const rest = "drop-shadow(0px 0px 0px rgba(10,60,52,0)) brightness(1)";
+    gsap.set(phones, { filter: rest });
+    gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 85%" } })
+      .fromTo(fig, { clipPath: "inset(100% 0% 0% 0% round 20px)" }, { clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.4, ease: "expo.inOut" })
+      // a quiet hint that the steps are alive: 01, 02, 03 rise one after another
+      .add(phones.map((p, i) => gsap.timeline({ delay: i * 0.22 })
+        .to(p, { scale: 1.07, y: -10, duration: 0.5, ease: "power2.out" })
+        .to(p, { scale: 1, y: 0, duration: 0.8, ease: "power2.inOut" })), "-=0.2");
 
-  // the two phones rise in 3D, one after the other, then drift apart a little
-  const duo = $$('[data-mock="duo"]');
-  if (duo.length) {
-    gsap.set(duo, { transformPerspective: 1400, transformOrigin: "50% 100%" });
-    gsap.from(duo, {
-      y: 220, rotationX: 28, scale: 0.9, autoAlpha: 0, stagger: 0.18, duration: 1.6, ease: "expo.out",
-      scrollTrigger: { trigger: duo[0], start: "top 88%" },
-    });
-    duo.forEach((fig, i) => {
-      gsap.from($("img", fig), { scale: 1.35, duration: 2, ease: "expo.out", delay: i * 0.18, clearProps: "transform",
-        scrollTrigger: { trigger: duo[0], start: "top 88%" } });
-      gsap.fromTo(fig, { yPercent: i ? 8 : 0 }, {
-        yPercent: i ? -4 : 4, ease: "none",
-        scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: 1 },
+    const lift = (on) => {
+      phones.forEach((p) => {
+        const me = p === on;
+        gsap.set(p, { zIndex: me ? 3 : on ? 1 : "" });
+        gsap.to(p, {
+          scale: me ? 1.16 : 1, y: me ? -12 : 0,
+          filter: me ? "drop-shadow(0px 30px 36px rgba(10,60,52,0.38)) brightness(1)"
+            : on ? "drop-shadow(0px 0px 0px rgba(10,60,52,0)) brightness(0.9)" : rest,
+          duration: me ? 0.7 : 0.6, ease: me ? "expo.out" : "power3.out", overwrite: "auto",
+        });
+      });
+    };
+    phones.forEach((p) => {
+      p.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && lift(p));
+      // on touch a tap toggles the step
+      p.addEventListener("click", () => {
+        if (finePointer) return;
+        const on = !p.dataset.on;
+        phones.forEach((q) => (q.dataset.on = ""));
+        if (on) p.dataset.on = "1";
+        lift(on ? p : null);
       });
     });
-  }
+    fig.addEventListener("pointerleave", () => { lift(null); phones.forEach((q) => (q.dataset.on = "")); });
+  });
+
+  /* ---------- final design: layered scenes with depth ----------
+     Each phone and card sits in three nested layers:
+     .ly follows the scroll (parallax by depth), .lm follows the mouse,
+     the item itself plays its entrance, then floats gently. */
+  const num = (el, name) => parseFloat(el.style.getPropertyValue(name)) || 0;
+
+  $$("[data-scene]").forEach((fig, n) => {
+    const stage = fig.dataset.scene === "stage";
+    const fw = stage ? 1360 : 670;
+    const k = () => fig.offsetWidth / fw;
+    const layers = $$(".ly", fig);
+    const phones = $$(".ph", fig);
+    const items = $$(".mc, .mpill", fig);
+    const rings = $$(".sc-ring", fig);
+    const glows = $$(".sc-glow", fig);
+    const centre = stage ? 680 : 335;
+
+    // the whole stage opens out of a smaller rounded card as it scrolls in
+    if (stage) {
+      gsap.fromTo(fig, { scale: 0.86, borderRadius: 64 }, {
+        scale: 1, borderRadius: 20, ease: "none",
+        scrollTrigger: { trigger: fig, start: "top bottom", end: "top 25%", scrub: 0.8 },
+      });
+    }
+
+    // entrance
+    gsap.set(phones, { transformPerspective: 1400 });
+    const floats = [];
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: "expo.out" },
+      onComplete: () => {
+        // idle life: cards bob on their own rhythm, phones breathe slower
+        items.forEach((el, i) => floats.push(gsap.to(el, {
+          y: () => -(7 + (i % 3) * 3) * k(), duration: 2.2 + i * 0.37, ease: "sine.inOut", yoyo: true, repeat: -1,
+        })));
+        phones.forEach((el, i) => floats.push(gsap.to(el, {
+          y: () => -5 * k(), duration: 3.2 + i * 0.45, ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * 0.2,
+        })));
+      },
+    });
+    tl.from(glows, { autoAlpha: 0, scale: 0.6, duration: 2.2, stagger: 0.1 }, 0)
+      .from(rings, { autoAlpha: 0, scale: 0.7, duration: 2.2, stagger: 0.08 }, 0);
+
+    if (stage) {
+      // the centre phone rises first, the others fan out from behind it
+      const order = [phones[4], [phones[2], phones[3]], [phones[0], phones[1]]];
+      tl.from(order[0], { y: () => 260 * k(), scale: 0.9, autoAlpha: 0, duration: 1.6 }, 0.1);
+      order.slice(1).forEach((pair, step) => {
+        tl.from(pair, {
+          x: (i, el) => (centre - num(el, "--cx")) * k() * 0.92,
+          y: () => 70 * k(),
+          rotation: 0, scale: 0.82, autoAlpha: 0, duration: 1.7, ease: "expo.out",
+        }, 0.45 + step * 0.22);
+      });
+    } else {
+      // one phone swings up in 3D from below the frame
+      tl.from(phones, {
+        y: () => 320 * k(), rotationX: 32, rotation: 0, scale: 0.88, autoAlpha: 0,
+        transformOrigin: "50% 100%", duration: 1.8,
+      }, 0.1);
+    }
+    tl.from(items, {
+      autoAlpha: 0, scale: 0.55, y: () => 40 * k(), duration: 1.1, ease: "back.out(1.7)", stagger: 0.12,
+    }, stage ? 1 : 0.7);
+
+    ScrollTrigger.create({ trigger: fig, start: "top 78%", once: true, onEnter: () => tl.delay(stage ? 0 : (n % 2) * 0.15).play() });
+    // nothing loops while the scene is off screen
+    ScrollTrigger.create({
+      trigger: fig, start: "top bottom", end: "bottom top",
+      onToggle: (s) => floats.forEach((t) => (s.isActive ? t.resume() : t.pause())),
+    });
+
+    // scroll parallax: deeper layers travel further
+    layers.forEach((ly) => {
+      const d = parseFloat(ly.dataset.depth) || 1;
+      gsap.fromTo(ly, { y: () => d * 34 * k() }, {
+        y: () => -d * 34 * k(), ease: "none",
+        scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true },
+      });
+    });
+
+    if (!finePointer) return;
+
+    // mouse parallax + hover lift
+    const moves = layers.map((ly) => {
+      const lm = $(".lm", ly);
+      const d = parseFloat(ly.dataset.depth) || 1;
+      return { d, x: gsap.quickTo(lm, "x", { duration: 1.1, ease: "power3" }), y: gsap.quickTo(lm, "y", { duration: 1.1, ease: "power3" }) };
+    });
+    fig.addEventListener("pointermove", (e) => {
+      const r = fig.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      moves.forEach((m) => { m.x(nx * m.d * 30 * k()); m.y(ny * m.d * 22 * k()); });
+    });
+    fig.addEventListener("pointerleave", () => moves.forEach((m) => { m.x(0); m.y(0); }));
+
+    layers.forEach((ly) => {
+      const lm = $(".lm", ly);
+      const hit = $(".ph, .mc, .mpill", ly);
+      const isPhone = hit.classList.contains("ph");
+      const base = isPhone ? "" : 6; // cards always float above the phones
+      gsap.set(ly, { zIndex: base });
+      hit.addEventListener("pointerenter", () => {
+        gsap.set(ly, { zIndex: isPhone ? 5 : 7 });
+        gsap.to(lm, { scale: isPhone ? 1.07 : 1.1, duration: 0.8, ease: "expo.out", overwrite: "auto" });
+      });
+      hit.addEventListener("pointerleave", () => {
+        gsap.to(lm, { scale: 1, duration: 0.7, ease: "power3.out", overwrite: "auto", onComplete: () => gsap.set(ly, { zIndex: base }) });
+      });
+    });
+  });
 
   // wide boards open from the centre like a window, the picture settles inside
   $$('[data-mock="wide"]').forEach((fig) => {
