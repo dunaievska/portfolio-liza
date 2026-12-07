@@ -418,7 +418,26 @@
       .to(".loader__bar span", { scaleX: 1, duration: 1.9, ease: "power3.inOut" }, 0.1)
   );
 
-  Promise.all([fontsReady, countDone]).then(async () => {
+  // returning from a case study: skip the counter, lift the curtain straight away
+  const returning = sessionStorage.getItem("ld-seen") === "1";
+  sessionStorage.setItem("ld-seen", "1");
+  const ready = returning ? fontsReady.then(() => {
+    gsap.killTweensOf(counter);
+    gsap.set(".loader", { autoAlpha: 0 });
+    $(".loader").style.animation = "none";
+    return "skip";
+  }) : Promise.all([fontsReady, countDone]);
+
+  ready.then(async (mode) => {
+    if (mode === "skip") {
+      setCovered();
+      ScrollTrigger.refresh();
+      const target = location.hash && $(location.hash);
+      if (target) lenis.scrollTo(target, { immediate: true, force: true });
+      coverOut();
+      heroIntro();
+      return;
+    }
     $(".loader").style.animation = "none";
     await new Promise((res) =>
       gsap.timeline({ onComplete: res })
