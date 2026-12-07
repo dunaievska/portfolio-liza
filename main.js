@@ -587,36 +587,12 @@
   });
 
   /* ------------------------------------------------------------------
-   * Expertise: cards rise in 3D, tilt toward the cursor, fill from entry point
+   * Expertise: cards rise in when scrolled into view (information only, no hover)
    * ------------------------------------------------------------------ */
   gsap.from(".xcard", {
     y: 120, rotationX: -28, autoAlpha: 0, transformOrigin: "50% 0%",
     stagger: 0.12, duration: 1.4,
     scrollTrigger: { trigger: ".expertise__grid", start: "top 85%" },
-  });
-  $$("[data-tilt]").forEach((card) => {
-    const rx = gsap.quickTo(card, "rotationX", { duration: 0.6, ease: "power3" });
-    const ry = gsap.quickTo(card, "rotationY", { duration: 0.6, ease: "power3" });
-    card.addEventListener("pointerenter", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-      card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-    });
-    card.addEventListener("pointermove", (e) => {
-      if (!finePointer) return;
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      rx(-py * 10);
-      ry(px * 12);
-    });
-    card.addEventListener("pointerleave", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-      card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-      rx(0);
-      ry(0);
-    });
   });
 
   /* ------------------------------------------------------------------
@@ -691,8 +667,8 @@
     const cursor = $(".cursor");
     const view = $(".cursor__view");
     const dot = $(".cursor__dot");
-    const cx = gsap.quickTo(cursor, "x", { duration: 0.45, ease: "power3" });
-    const cy = gsap.quickTo(cursor, "y", { duration: 0.45, ease: "power3" });
+    const cx = gsap.quickTo(cursor, "x", { duration: 0.2, ease: "power3" });
+    const cy = gsap.quickTo(cursor, "y", { duration: 0.2, ease: "power3" });
     let mode = "";
     window.addEventListener("pointermove", (e) => {
       cx(e.clientX);
@@ -701,7 +677,7 @@
       if (m === mode) return;
       mode = m;
       gsap.to(view, { scale: m === "view" ? 1 : 0, duration: 0.5, ease: m === "view" ? "back.out(1.6)" : "power3.out" });
-      gsap.to(dot, { scale: m === "link" ? 3.2 : m === "view" ? 0 : 1, duration: 0.45, ease: "power3.out" });
+      gsap.to(dot, { scale: m === "link" ? 2.4 : m === "view" ? 0 : 1, duration: 0.45, ease: "power3.out" });
     });
     document.addEventListener("mouseleave", () => gsap.to(cursor, { autoAlpha: 0, duration: 0.3 }));
     document.addEventListener("mouseenter", () => gsap.to(cursor, { autoAlpha: 1, duration: 0.3 }));
