@@ -491,6 +491,10 @@
       .from(img, { scale: 1.25, duration: 1.9 }, 0);
   });
 
+  // about photo: tap toggles the big view on touch screens
+  const aboutFig = $(".about__photo");
+  if (aboutFig) aboutFig.addEventListener("click", () => aboutFig.classList.toggle("is-big"));
+
   /* ------------------------------------------------------------------
    * Works: image reveals + hover zoom
    * ------------------------------------------------------------------ */
@@ -513,13 +517,6 @@
     media.addEventListener("mouseleave", () => gsap.to(img, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
   });
 
-  // about photo: same gentle zoom on hover
-  const aboutFig = $(".about__photo");
-  if (aboutFig) {
-    const aImg = $("img", aboutFig);
-    aboutFig.addEventListener("mouseenter", () => gsap.to(aImg, { scale: 1.06, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
-    aboutFig.addEventListener("mouseleave", () => gsap.to(aImg, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
-  }
 
   // services: lines drift in opposite directions while scrolling
   $$("[data-drift]").forEach((li) => {
