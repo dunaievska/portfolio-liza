@@ -9,19 +9,21 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796685514">
-  <link rel="stylesheet" href="case.css?v=1796685514">
+  <link rel="stylesheet" href="styles.css?v=1796686175">
+  <link rel="stylesheet" href="case.css?v=1796686175">
 </head>
 <body class="case">
 
   <!-- Page-transition curtain: the page opens covered, then the curtain lifts -->
-  <div class="curtain is-active is-boot" aria-hidden="true">
+  <div class="curtain" aria-hidden="true">
     <svg class="curtain__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path class="curtain__back" d="M0 0 L100 0 L100 100 L0 100 Z"></path>
-      <path class="curtain__front" d="M0 0 L100 0 L100 100 L0 100 Z"></path>
+      <path class="curtain__back" d=""></path>
+      <path class="curtain__front" d=""></path>
     </svg>
     <div class="curtain__label"><span class="curtain__title"></span><small class="curtain__sub"></small></div>
   </div>
+
+  <div class="veil is-boot" aria-hidden="true"></div>
 
   <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__view">VIEW</span></div>
 
@@ -53,7 +55,7 @@
         <span>( CASE 01 )</span>
         <span>UX/UI DESIGN · IOS APP · 2026</span>
       </div>
-      <h1 class="cs-hero__title" data-intro-split>CLEAN BREAK</h1>
+      <h1 class="cs-hero__title">CLEAN BREAK</h1>
 
       <div class="cs-hero__card" data-intro-card>
         <img class="cs-hero__visual" src="assets/clean-break/hero-visual.webp" width="2720" height="1720"
@@ -90,7 +92,7 @@
     <section class="cs cs--light" id="problem">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>THE PROBLEM</span></div>
       <p class="cs-label" data-fade>( 01 )&nbsp; THE PROBLEM</p>
-      <h2 class="cs-title" data-split>QUITTING FEELS<br>OVERWHELMING</h2>
+      <h2 class="cs-title">QUITTING FEELS<br>OVERWHELMING</h2>
       <div class="cs-problem">
         <div class="cs-problem__text">
           <p class="cs-text" data-fade>Most smokers relapse within the first 7 days because of stress and habits. Clean Break offers a calm, supportive space to track progress, build new routines and stay motivated — without pressure or judgment.</p>
@@ -115,7 +117,7 @@
     <section class="cs cs--dark" id="role">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>MY ROLE</span></div>
       <p class="cs-label" data-fade>( 02 )&nbsp; MY ROLE</p>
-      <h2 class="cs-title" data-split>MY ROLE</h2>
+      <h2 class="cs-title">MY ROLE</h2>
       <div class="cs-role">
         <article class="cs-role__card" data-fade>
           <h3>PRODUCT DESIGNER</h3>
@@ -152,7 +154,7 @@
       <div class="cs-head">
         <div>
           <p class="cs-label" data-fade>( 03 )&nbsp; RESEARCH</p>
-          <h2 class="cs-title" data-split>RESEARCH</h2>
+          <h2 class="cs-title">RESEARCH</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>A review of 4 smoking-cessation apps, a mind map of desired features and a journey map of quitting. The opportunity: an AI chat with deep context that competitors lack.</p>
       </div>
@@ -169,7 +171,7 @@
       <div class="cs-head">
         <div>
           <p class="cs-label" data-fade>( 04 )&nbsp; USER PERSONA</p>
-          <h2 class="cs-title" data-split>USER<br>PERSONA</h2>
+          <h2 class="cs-title">USER<br>PERSONA</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>Two key segments — a lawyer and a restaurateur — share the need for structure, measurable progress and fast support. Their pain points (fear of relapse, lack of time, privacy and the need for instant help in critical moments) shaped the key UX scenarios: simple onboarding, quick trackers and an embedded AI assistant.</p>
       </div>
@@ -186,7 +188,7 @@
       <div class="cs-head">
         <div>
           <p class="cs-label" data-fade>( 05 )&nbsp; USER FLOW</p>
-          <h2 class="cs-title" data-split>USER<br>FLOW</h2>
+          <h2 class="cs-title">USER<br>FLOW</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>A clear 4-step path: goal setting (onboarding), self-monitoring (health and progress tracking), gamified engagement (daily and weekly challenges) and instant crisis support (AI chat). The flow removes friction, keeps motivation through micro-achievements and gives real-time coping tools — with full privacy transparency.</p>
       </div>
@@ -201,7 +203,7 @@
     <section class="cs cs--light" id="lofi">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>LO-FI PROTOTYPING</span></div>
       <p class="cs-label" data-fade>( 06 )&nbsp; LO-FI PROTOTYPING</p>
-      <h2 class="cs-title" data-split>LO-FI PROTOTYPING</h2>
+      <h2 class="cs-title">LO-FI PROTOTYPING</h2>
       <p class="cs-text cs-intro" data-fade>Wireframes of the key flows to check the structure and navigation before visual design.</p>
       <figure class="cs-img cs-scroll" data-img-reveal>
         <img src="assets/clean-break/wireframes.webp" width="2720" height="1705" loading="lazy"
@@ -219,7 +221,7 @@
     <section class="cs cs--dark" id="before-after">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>BEFORE &amp; AFTER</span></div>
       <p class="cs-label" data-fade>( 07 )&nbsp; BEFORE &amp; AFTER</p>
-      <h2 class="cs-title" data-split>BEFORE &amp; AFTER</h2>
+      <h2 class="cs-title">BEFORE &amp; AFTER</h2>
       <div class="cs-ba">
         <div>
           <p class="cs-small" data-fade>( COMPETITOR BENCHMARK )</p>
@@ -251,35 +253,35 @@
     <section class="cs cs--light" id="final">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>FINAL DESIGN</span></div>
       <p class="cs-label" data-fade>( 08 )&nbsp; FINAL DESIGN</p>
-      <h2 class="cs-title" data-split>FINAL DESIGN</h2>
+      <h2 class="cs-title">FINAL DESIGN</h2>
       <p class="cs-text cs-intro" data-fade>A focus on data visualisation and 2D illustrations in a soft palette — helping users track progress, reduce anxiety and get emotional support throughout their quitting journey.</p>
-      <figure class="cs-img cs-round" data-img-reveal>
+      <figure class="cs-img cs-round cs-mock" data-mock="stage">
         <img src="assets/clean-break/final-hero.webp" width="2720" height="1800" loading="lazy" alt="Five Clean Break screens on iPhones over a deep green background">
       </figure>
       <div class="cs-duo">
         <div>
-          <figure class="cs-img cs-round" data-img-reveal>
+          <figure class="cs-img cs-round cs-mock" data-mock="duo">
             <img src="assets/clean-break/ai-coach.webp" width="1340" height="1440" loading="lazy" alt="AI coach chat screen">
           </figure>
           <h3 class="cs-sub" data-fade>AI COACH — HELP IN THE MOMENT OF CRAVING</h3>
           <p class="cs-text" data-fade>Breathing exercises, distraction ideas and support — one tap away.</p>
         </div>
         <div>
-          <figure class="cs-img cs-round" data-img-reveal>
+          <figure class="cs-img cs-round cs-mock" data-mock="duo">
             <img src="assets/clean-break/health.webp" width="1340" height="1440" loading="lazy" alt="Health recovery screen">
           </figure>
           <h3 class="cs-sub" data-fade>HEALTH RECOVERY — PROGRESS YOU CAN SEE</h3>
           <p class="cs-text" data-fade>A body-renewal timeline that turns every smoke-free hour into a visible win.</p>
         </div>
       </div>
-      <figure class="cs-img cs-gap" data-img-reveal>
+      <figure class="cs-img cs-gap cs-mock" data-mock="wide">
         <img src="assets/clean-break/key-flows.webp" width="2840" height="4424" loading="lazy"
              alt="Key flows from first launch to a smoke-free day: onboarding, craving and AI coach, health and progress, community and mood">
       </figure>
-      <figure class="cs-img cs-gap" data-img-reveal>
+      <figure class="cs-img cs-gap cs-mock" data-mock="wide">
         <img src="assets/clean-break/app-store.webp" width="2720" height="1940" loading="lazy" alt="App Store screenshots: ready for the store">
       </figure>
-      <figure class="cs-img cs-gap" data-img-reveal>
+      <figure class="cs-img cs-gap cs-mock" data-mock="wide">
         <img src="assets/clean-break/beyond.webp" width="2720" height="1684" loading="lazy" alt="Beyond the app: lock screen, widgets and notifications">
       </figure>
     </section>
@@ -288,7 +290,7 @@
     <section class="cs cs--dark cs-quote">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>USER FEEDBACK</span></div>
       <p class="cs-quote__label" data-fade>( USER FEEDBACK )</p>
-      <blockquote class="cs-quote__text" data-split>“CALM AND<br>MOTIVATING”</blockquote>
+      <blockquote class="cs-quote__text">“CALM AND<br>MOTIVATING”</blockquote>
       <p class="cs-quote__by" data-fade>— how users described the interface in testing</p>
     </section>
 
@@ -296,7 +298,7 @@
     <section class="cs cs--blue" id="conclusion">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>CONCLUSION</span></div>
       <p class="cs-label" data-fade>( 09 )&nbsp; CONCLUSION</p>
-      <h2 class="cs-title" data-split>CONCLUSION</h2>
+      <h2 class="cs-title">CONCLUSION</h2>
       <dl class="cs-stats">
         <div data-fade><dt data-count="5">5</dt><dd>INTERVIEWS</dd></div>
         <div data-fade><dt data-count="4">4</dt><dd>COMPETITOR APPS</dd></div>
@@ -337,7 +339,7 @@
         </figure>
       </div>
       <hr class="rule rule--light" data-rule>
-      <p class="footer__talk" data-split>LET’S TALK</p>
+      <p class="footer__talk">LET’S TALK</p>
       <div class="footer__bottom">
         <span>LIZA DUNAIEVSKA</span>
         <span class="footer__year">© 2026</span>
@@ -349,6 +351,6 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="case.js?v=1796685514"></script>
+  <script src="case.js?v=1796686175"></script>
 </body>
 </html>

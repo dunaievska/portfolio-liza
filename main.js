@@ -350,6 +350,20 @@
     gsap.to(cSub, { autoAlpha: 0, duration: 0.3 });
   };
 
+  // going to another page (a case study): a soft fade, no curtain, no caption
+  const veil = document.createElement("div");
+  veil.className = "veil";
+  document.body.appendChild(veil);
+  function leaveTo(href) {
+    if (busy) return;
+    busy = true;
+    lenis.stop();
+    gsap.to(veil, { autoAlpha: 1, duration: 0.55, ease: "power2.inOut", onComplete: () => (window.location.href = href) });
+  }
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) { gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
+  });
+
   let busy = false;
   async function transition(title, sub, action) {
     if (busy) return;
@@ -380,8 +394,8 @@
       transition(link.dataset.label, "CASE STUDY COMING SOON");
       return;
     }
+    if (!href.startsWith("#")) { leaveTo(href); return; }
     transition(link.dataset.label, "", () => {
-      if (!href.startsWith("#")) { window.location.href = href; return false; }
       lenis.scrollTo(href === "#top" ? 0 : href, { immediate: true, force: true });
       history.replaceState(null, "", href);
     });
@@ -421,6 +435,10 @@
   // returning from a case study: skip the counter, lift the curtain straight away
   const returning = sessionStorage.getItem("ld-seen") === "1";
   sessionStorage.setItem("ld-seen", "1");
+  if (returning) {
+    gsap.set(veil, { autoAlpha: 1 });
+    gsap.set(".loader", { autoAlpha: 0 });
+  }
   const ready = returning ? fontsReady.then(() => {
     gsap.killTweensOf(counter);
     gsap.set(".loader", { autoAlpha: 0 });
@@ -430,11 +448,11 @@
 
   ready.then(async (mode) => {
     if (mode === "skip") {
-      setCovered();
+      gsap.set(veil, { autoAlpha: 1 });
       ScrollTrigger.refresh();
       const target = location.hash && $(location.hash);
       if (target) lenis.scrollTo(target, { immediate: true, force: true });
-      coverOut();
+      gsap.to(veil, { autoAlpha: 0, duration: 0.7, ease: "power2.out" });
       heroIntro();
       return;
     }

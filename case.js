@@ -18,7 +18,8 @@
 
   if (!motion) {
     root.classList.remove("js-anim");
-    curtain.classList.remove("is-active", "is-boot");
+    curtain.classList.remove("is-active");
+    document.querySelector(".veil").classList.remove("is-boot");
     $$("a[data-soon]").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
     return;
   }
@@ -156,53 +157,40 @@
       transition(link.dataset.label, "CASE STUDY COMING SOON");
       return;
     }
-    transition(link.dataset.label, "", () => {
-      window.location.href = href;
-      return false;
-    });
+    leaveTo(href);
   });
+
+  const veil = $(".veil");
+  function leaveTo(href) {
+    if (busy) return;
+    busy = true;
+    lenis.stop();
+    gsap.to(veil, { autoAlpha: 1, duration: 0.55, ease: "power2.inOut", onComplete: () => (window.location.href = href) });
+  }
 
   // coming back with the browser's back button: never stay covered
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) { curtain.classList.remove("is-active"); busy = false; lenis.start(); }
+    if (e.persisted) { curtain.classList.remove("is-active"); gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
   });
 
-  /* ---------- entrance: curtain lifts, hero assembles ---------- */
-  const heroTitle = splitChars($(".cs-hero__title"));
-  gsap.set(heroTitle, { yPercent: 115, rotate: 7, transformOrigin: "0% 100%" });
-  gsap.set(".cs-nav a", { yPercent: -120, autoAlpha: 0 });
-  gsap.set("[data-intro]", { autoAlpha: 0, y: 30 });
-  gsap.set("[data-intro-card]", { clipPath: "inset(100% 0% 0% 0%)" });
-  gsap.set(".cs-hero__copy > *", { autoAlpha: 0, y: 40 });
-
-  curtain.classList.remove("is-boot");
-  const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1500)]);
-  (async () => {
-    paint();
-    labelIn("Clean Break", "CASE STUDY 01");
-    await Promise.all([fontsReady, wait(1100)]);
-    labelOut();
-    await wait(200);
+  /* ---------- entrance: a soft fade, then the project info settles in ---------- */
+  gsap.set("[data-intro]", { autoAlpha: 0, y: 24 });
+  gsap.set("[data-intro-card]", { autoAlpha: 0, y: 60 });
+  gsap.set(".cs-hero__copy > *", { autoAlpha: 0, y: 30 });
+  gsap.set(veil, { autoAlpha: 1 });
+  veil.classList.remove("is-boot");
+  const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1200)]);
+  fontsReady.then(() => {
     ScrollTrigger.refresh();
-    coverOut();
-    gsap.timeline({ delay: 0.3, onComplete: () => lenis.start() })
-      .to(heroTitle, { yPercent: 0, rotate: 0, stagger: 0.04, duration: 1.4 }, 0)
-      .to(".cs-nav a", { yPercent: 0, autoAlpha: 1, stagger: 0.07, duration: 1 }, 0.2)
-      .to("[data-intro]", { autoAlpha: 1, y: 0, duration: 1 }, 0.35)
-      .to("[data-intro-card]", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" }, 0.45)
-      .from(".cs-hero__visual", { scale: 1.2, duration: 2 }, 0.45)
-      .to(".cs-hero__copy > *", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 1.1 }, 1.1);
-  })();
+    gsap.timeline({ onComplete: () => lenis.start() })
+      .to(veil, { autoAlpha: 0, duration: 0.8, ease: "power2.out" }, 0)
+      .to("[data-intro]", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)
+      .to("[data-intro-card]", { autoAlpha: 1, y: 0, duration: 1.3 }, 0.3)
+      .from(".cs-hero__visual", { scale: 1.08, duration: 1.8 }, 0.3)
+      .to(".cs-hero__copy > *", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 1 }, 0.6);
+  });
 
   /* ---------- scroll reveals ---------- */
-  $$("[data-split]").forEach((el) => {
-    const chars = splitChars(el);
-    gsap.from(chars, {
-      yPercent: 115, rotate: 6, transformOrigin: "0% 100%", stagger: 0.025, duration: 1.2,
-      scrollTrigger: { trigger: el, start: "top 88%" },
-    });
-  });
-
   gsap.set("[data-fade]", { autoAlpha: 0, y: 40 });
   ScrollTrigger.batch("[data-fade]", {
     start: "top 92%",
@@ -219,6 +207,41 @@
     gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 88%" } })
       .fromTo(fig, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" })
       .from(img, { scale: 1.15, duration: 1.8 }, 0);
+  });
+
+  /* ---------- final design: mockups with depth ---------- */
+  // the big stage grows out of a rounded card while you scroll to it
+  $$('[data-mock="stage"]').forEach((fig) => {
+    const img = $("img", fig);
+    gsap.timeline({ scrollTrigger: { trigger: fig, start: "top bottom", end: "top 20%", scrub: 0.8 } })
+      .fromTo(fig, { scale: 0.78, y: 120, borderRadius: 80 }, { scale: 1, y: 0, borderRadius: 20, ease: "none" }, 0)
+      .fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none" }, 0);
+  });
+
+  // the two phones rise in 3D, one after the other, then drift apart a little
+  const duo = $$('[data-mock="duo"]');
+  if (duo.length) {
+    gsap.set(duo, { transformPerspective: 1400, transformOrigin: "50% 100%" });
+    gsap.from(duo, {
+      y: 220, rotationX: 28, scale: 0.9, autoAlpha: 0, stagger: 0.18, duration: 1.6, ease: "expo.out",
+      scrollTrigger: { trigger: duo[0], start: "top 88%" },
+    });
+    duo.forEach((fig, i) => {
+      gsap.from($("img", fig), { scale: 1.35, duration: 2, ease: "expo.out", delay: i * 0.18, clearProps: "transform",
+        scrollTrigger: { trigger: duo[0], start: "top 88%" } });
+      gsap.fromTo(fig, { yPercent: i ? 8 : 0 }, {
+        yPercent: i ? -4 : 4, ease: "none",
+        scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: 1 },
+      });
+    });
+  }
+
+  // wide boards open from the centre like a window, the picture settles inside
+  $$('[data-mock="wide"]').forEach((fig) => {
+    const img = $("img", fig);
+    gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 95%", end: "top 35%", scrub: 0.8 } })
+      .fromTo(fig, { clipPath: "inset(10% 14% 10% 14% round 48px)" }, { clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "none" }, 0)
+      .fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none" }, 0);
   });
 
   $$("[data-count]").forEach((el) => {
