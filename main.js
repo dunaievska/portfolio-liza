@@ -100,7 +100,7 @@
 
     function resize() {
       const r = hero.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = r.width; h = r.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -224,16 +224,24 @@
     });
     hero.addEventListener("pointerleave", () => (mouse.tpower = 0));
 
+    // drawn only while the hero is actually on screen (not covered by later sections)
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       visible ? play() : pause();
     }).observe(hero);
+    let covered = false;
     document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
     window.addEventListener("resize", resize);
     resize();
 
     return {
       setBoost(v) { boostT = v; },
+      setCovered(c) {
+        if (c === covered) return;
+        covered = c;
+        visible = !c;
+        c ? pause() : play();
+      },
       startIntro() {
         introStart = performance.now();
         if (reduceMotion) draw(introStart);
@@ -267,7 +275,9 @@
   gsap.defaults({ ease: "expo.out", duration: 1.2 });
 
   // ---------- smooth scroll ----------
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+  gsap.config({ force3D: true });
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -438,15 +448,14 @@
   }
 
   /* ------------------------------------------------------------------
-   * Hero: pinned, the works section slides over it
+   * Hero: sticky, the works section slides over it
    * ------------------------------------------------------------------ */
   const hero = $(".hero");
-  ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", pin: true, pinSpacing: false });
-  gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } })
-    .to(".hero__inner", { scale: 0.88, borderRadius: 32, ease: "none" }, 0)
-    .to(".hero__ux", { xPercent: -18, ease: "none" }, 0)
-    .to(".hero__designer", { xPercent: 14, ease: "none" }, 0)
-    .to(".hero__name", { yPercent: -60, ease: "none" }, 0);
+  // the hero is position: sticky in CSS; the works section slides over it
+  ScrollTrigger.create({
+    trigger: ".works", start: "top top", end: "max",
+    onToggle: (self) => lines.setCovered(self.isActive),
+  });
 
   /* ------------------------------------------------------------------
    * Generic reveals
@@ -479,17 +488,11 @@
     const img = $("img", fig);
     gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 85%" } })
       .fromTo(fig, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" })
-      .from(img, { scale: 1.4, duration: 1.9 }, 0);
-    if (fig.classList.contains("about__photo")) {
-      gsap.fromTo(img, { yPercent: -8 }, {
-        yPercent: -14, ease: "none",
-        scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true },
-      });
-    }
+      .from(img, { scale: 1.25, duration: 1.9 }, 0);
   });
 
   /* ------------------------------------------------------------------
-   * Works: stacking cards + image reveals
+   * Works: image reveals + hover zoom
    * ------------------------------------------------------------------ */
   const cards = $$(".card");
   cards.forEach((card, i) => {
@@ -497,9 +500,6 @@
     const inner = $(".card__inner", card);
     const media = $(".card__media", card);
     const img = $("img", media);
-    const shade = document.createElement("span");
-    shade.className = "card__shade";
-    inner.appendChild(shade);
 
     // entrance
     gsap.timeline({ scrollTrigger: { trigger: card, start: "top 80%" } })
@@ -507,29 +507,19 @@
       .from(img, { scale: 1.35, duration: 1.8 }, 0)
       .from($$(".card__text > *", card), { y: 50, autoAlpha: 0, stagger: 0.08, duration: 1.1 }, 0.25);
 
-    // inner parallax
-    gsap.fromTo(img, { yPercent: -5 }, {
-      yPercent: 5, ease: "none",
-      scrollTrigger: { trigger: media, start: "top bottom", end: "bottom top", scrub: true },
-    });
 
-    // hover zoom
-    media.addEventListener("mouseenter", () => gsap.to(img, { scale: 1.07, duration: 1.2, overwrite: "auto" }));
-    media.addEventListener("mouseleave", () => gsap.to(img, { scale: 1, duration: 1.2, overwrite: "auto" }));
+    // hover: the picture grows smoothly
+    media.addEventListener("mouseenter", () => gsap.to(img, { scale: 1.12, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
+    media.addEventListener("mouseleave", () => gsap.to(img, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
   });
 
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 768px) and (min-height: 700px)", () => {
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      gsap.timeline({
-        scrollTrigger: { trigger: next, start: "top bottom", end: `top ${90 + (i + 1) * 14}px`, scrub: true },
-      })
-        .to($(".card__inner", card), { scale: 0.9 + i * 0.02, ease: "none" }, 0)
-        .to($(".card__shade", card), { opacity: 0.55, ease: "none" }, 0);
-    });
-  });
+  // about photo: same gentle zoom on hover
+  const aboutFig = $(".about__photo");
+  if (aboutFig) {
+    const aImg = $("img", aboutFig);
+    aboutFig.addEventListener("mouseenter", () => gsap.to(aImg, { scale: 1.06, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
+    aboutFig.addEventListener("mouseleave", () => gsap.to(aImg, { scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }));
+  }
 
   // services: lines drift in opposite directions while scrolling
   $$("[data-drift]").forEach((li) => {
@@ -576,23 +566,26 @@
       c.setAttribute("aria-hidden", "true");
       inner.appendChild(c);
     }
-    const r = { row, inner, track, dir: parseFloat(row.dataset.dir), x: 0, slow: 1 };
-    r.x = r.dir > 0 ? -track.offsetWidth / 2 : 0;
+    const r = { row, inner, track, dir: parseFloat(row.dataset.dir), x: 0, slow: 1, w: track.offsetWidth };
+    r.x = r.dir > 0 ? -r.w / 2 : 0;
     row.addEventListener("mouseenter", () => gsap.to(r, { slow: 0.2, duration: 0.6 }));
     row.addEventListener("mouseleave", () => gsap.to(r, { slow: 1, duration: 0.6 }));
     return r;
   });
-  let scrollDir = 1, skew = 0;
+  let scrollDir = 1, skew = 0, mqVisible = false;
+  window.addEventListener("resize", () => rows.forEach((r) => (r.w = r.track.offsetWidth)));
+  new IntersectionObserver(([e]) => (mqVisible = e.isIntersecting)).observe($(".marquee"));
   gsap.ticker.add((time, dt) => {
     const v = lenis.velocity || 0;
     if (Math.abs(v) > 0.5) scrollDir = v > 0 ? 1 : -1;
     lines.setBoost(Math.min(2.5, Math.abs(v) / 18));
     skew += (gsap.utils.clamp(-10, 10, -v * 0.35) - skew) * 0.12;
+    if (!mqVisible) return;
     rows.forEach((r) => {
-      const w = r.track.offsetWidth;
+      const w = r.w;
       r.x += r.dir * scrollDir * r.slow * (0.05 + Math.min(1.4, Math.abs(v) * 0.02)) * dt;
       r.x = ((r.x % w) - w) % w; // keep in [-w, 0)
-      r.inner.style.transform = `translate3d(${r.x}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+      r.inner.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
     });
   });
 
