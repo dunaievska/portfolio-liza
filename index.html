@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="js-anim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liza Dunaievska — UX/UI Designer</title>
+  <meta name="claude:search" content="A designer's one-page portfolio site: a light grey hero with a huge blue Anton headline reading UX/UI Designer over floating blue lines, then black and grey bands with stacking project cards, services, about, a scrolling marquee, expertise cards, skill tags and a Let's talk footer. A counting preloader, curved blue curtain page transitions, smooth scrolling, scroll-driven text and magnetic buttons.">
+  <meta name="description" content="Liza Dunaievska — product-minded UX/UI designer working with AI. Mobile apps, websites, design systems.">
+  <script>
+    // Hide animated content only when JS + motion are on; main.js clears this if anything fails
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
+  </script>
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__top">
+      <span class="loader__name">Liza Dunaievska</span>
+      <span class="loader__role">UX/UI DESIGNER — PORTFOLIO 2026</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__count"><span class="loader__num">0</span></div>
+  </div>
+
+  <!-- ============ PAGE-TRANSITION CURTAIN (two curved layers) ============ -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="curtain__back" d=""></path>
+      <path class="curtain__front" d=""></path>
+    </svg>
+    <div class="curtain__label"><span class="curtain__title"></span><small class="curtain__sub"></small></div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__view">VIEW</span></div>
+
+  <!-- Smart sticky bar: hides on scroll down, returns on scroll up -->
+  <header class="topbar" aria-label="Sticky navigation">
+    <a class="topbar__logo" href="#top" data-transition data-label="Home">LIZA DUNAIEVSKA</a>
+    <nav class="topbar__nav">
+      <a href="#works" data-transition data-label="Works">WORKS</a>
+      <a href="#about" data-transition data-label="About">ABOUT</a>
+      <a href="#skills" data-transition data-label="Skills">SKILLS</a>
+      <a href="#" data-soon data-label="CV">CV</a>
+      <a href="#contact" data-transition data-label="Contact">CONTACT</a>
+    </nav>
+    <span class="topbar__progress" aria-hidden="true"></span>
+  </header>
+
+  <main class="page">
+    <!-- ============ 01 HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <canvas class="hero__lines" aria-hidden="true"></canvas>
+        <noscript><img class="hero__lines-fallback" src="assets/hero-lines.svg" alt=""></noscript>
+
+        <nav class="nav" aria-label="Main">
+          <a class="nav__link" href="#works" data-transition data-label="Works" data-magnetic><span data-text="WORKS">WORKS</span></a>
+          <a class="nav__link" href="#about" data-transition data-label="About" data-magnetic><span data-text="ABOUT">ABOUT</span></a>
+          <a class="nav__link" href="#skills" data-transition data-label="Skills" data-magnetic><span data-text="SKILLS">SKILLS</span></a>
+          <a class="nav__link" href="#" data-soon data-label="CV" data-magnetic><span data-text="CV">CV</span></a>
+          <a class="nav__link" href="#contact" data-transition data-label="Contact" data-magnetic><span data-text="CONTACT">CONTACT</span></a>
+        </nav>
+
+        <h1 class="hero__title" aria-label="Liza Dunaievska — UX/UI Designer">
+          <span class="hero__name" data-split aria-hidden="true">Liza Dunaievska</span>
+          <span class="hero__ux" data-split aria-hidden="true">UX/UI</span>
+          <span class="hero__designer" data-split aria-hidden="true">DESIGNER</span>
+        </h1>
+
+        <p class="hero__tagline">
+          <span class="line"><span>DESIGNING INTUITIVE</span></span>
+          <span class="line"><span>AND BEAUTIFUL</span></span>
+          <span class="line"><span>DIGITAL EXPERIENCES</span></span>
+        </p>
+
+        <a class="hero__cta" href="#contact" data-transition data-label="Contact" data-magnetic>
+          <span class="hero__cta-text">HIRE ME</span>
+          <span class="hero__cta-bar" aria-hidden="true"></span>
+        </a>
+
+        <a class="hero__scroll" href="#works" aria-label="Scroll to works" data-smooth data-magnetic>
+          <img src="assets/scroll-down.svg" width="118.64" height="136.81" alt="">
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 02 WORKS & SERVICES ============ -->
+    <section class="works" id="works">
+      <h2 class="works__title" data-split data-scroll-split>WORKS</h2>
+
+      <div class="works__list">
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__text">
+              <h3 class="card__title">CLEAN BREAK</h3>
+              <p class="card__tag">iOS APP · UX/UI DESIGN</p>
+              <p class="card__desc">iOS app that helps people quit smoking: habit tracking, health and money visualisation, and an AI coach for the moment a craving hits.</p>
+              <a class="link-cta" href="#" data-soon data-label="Clean Break">VIEW CASE&nbsp;&nbsp;<span class="arr">→</span></a>
+            </div>
+            <a class="card__media" href="#" data-soon data-label="Clean Break" data-cursor="view" aria-label="Clean Break case">
+              <img src="assets/work-clean-break.webp" width="736" height="552" alt="Clean Break iOS app on an iPhone" loading="lazy">
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__text">
+              <h3 class="card__title">CLEAN BREAK<br>LANDING PAGE</h3>
+              <p class="card__tag">WEB DESIGN · LANDING</p>
+              <p class="card__desc">A promo landing for the Clean Break app: a calm emerald story, real app screens and clear CTAs that turn visitors into downloads.</p>
+              <a class="link-cta" href="#" data-soon data-label="Clean Break Landing">VIEW CASE&nbsp;&nbsp;<span class="arr">→</span></a>
+            </div>
+            <a class="card__media" href="#" data-soon data-label="Clean Break Landing" data-cursor="view" aria-label="Clean Break landing page case">
+              <img src="assets/work-landing.webp" width="736" height="552" alt="Clean Break landing page in a browser window" loading="lazy">
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__text">
+              <h3 class="card__title">WANDERLUST</h3>
+              <p class="card__tag">TRAVEL WEBSITE · WEB DESIGN</p>
+              <p class="card__desc">Website for a Ukrainian travel startup: tours, hotels and flights in one calm, fast interface for travellers of every age.</p>
+              <a class="link-cta" href="#" data-soon data-label="Wanderlust">VIEW CASE&nbsp;&nbsp;<span class="arr">→</span></a>
+            </div>
+            <a class="card__media" href="#" data-soon data-label="Wanderlust" data-cursor="view" aria-label="Wanderlust case">
+              <img src="assets/work-wanderlust.webp" width="736" height="552" alt="Wanderlust travel website on a MacBook" loading="lazy">
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__text">
+              <h3 class="card__title">BOOKLAND</h3>
+              <p class="card__tag">READING APP · UX RESEARCH</p>
+              <p class="card__desc">Reading and audiobook app focused on personalisation, seamless format switching and progress visualisation, with navigation rebuilt from research.</p>
+              <a class="link-cta" href="#" data-soon data-label="Bookland">VIEW CASE&nbsp;&nbsp;<span class="arr">→</span></a>
+            </div>
+            <a class="card__media card__media--short" href="#" data-soon data-label="Bookland" data-cursor="view" aria-label="Bookland case">
+              <img src="assets/work-bookland.webp" width="736" height="532" alt="Bookland reading app on an iPhone over dark sand" loading="lazy">
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="services" aria-labelledby="services-label">
+        <p class="label services__label" id="services-label" data-fade>( SERVICES )</p>
+        <ul class="services__list">
+          <li data-drift="1"><span>WEB DESIGN</span></li>
+          <li class="is-outline" data-drift="-1"><span>MOBILE DESIGN</span></li>
+          <li data-drift="1"><span>UX/UI DESIGN</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 ABOUT ============ -->
+    <section class="about" id="about">
+      <p class="label about__label" data-fade>( ABOUT )</p>
+      <h2 class="about__heading" data-words-fill>HI, I’M LIZA — A PRODUCT-MINDED UX/UI DESIGNER WORKING WITH <span class="ink">AI</span>.</h2>
+      <hr class="rule" data-rule>
+
+      <div class="about__grid">
+        <figure class="about__photo" data-img-reveal>
+          <img src="assets/photo.webp" width="320" height="400" alt="Portrait of Liza Dunaievska" loading="lazy">
+        </figure>
+
+        <div class="about__text" data-fade>
+          <p>UX/UI designer with 3+ years of experience delivering mobile and web products for startups and product teams. I own the full cycle — user research, flows and prototyping, design systems and developer-ready handoff — and measure success by user outcomes.</p>
+          <p>I integrate AI into my workflow to speed up research, ideation and prototyping, and I design AI-powered features with a focus on trust and clarity, like the in-the-moment craving coach in Clean Break.</p>
+        </div>
+
+        <dl class="stats">
+          <div class="stat" data-fade>
+            <dt class="stat__num" data-count="15" data-suffix="%">15%</dt>
+            <dd>increase in user retention</dd>
+          </div>
+          <div class="stat" data-fade>
+            <dt class="stat__num" data-count="20" data-suffix="%">20%</dt>
+            <dd>less development rework</dd>
+          </div>
+          <div class="stat" data-fade>
+            <dt class="stat__num" data-count="3" data-suffix="+">3+</dt>
+            <dd>products shipped end-to-end</dd>
+          </div>
+        </dl>
+      </div>
+
+      <hr class="rule" data-rule>
+      <p class="about__meta" data-fade>Based in Poland&nbsp;&nbsp;·&nbsp;&nbsp;Ukrainian, Polish C1, English B2&nbsp;&nbsp;·&nbsp;&nbsp;Open to full-time &amp; B2B</p>
+    </section>
+
+    <!-- ============ 04 MARQUEE ============ -->
+    <section class="marquee" aria-label="Focus areas">
+      <div class="marquee__row" data-dir="-1">
+        <div class="marquee__track">
+          <span>UX/UI DESIGN</span><img src="assets/star.svg" alt=""><span>MOBILE</span><img src="assets/star.svg" alt=""><span>WEB</span><img src="assets/star.svg" alt=""><span>DESIGN SYSTEMS</span><img src="assets/star.svg" alt=""><span>AI</span><img src="assets/star.svg" alt="">
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--dim" data-dir="1">
+        <div class="marquee__track">
+          <span>RESEARCH</span><img src="assets/star-dim.svg" alt=""><span>PROTOTYPING</span><img src="assets/star-dim.svg" alt=""><span>INTERFACES</span><img src="assets/star-dim.svg" alt=""><span>USER FLOWS</span><img src="assets/star-dim.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 EXPERTISE ============ -->
+    <section class="expertise" id="expertise">
+      <h2 class="expertise__title" data-split data-scroll-split>MY EXPERTISE</h2>
+      <div class="expertise__grid">
+        <article class="xcard" data-tilt>
+          <img class="xcard__icon" src="assets/icon-uiux.svg" alt="" width="45.9" height="43.2">
+          <h3>UI/UX DESIGN</h3>
+          <p>Designing clean and intuitive interfaces focused on user-friendly flows, prototyping and testing to boost engagement.</p>
+        </article>
+        <article class="xcard" data-tilt>
+          <img class="xcard__icon" src="assets/icon-mobile.svg" alt="" width="35.1" height="48.6">
+          <h3>MOBILE APP DESIGN</h3>
+          <p>Developing adaptive, user-friendly interfaces for mobile apps that address user pain points and make interaction smooth and comfortable.</p>
+        </article>
+        <article class="xcard" data-tilt>
+          <img class="xcard__icon" src="assets/icon-web.svg" alt="" width="48.6" height="37.8">
+          <h3>WEBSITE DESIGN</h3>
+          <p>Creating modern, responsive websites with attention to detail and aesthetics that effectively solve business challenges.</p>
+        </article>
+        <article class="xcard" data-tilt>
+          <img class="xcard__icon" src="assets/icon-ai.svg" alt="" width="40.5" height="43.2">
+          <h3>AI-POWERED DESIGN</h3>
+          <p>Using AI to speed up research, ideation and prototyping, and designing AI features that feel clear, helpful and trustworthy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 06 SKILLS ============ -->
+    <section class="skills" id="skills">
+      <h2 class="skills__title" data-split data-scroll-split>HARD SKILLS</h2>
+      <ul class="tags">
+        <li>Figma: components, variants &amp; auto layout</li>
+        <li>Interactive prototyping</li>
+        <li>Design systems &amp; UI kits</li>
+        <li>User research &amp; interviews</li>
+        <li>Usability testing</li>
+        <li>User flows &amp; information architecture</li>
+        <li>Customer journey mapping</li>
+        <li>Wireframing</li>
+        <li>Responsive web &amp; mobile UI (iOS / Android)</li>
+        <li>Typography &amp; visual design</li>
+        <li>Design-to-code handoff</li>
+        <li>Data-informed iteration</li>
+        <li class="is-ai"><span aria-hidden="true">✦</span>AI-assisted design workflow</li>
+        <li class="is-ai"><span aria-hidden="true">✦</span>Designing AI features &amp; conversational UX</li>
+        <li class="is-ai"><span aria-hidden="true">✦</span>Prompting for research &amp; ideation</li>
+        <li>Claude · Miro · Notion · Illustrator</li>
+      </ul>
+
+      <h2 class="skills__title skills__title--soft" data-split data-scroll-split>SOFT SKILLS</h2>
+      <ul class="tags">
+        <li>Product thinking</li>
+        <li>Stakeholder alignment</li>
+        <li>Cross-functional collaboration with developers</li>
+        <li>Agile / sprint workflows</li>
+        <li>Clear communication &amp; presentation</li>
+        <li>Empathy &amp; user advocacy</li>
+        <li class="is-ai"><span aria-hidden="true">✦</span>Critical thinking about AI output</li>
+        <li>Adaptability &amp; fast learning</li>
+        <li>Ownership from brief to handoff</li>
+        <li>Feedback-driven iteration</li>
+        <li>Ukrainian · Polish C1 · English B2</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ 07 FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <p class="label footer__label" data-fade>( CONTACT )</p>
+          <ul class="footer__links">
+            <!-- Put your profile URLs here -->
+            <li data-fade><a class="link-u" href="https://www.facebook.com/" target="_blank" rel="noopener" data-magnetic>FACEBOOK&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.instagram.com/" target="_blank" rel="noopener" data-magnetic>INSTAGRAM&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-magnetic>LINKEDIN&nbsp;&nbsp;<span class="arr">→</span></a></li>
+          </ul>
+        </div>
+        <figure class="footer__photo" data-img-reveal>
+          <img src="assets/photo.webp" width="248" height="248" alt="" loading="lazy">
+        </figure>
+      </div>
+      <hr class="rule rule--light" data-rule>
+      <p class="footer__talk" data-split>LET’S TALK</p>
+      <div class="footer__bottom">
+        <span>LIZA DUNAIEVSKA</span>
+        <span class="footer__year">© 2026</span>
+        <a class="link-u" href="#top" data-transition data-label="Home" data-magnetic>BACK TO TOP&nbsp;&nbsp;<span class="arr arr--up">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
