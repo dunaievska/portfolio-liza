@@ -233,10 +233,12 @@ a:hover > .arr--up { transform: translateY(-25%); }
    01 Hero
    ===================================================================== */
 .hero {
+  --hero-h: calc(1024 * var(--u));
   position: sticky;
-  top: 0;
+  /* a hero taller than the window scrolls to its bottom edge first, then sticks */
+  top: min(0px, calc(100vh - var(--hero-h)));
   z-index: 0;
-  height: calc(1024 * var(--u));
+  height: var(--hero-h);
   background: var(--black);
 }
 .page > section:not(.hero) { position: relative; z-index: 2; }
@@ -582,7 +584,7 @@ a:hover > .arr--up { transform: translateY(-25%); }
   .topbar__logo { display: none; }
   .topbar__nav { width: 100%; justify-content: space-between; }
 
-  .hero { height: 100svh; min-height: 640px; }
+  .hero { --hero-h: max(640px, 100svh); }
   .nav { top: 16px; left: 16px; width: calc(100% - 32px); font-size: clamp(16px, 5.4vw, 26px); }
   .hero__name { left: 16px; top: 22%; font-size: 13.5vw; letter-spacing: -0.02em; }
   .hero__ux { left: 12px; top: calc(22% + 13vw); font-size: 41vw; line-height: 1.15; }
