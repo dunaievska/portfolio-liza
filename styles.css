@@ -233,7 +233,11 @@ a:hover > .arr--up { transform: translateY(-25%); }
    01 Hero
    ===================================================================== */
 .hero {
-  --hero-h: calc(1024 * var(--u));
+  /* full-screen hero: vertical positions follow the window height,
+     sizes follow whichever is tighter (width or height) */
+  --hero-h: 100vh;
+  --v: calc(var(--hero-h) / 1024);
+  --s: min(var(--u), var(--v));
   position: sticky;
   /* a hero taller than the window scrolls to its bottom edge first, then sticks */
   top: min(0px, calc(100vh - var(--hero-h)));
@@ -249,21 +253,21 @@ a:hover > .arr--up { transform: translateY(-25%); }
   width: 100%; height: 100%;
   pointer-events: none;
 }
-.hero__lines-fallback { top: calc(204 * var(--u)); height: calc(890 * var(--u)); }
+.hero__lines-fallback { top: calc(204 * var(--v)); height: calc(890 * var(--v)); }
 
 .nav {
   position: absolute;
-  top: calc(28 * var(--u));
+  top: calc(28 * var(--v));
   left: calc(22 * var(--u));
   width: calc(1396 * var(--u));
   z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: calc(50 * var(--u));
+  font-size: calc(50 * var(--s));
   line-height: 1.5;
 }
-.nav__link { position: relative; display: inline-block; overflow: hidden; padding: 0 calc(2 * var(--u)); }
+.nav__link { position: relative; display: inline-block; overflow: hidden; padding: 0 calc(2 * var(--s)); }
 .nav__link > span { display: inline-block; position: relative; transition: transform 0.6s var(--ease-out); }
 .nav__link > span::after {
   content: attr(data-text);
@@ -282,38 +286,38 @@ a:hover > .arr--up { transform: translateY(-25%); }
 .hero__name, .hero__ux, .hero__designer { position: absolute; white-space: nowrap; }
 .hero__name {
   left: calc(46 * var(--u));
-  top: calc(232 * var(--u));
+  top: calc(232 * var(--v));
   font-family: "Instrument Serif", serif;
   font-style: italic;
-  font-size: calc(118 * var(--u));
-  letter-spacing: calc(-2.36 * var(--u));
+  font-size: calc(118 * var(--s));
+  letter-spacing: calc(-2.36 * var(--s));
   line-height: 1.3;
   color: var(--ink);
 }
-.hero__ux, .hero__designer { font-size: calc(270 * var(--u)); line-height: calc(350 * var(--u)); }
-.hero__ux { left: calc(42 * var(--u)); top: calc(335 * var(--u)); }
-.hero__designer { left: calc(483 * var(--u)); top: calc(703 * var(--u)); }
+.hero__ux, .hero__designer { font-size: calc(270 * var(--s)); line-height: calc(350 * var(--s)); }
+.hero__ux { left: calc(42 * var(--u)); top: calc(335 * var(--v)); }
+.hero__designer { right: calc(20 * var(--u)); top: calc(703 * var(--v)); }
 
 .hero__tagline {
   position: absolute;
-  left: calc(1183 * var(--u));
-  top: calc(279 * var(--u));
-  width: calc(238 * var(--u));
+  right: calc(19 * var(--u));
+  top: calc(279 * var(--v));
+  width: calc(238 * var(--s));
   margin: 0;
-  font-size: calc(30 * var(--u));
-  line-height: calc(35 * var(--u));
+  font-size: calc(30 * var(--s));
+  line-height: calc(35 * var(--s));
 }
 .hero__tagline .line { display: block; overflow: hidden; }
 .hero__tagline .line > span { display: inline-block; }
 
 .hero__cta {
   position: absolute;
-  left: calc(1253 * var(--u));
-  top: calc(543 * var(--u));
-  width: calc(160 * var(--u));
-  height: calc(96 * var(--u));
-  font-size: calc(53 * var(--u));
-  line-height: calc(80 * var(--u));
+  right: calc(27 * var(--u));
+  top: calc(543 * var(--v));
+  width: calc(160 * var(--s));
+  height: calc(96 * var(--s));
+  font-size: calc(53 * var(--s));
+  line-height: calc(80 * var(--s));
   z-index: 2;
 }
 .hero__cta-text { position: relative; z-index: 1; display: block; white-space: nowrap; transition: color 0.5s var(--ease-out); }
@@ -321,7 +325,7 @@ a:hover > .arr--up { transform: translateY(-25%); }
   position: absolute;
   left: 0; bottom: 0;
   width: 100%;
-  height: calc(16 * var(--u));
+  height: calc(16 * var(--s));
   background: var(--deep-sea);
   transition: height 0.6s var(--ease-out);
 }
@@ -331,9 +335,9 @@ a:hover > .arr--up { transform: translateY(-25%); }
 .hero__scroll {
   position: absolute;
   left: calc(20 * var(--u));
-  top: calc(841 * var(--u));
-  width: calc(118.64 * var(--u));
-  height: calc(136.81 * var(--u));
+  top: calc(841 * var(--v));
+  width: calc(118.64 * var(--s));
+  height: calc(136.81 * var(--s));
   z-index: 2;
 }
 .hero__scroll img { display: block; width: 100%; height: 100%; }
