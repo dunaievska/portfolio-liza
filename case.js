@@ -22,6 +22,16 @@
     ? window.HeroLines(lineCanvas, $(".cs-hero"), { top: 30, span: 1060, alpha: 0.55 })
     : null;
 
+  // tall boards start half-open; the button shows the rest
+  $$("[data-more]").forEach((box) => {
+    const btn = $(".cs-more__btn", box);
+    if (btn) btn.addEventListener("click", () => {
+      box.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
+
   if (!motion) {
     root.classList.remove("js-anim");
     curtain.classList.remove("is-active");

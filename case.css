@@ -486,3 +486,24 @@ canvas.cs-hero__wave { opacity: 0.75; }
   .cbt-fix { grid-column: 1 / -1; }
 }
 
+/* ---------- two boards side by side (swipe on phones) ---------- */
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(20 * var(--u)); align-items: start; }
+.cs .cs-pair .cs-img { margin-top: 0; }
+@media (max-width: 767px) {
+  .cs-pair { display: flex; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .cs-pair::-webkit-scrollbar { display: none; }
+  .cs-pair .cs-img { flex: 0 0 86%; scroll-snap-align: center; }
+}
+
+/* ---------- a tall board shown half-open with a "show all" button ---------- */
+.cs-more { position: relative; }
+.cs .cs-more .cs-img { margin-top: 0; }
+@media (min-width: 768px) {
+  .cs-more:not(.is-open) .cs-img { max-height: calc(1080 * var(--u)); overflow: hidden; }
+  .cs-more:not(.is-open)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(320 * var(--u)); background: linear-gradient(180deg, rgba(240, 240, 240, 0), var(--bg) 88%); pointer-events: none; }
+  .cs-more__btn { position: absolute; left: 50%; bottom: calc(40 * var(--u)); z-index: 1; translate: -50% 0; padding: calc(16 * var(--u)) calc(30 * var(--u)); border: 0; border-radius: 99px; background: var(--deep-sea); color: #fff; font: inherit; font-size: max(14px, calc(20 * var(--u))); cursor: pointer; transition: transform 0.3s, background 0.3s; }
+  .cs-more__btn:hover { transform: translateY(-3px); background: #062a25; }
+  .cs-more.is-open .cs-more__btn { display: none; }
+}
+@media (max-width: 767px) { .cs-more__btn { display: none; } }
+
