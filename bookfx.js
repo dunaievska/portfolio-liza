@@ -20,11 +20,13 @@
   const ROUTES = {
     out: {
       theme: "out", kicker: "( CASE STUDY 04 )", title: "BOOKLAND", sub: "E-BOOKS · AUDIOBOOKS · iOS",
+      art: `<img src="assets/bookland/scr-start.webp" alt="">`,
       cover: `<span class="bfx__ck">Case study — 04</span><p class="bfx__logo">Book<em>Land</em></p><span class="bfx__rule"></span><span class="bfx__cs">E-books &amp; audiobooks<br>in one app</span><span class="bfx__cf"><b>Liza Dunaievska</b><b>UX/UI</b></span>`,
       last: "BookLand",
     },
     home: {
       theme: "home", kicker: "( BACK TO THE SHELF )", title: "LIZA DUNAIEVSKA", sub: "UX/UI DESIGNER · ALL WORKS",
+      art: ["wanderlust", "clean-break", "landing", "bookland"].map((w) => `<img src="assets/work-${w}.webp" alt="">`).join(""),
       cover: `<span class="bfx__ck">Portfolio</span><p class="bfx__logo">Liza<em>.</em></p><span class="bfx__rule"></span><span class="bfx__cs">Selected works<br>UX/UI design</span><span class="bfx__cf"><b>Liza Dunaievska</b><b>04 cases</b></span>`,
       last: "Liza Dunaievska",
     },
@@ -45,7 +47,7 @@
       <div class="bfx__stage"><i class="bfx__floor"></i><div class="bfx__book">
         <i class="bfx__backc"></i><i class="bfx__edge"></i>
         <div class="bfx__last"><span class="bfx__pk">( ${r.theme === "out" ? "CHAPTER 04" : "PORTFOLIO"} )</span><p>${r.last}</p></div>
-        <div class="bfx__cover"><div class="bfx__front">${r.cover}<i class="bfx__shine"></i></div><div class="bfx__inside"><i class="bfx__sh"></i></div></div>
+        <div class="bfx__cover"><div class="bfx__front"><div class="bfx__art bfx__art--${r.theme}">${r.art}</div>${r.cover}<i class="bfx__shine"></i></div><div class="bfx__inside"><i class="bfx__sh"></i></div></div>
       </div></div>
       <i class="bfx__ink"></i>${labelHTML(r)}`;
     document.body.appendChild(fx);
@@ -107,6 +109,10 @@
       .fromTo($(".bfx__cast"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 1.2, ease: "power2.inOut" }, 0.3)
       .to(fx.querySelectorAll(".bfx__kicker, .bfx__sub"), { autoAlpha: 0, duration: 0.35 }, 0.1);
   }
+
+  // warm the cache so the cover art is ready before anyone clicks
+  const preload = (key) => { const d = document.createElement("div"); d.innerHTML = ROUTES[key].art; d.querySelectorAll("img").forEach((im) => { const p = new Image(); p.src = im.getAttribute("src"); }); };
+  if (onHome || onBk) window.addEventListener("load", () => setTimeout(() => preload(onHome ? "out" : "home"), 1200));
 
   const stored = sessionStorage.getItem(KEY);
   sessionStorage.removeItem(KEY);
