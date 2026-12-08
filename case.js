@@ -41,6 +41,19 @@
     els.forEach((e) => io.observe(e));
   })();
 
+
+  // hero numbers count up
+  (() => {
+    const els = document.querySelectorAll("[data-count]");
+    if (!els.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    els.forEach((el) => { el.textContent = "0"; });
+    setTimeout(() => els.forEach((el) => {
+      const to = +el.dataset.count, t0 = performance.now(), d = 900 + to * 120;
+      const step = (t) => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), 900);
+  })();
+
   if (!motion) {
     root.classList.remove("js-anim");
     curtain.classList.remove("is-active");
