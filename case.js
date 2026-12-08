@@ -32,6 +32,15 @@
     });
   });
 
+
+  // charts: bars grow when they come into view
+  (() => {
+    const els = document.querySelectorAll("[data-bars]");
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-in")); return; }
+    const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } }), { threshold: 0.3 });
+    els.forEach((e) => io.observe(e));
+  })();
+
   if (!motion) {
     root.classList.remove("js-anim");
     curtain.classList.remove("is-active");

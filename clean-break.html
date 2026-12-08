@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796771415">
-  <link rel="stylesheet" href="case.css?v=1796771415">
+  <link rel="stylesheet" href="styles.css?v=1796771533">
+  <link rel="stylesheet" href="case.css?v=1796771533">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -417,6 +417,40 @@
         <li data-fade><span class="cbt-who">KATERYNA · FEAR OF RELAPSE</span><b>T4</b><p>“You smoked one cigarette at a party. Tell the app and keep going.”</p><small><i>Pass:</i> the slip is logged and the history is kept</small></li>
       </ol>
 
+      <p class="cbt-k" data-fade>( HEURISTIC REVIEW IN NUMBERS )</p>
+      <div class="cbt-charts" data-bars>
+        <figure class="cbt-chart" data-fade>
+          <figcaption><b>6 findings by severity</b><span>Major issues block a task, minor ones slow it down</span></figcaption>
+          <div class="cbt-hbars" role="img" aria-label="Findings by severity: 2 major, 3 minor, 1 cosmetic">
+            <div title="Major: 2 findings"><span>Major</span><i class="cbt-track"><i class="cbt-fill s3" style="--v:0.667"></i></i><b>2</b></div>
+            <div title="Minor: 3 findings"><span>Minor</span><i class="cbt-track"><i class="cbt-fill s2" style="--v:1"></i></i><b>3</b></div>
+            <div title="Cosmetic: 1 finding"><span>Cosmetic</span><i class="cbt-track"><i class="cbt-fill s1" style="--v:0.333"></i></i><b>1</b></div>
+          </div>
+          <p class="cbt-chart__note">4 come from Nielsen’s heuristics, 2 from WCAG 2.2</p>
+        </figure>
+
+        <figure class="cbt-chart" data-fade>
+          <figcaption><b>Taps to craving help</b><span>From Home to the first breathing exercise</span></figcaption>
+          <div class="cbt-vbars" role="img" aria-label="Taps to craving help: 4 or more now, 1 after the fix; the test passes at 3 or fewer">
+            <i class="cbt-goal" style="--v:0.6"><span>T1 pass · ≤ 3 taps</span></i>
+            <div title="Current design: 4 or more taps"><b>4+</b><i class="cbt-fill cbt-fill--now" style="--v:0.8"></i><span>NOW</span></div>
+            <div title="With the SOS button: 1 tap"><b>1</b><i class="cbt-fill cbt-fill--fix" style="--v:0.2"></i><span>AFTER FIX</span></div>
+          </div>
+          <p class="cbt-chart__note">Now: open the chat, type or wait for the bot, then start breathing</p>
+        </figure>
+
+        <figure class="cbt-chart" data-fade>
+          <figcaption><b>Text contrast vs WCAG AA</b><span>Measured on the aqua onboarding screens</span></figcaption>
+          <div class="cbt-contrast" role="img" aria-label="Contrast: onboarding hint 2.3 to 1 against a 4.5 to 1 minimum; outlined Log in button 1.6 to 1 against a 3 to 1 minimum">
+            <i class="cbt-line" style="--v:0.6"><span>3:1 UI</span></i>
+            <i class="cbt-line cbt-line--aa" style="--v:0.9"><span>4.5:1 text</span></i>
+            <div title="Onboarding hint text: 2.3:1, needs 4.5:1"><span>Hint text</span><i class="cbt-track"><i class="cbt-fill s3" style="--v:0.46"></i></i><b>2.3:1</b></div>
+            <div title="Outlined Log in button: 1.6:1, needs 3:1"><span>“Log in” button</span><i class="cbt-track"><i class="cbt-fill s3" style="--v:0.32"></i></i><b>1.6:1</b></div>
+          </div>
+          <p class="cbt-chart__note">Both fail. Scale 0–5:1</p>
+        </figure>
+      </div>
+
       <div class="cbt-findhead" data-fade>
         <p class="cbt-k">( HEURISTIC REVIEW · 6 FINDINGS )</p>
         <p class="cbt-scale"><span class="s3">3</span>major <span class="s2">2</span>minor <span class="s1">1</span>cosmetic</p>
@@ -608,8 +642,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796771415"></script>
-  <script src="case.js?v=1796771415"></script>
-  <script src="smokefx.js?v=1796771415"></script>
+  <script src="lines.js?v=1796771533"></script>
+  <script src="case.js?v=1796771533"></script>
+  <script src="smokefx.js?v=1796771533"></script>
 </body>
 </html>
