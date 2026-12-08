@@ -13,20 +13,22 @@
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const wide = window.innerWidth >= 768;
 
-  /* ---------- problem: the browser window leans toward the cursor ---------- */
+  /* ---------- problem: the browser window rises in, a light sweeps across it,
+     then it leans gently toward the cursor (the tilt lives on the inner layer) ---------- */
   $$("[data-tilt]").forEach((fig) => {
-    gsap.from(fig, {
-      y: 120, rotationX: 18, autoAlpha: 0, transformPerspective: 1400, duration: 1.6, ease: "expo.out",
-      scrollTrigger: { trigger: fig, start: "top 85%" },
-    });
-    if (!fine) return;
-    const rx = gsap.quickTo(fig, "rotationX", { duration: 0.9, ease: "power3" });
-    const ry = gsap.quickTo(fig, "rotationY", { duration: 0.9, ease: "power3" });
-    gsap.set(fig, { transformPerspective: 1400 });
+    const inner = $(".wl-browser__in", fig);
+    const shine = $(".wl-browser__shine", fig);
+    gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 85%" } })
+      .fromTo(fig, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, ease: "expo.out" })
+      .fromTo(inner, { scale: 0.94 }, { scale: 1, duration: 1.6, ease: "expo.out" }, 0)
+      .fromTo(shine, { xPercent: -120 }, { xPercent: 120, duration: 1.4, ease: "power2.inOut" }, 0.5);
+    if (!fine || !wide) return;
+    const rx = gsap.quickTo(inner, "rotationX", { duration: 0.9, ease: "power3" });
+    const ry = gsap.quickTo(inner, "rotationY", { duration: 0.9, ease: "power3" });
     fig.addEventListener("pointermove", (e) => {
       const r = fig.getBoundingClientRect();
-      ry(((e.clientX - r.left) / r.width - 0.5) * 8);
-      rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
+      ry(((e.clientX - r.left) / r.width - 0.5) * 6);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 6);
     });
     fig.addEventListener("pointerleave", () => { rx(0); ry(0); });
   });
@@ -295,13 +297,59 @@
       .from(".wl-map__global p", { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.1, ease: "expo.out" }, "-=0.6");
   }
 
+
+  /* ---------- trip card: the plane flies Search > Choose > Book > Fly as the page scrolls ---------- */
+  const trip = $("[data-trip]");
+  if (trip) {
+    const path = $(".wl-trip__path", trip);
+    const trail = $(".wl-trip__trail", trip);
+    const plane = $(".wl-trip__plane", trip);
+    const stops = $$(".wl-trip__stop", trip);
+    const len = path.getTotalLength();
+    // where each stop sits along the route, 0..1
+    const at = stops.map((g) => {
+      const m = g.transform.baseVal.consolidate().matrix;
+      let best = 0, bd = Infinity;
+      for (let i = 0; i <= 200; i++) {
+        const p = path.getPointAtLength((len * i) / 200);
+        const d = Math.hypot(p.x - m.e, p.y - m.f);
+        if (d < bd) { bd = d; best = i / 200; }
+      }
+      return best;
+    });
+    trail.style.strokeDasharray = len;
+    const st = { p: 0 };
+    const place = () => {
+      const l = st.p * len;
+      const a = path.getPointAtLength(Math.max(0, l - 2));
+      const b = path.getPointAtLength(Math.min(len, l + 2));
+      const c = path.getPointAtLength(l);
+      plane.setAttribute("transform", `translate(${c.x} ${c.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90})`);
+      trail.style.strokeDashoffset = len * (1 - st.p);
+      stops.forEach((g, i) => g.classList.toggle("is-on", st.p >= at[i] - 0.01));
+    };
+    place();
+    gsap.to(st, {
+      p: 1, ease: "none", onUpdate: place,
+      scrollTrigger: { trigger: trip, start: "top 85%", end: "bottom 35%", scrub: 1 },
+    });
+    gsap.to($(".wl-trip__bob", trip), { y: -4, rotation: 4, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    gsap.from($$(".wl-trip__head > *, .wl-trip__foot span", trip), {
+      y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: "expo.out",
+      scrollTrigger: { trigger: trip, start: "top 85%" },
+    });
+  }
+
   /* ---------- wireframe flows: the line draws, the four steps follow it ---------- */
   $$("[data-flow]").forEach((flow) => {
     const line = $(".wl-flow__head i", flow);
     const cards = $$(".wl-flow__steps li", flow);
     gsap.timeline({ scrollTrigger: { trigger: flow, start: "top 82%" } })
-      .from($$(".wl-flow__head > :not(i)", flow), { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: "expo.out" })
-      .from(line, { scaleX: 0, duration: 1.2, ease: "expo.inOut" }, 0.1)
-      .from(cards, { x: wide ? -50 : 30, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "expo.out" }, 0.3);
+      .from(flow, { y: 40, autoAlpha: 0, duration: 1.1, ease: "expo.out" })
+      .from($$(".wl-flow__head > :not(i)", flow), { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: "expo.out" }, 0.15)
+      .from($(".wl-flow__no", flow), { scale: 0.4, rotation: -20, duration: 0.9, ease: "back.out(2.4)" }, 0.2)
+      .from(line, { scaleX: 0, duration: 1.2, ease: "expo.inOut" }, 0.25)
+      .from(cards, { y: 30, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "expo.out", clearProps: "all" }, 0.4)
+      .from($$(".wl-flow__steps span", flow), { scale: 0, duration: 0.6, stagger: 0.12, ease: "back.out(3)" }, 0.7);
   });
 })();
