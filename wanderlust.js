@@ -115,6 +115,16 @@
       const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
       plane.setAttribute("transform", `translate(${c.x} ${c.y}) rotate(${ang})`);
       trail.style.strokeDashoffset = len * (1 - fp.p);
+      if (fp.p > 0.02 && fp.p < 0.99 && Math.random() < 0.5) puff(c.x, c.y);
+    };
+    // contrail: little puffs drift off the plane while it flies
+    const svgRoute = $(".fly__route", fly);
+    const puff = (x, y) => {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      p.setAttribute("cx", x); p.setAttribute("cy", y); p.setAttribute("r", 4);
+      p.setAttribute("fill", "#fff"); p.setAttribute("fill-opacity", "0.55");
+      svgRoute.insertBefore(p, plane);
+      gsap.to(p, { attr: { r: 14 }, fillOpacity: 0, duration: 1.1, ease: "power2.out", onComplete: () => p.parentNode && p.parentNode.removeChild(p) });
     };
     trail.style.strokeDasharray = len;
     place();
@@ -149,10 +159,9 @@
     const tl = gsap.timeline({ paused: true });
     tl.from(dots, { attr: { r: 0 }, duration: 0.7, ease: "back.out(3)", delay: (i, el) => dist(el) * 0.0011 }, 0)
       .from($$(".fly__head > *", fly), { y: 34, autoAlpha: 0, duration: 1, stagger: 0.1, ease: "expo.out" }, 0.1)
-      .from(ticket, {
-        y: wide ? 160 : 60, rotationX: -38, autoAlpha: 0, transformPerspective: 1200, transformOrigin: "50% 100%",
-        duration: 1.4, ease: "expo.out",
-      }, 0.35)
+      .from(card, { scale: 0.94, y: 40, duration: 1.4, ease: "expo.out" }, 0)
+      .fromTo(ticket, { clipPath: "inset(0% 0% 100% 0% round 26px)", y: 70, autoAlpha: 0 },
+        { clipPath: "inset(-10% -10% -20% -10% round 26px)", y: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0.35)
       .from(".fly-t__perf", wide ? { scaleY: 0, duration: 0.8, ease: "expo.inOut" } : { scaleX: 0, duration: 0.8, ease: "expo.inOut" }, 0.8)
       .from($$(".fly-t__k, .fly-t__f span", fly), { y: 12, autoAlpha: 0, duration: 0.7, stagger: 0.06, ease: "expo.out" }, 0.85);
     values.forEach((el, i) => tl.add(() => type(el), 1.05 + i * 0.22));
@@ -176,7 +185,7 @@
         .set(d, { clearProps: "fill,fillOpacity" });
     };
     ScrollTrigger.create({
-      trigger: card, start: "top 78%", end: "bottom top",
+      trigger: card, start: "top 72%", end: "bottom top",
       onEnter: () => tl.play(),
       onToggle: (self) => {
         clearInterval(tw);
@@ -186,6 +195,7 @@
 
     // the pass leans toward the cursor, the map drifts the other way
     if (fine && wide) {
+      gsap.set(ticket, { transformPerspective: 1400 });
       const rx = gsap.quickTo(ticket, "rotationX", { duration: 0.9, ease: "power3" });
       const ry = gsap.quickTo(ticket, "rotationY", { duration: 0.9, ease: "power3" });
       const mx = gsap.quickTo(".fly__map", "x", { duration: 1.4, ease: "power3" });
@@ -194,28 +204,66 @@
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        ry(px * 7); rx(-py * 7); mx(-px * 18); my(-py * 12);
+        ry(px * 5); rx(-py * 5); mx(-px * 18); my(-py * 12);
       });
       card.addEventListener("pointerleave", () => { rx(0); ry(0); mx(0); my(0); });
     }
 
-    // "Find tickets": the plane takes off, comes back along the route, the code is re-scanned
+    // "Find tickets": confetti, the pass is stamped, the plane takes off and comes back along the route
+    const stamp = $(".fly-t__stamp", fly);
+    const burst = $(".fly-t__burst", fly);
+    const colors = ["#f8c511", "#0f96ff", "#8b86ff", "#ff5f7e", "#ffffff"];
+    const confetti = () => {
+      for (let i = 0; i < 26; i++) {
+        const b = document.createElement("i");
+        b.style.background = colors[i % colors.length];
+        burst.appendChild(b);
+        const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 120;
+        gsap.fromTo(b, { x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1 }, {
+          x: Math.cos(a) * d, y: Math.sin(a) * d - 40, rotation: Math.random() * 540 - 270, scale: 0.4 + Math.random() * 0.8,
+          duration: 1 + Math.random() * 0.6, ease: "power3.out", onComplete: () => b.parentNode && b.parentNode.removeChild(b),
+        });
+        gsap.to(b, { autoAlpha: 0, duration: 0.5, delay: 0.8 + Math.random() * 0.5 });
+      }
+    };
     let busy = false;
     btn.addEventListener("click", () => {
       if (busy || tl.progress() < 1) return;
       busy = true;
       gsap.killTweensOf(bob);
+      confetti();
       gsap.timeline({ onComplete: () => {
         busy = false;
         gsap.to(bob, { y: -7, rotation: 5, svgOrigin: "0 0", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
       } })
-        .to(btn, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" })
-        .to(bob, { x: 260, y: -220, scale: 0.35, rotation: 0, duration: 0.9, ease: "power3.in" }, 0.05)
+        .to(btn, { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" })
+        .fromTo(stamp, { scale: 2.4, rotation: -4, autoAlpha: 0 }, { scale: 1, rotation: -12, autoAlpha: 1, duration: 0.5, ease: "back.out(2.2)" }, 0.1)
+        .to(ticket, { x: 6, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 0.45)
+        .to(bob, { x: 260, y: -220, scale: 0.35, rotation: 0, duration: 0.9, ease: "power3.in" }, 0.1)
         .add(() => { fp.p = 0; place(); gsap.set(bob, { x: 0, y: 0, scale: 1 }); })
         .fromTo(fp, { p: 0 }, { p: 1, duration: 2, ease: "power2.inOut", onUpdate: place })
-        .add(scan, "-=0.6");
+        .add(scan, "-=0.6")
+        .to(stamp, { autoAlpha: 0, scale: 0.9, duration: 0.6 }, "+=1.2");
     });
   }
+
+  /* ---------- hero: the laptop and the phone drift apart under the cursor ---------- */
+  const devs = $(".wl-devs");
+  if (devs && fine && wide) {
+    const hcard = devs.closest(".cs-hero__card");
+    const layers = $$("[data-dev]", devs).map((el) => ({
+      d: +el.dataset.dev,
+      x: gsap.quickTo(el, "x", { duration: 1.2, ease: "power3" }),
+      y: gsap.quickTo(el, "y", { duration: 1.2, ease: "power3" }),
+    }));
+    hcard.addEventListener("pointermove", (e) => {
+      const r = hcard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      layers.forEach((l) => { l.x(px * 26 * l.d); l.y(py * 18 * l.d); });
+    });
+    hcard.addEventListener("pointerleave", () => layers.forEach((l) => { l.x(0); l.y(0); }));
+  }
+  if (devs) gsap.from($("[data-dev='1']", devs), { xPercent: 12, autoAlpha: 0, duration: 1.6, delay: 1.1, ease: "expo.out" });
 
   /* ---------- AI steps: they arrive one by one, the highlight travels to Claude ---------- */
   const steps = $("[data-steps]");

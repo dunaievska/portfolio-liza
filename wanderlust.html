@@ -9,9 +9,9 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796731310">
-  <link rel="stylesheet" href="case.css?v=1796731310">
-  <link rel="stylesheet" href="wanderlust.css?v=1796731310">
+  <link rel="stylesheet" href="styles.css?v=1796732475">
+  <link rel="stylesheet" href="case.css?v=1796732475">
+  <link rel="stylesheet" href="wanderlust.css?v=1796732475">
 </head>
 <body class="case case--wl">
 
@@ -60,8 +60,14 @@
       <h1 class="cs-hero__title">WANDERLUST</h1>
 
       <div class="cs-hero__card" data-intro-card>
-        <img class="cs-hero__visual wl-hero__visual" src="assets/wanderlust/hero-devices.webp" width="1840" height="1430"
-             alt="The Wanderlust main page on a MacBook and an iPhone: a navy hero with a search form for tours, hotels and countries">
+        <div class="cs-hero__visual wl-hero__visual wl-devs" role="img" aria-label="The Wanderlust main page on a MacBook and an iPhone: a navy hero with a search form for tours, hotels and countries">
+          <i class="wl-devs__glow"></i>
+          <div class="wl-mac" data-dev="0.5">
+            <div class="wl-mac__lid"><div class="wl-mac__screen"><img src="assets/wanderlust/scr-laptop.webp" width="1340" height="838" alt=""><i class="wl-mac__glare"></i></div><i class="wl-mac__notch"></i></div>
+            <div class="wl-mac__base"><i></i></div>
+          </div>
+          <div class="wl-devs__ph" data-dev="1"><div class="ph" style="--pw:236;--cx:792;--cy:436"><div class="ph__body"><img src="assets/wanderlust/scr-phone.webp" width="780" height="1688" alt=""><i class="ph__glare"></i></div></div></div>
+        </div>
         <div class="cs-hero__copy">
           <p class="cs-hero__label">( ABOUT THE PROJECT )</p>
           <h2 class="cs-hero__headline">A TRAVEL WEBSITE<br>THAT MAKES TRIPS<br>EASY TO PLAN</h2>
@@ -171,11 +177,8 @@
       <p class="wl-kicker wl-gap" data-fade>KEY SCREENS</p>
       <h3 class="wl-h3" data-fade>DESIGNED TO BUILD TRUST</h3>
       <div class="wl-keys">
-        <figure class="wl-key"><div class="wl-key__img" data-img-reveal><img src="assets/wanderlust/key-countries.webp" width="1340" height="744" loading="lazy" alt="Country cards: France, Georgia, Greece and Turkey with ‘Details’ buttons"></div><figcaption><b>COUNTRY CARDS</b>Photo-led cards with one clear action.</figcaption></figure>
-        <figure class="wl-key"><div class="wl-key__img" data-img-reveal><img src="assets/wanderlust/key-why.webp" width="1340" height="744" loading="lazy" alt="Why us: we guarantee safety, with three benefit cards"></div><figcaption><b>WHY US</b>Safety guarantee and support at every stage.</figcaption></figure>
-        <figure class="wl-key wl-key--wide wl-key--side"><div class="wl-key__img" data-img-reveal><img src="assets/wanderlust/key-holiday.webp" width="2720" height="2380" loading="lazy" alt="Holiday types: family, beach, diving, sea, mountains and parties as photo cards"></div><figcaption><b>HOLIDAY TYPES</b>Family, beach, diving, sea, mountains and parties at a glance.</figcaption></figure>
-        <figure class="wl-key"><div class="wl-key__img" data-img-reveal><img src="assets/wanderlust/key-family.webp" width="1340" height="764" loading="lazy" alt="Family tour block with a checklist of benefits and a booking button"></div><figcaption><b>FAMILY TOUR</b>Benefits as a checklist and one booking button.</figcaption></figure>
-        <figure class="wl-key"><div class="wl-key__img" data-img-reveal><img src="assets/wanderlust/key-reviews.webp" width="1340" height="764" loading="lazy" alt="Traveller reviews in a slider"></div><figcaption><b>REVIEWS</b>Real traveller stories build confidence.</figcaption></figure>
+        <div class="wl-keys__col wl-keys__col--a"><figure class="wl-key" data-fade><div class="wl-win"><div class="wl-win__bar"><i></i><i></i><i></i><span>wanderlust.ua</span></div><div class="wl-win__img"><img src="assets/wanderlust/key-countries.webp" width="1340" height="745" loading="lazy" alt="Country cards: France, Georgia, Greece and Turkey with ‘Details’ buttons"></div></div><figcaption><b>COUNTRY CARDS</b>Photo-led cards with one clear action.</figcaption></figure><figure class="wl-key" data-fade><div class="wl-win"><div class="wl-win__bar"><i></i><i></i><i></i><span>wanderlust.ua</span></div><div class="wl-win__img"><img src="assets/wanderlust/key-holiday.webp" width="2720" height="2380" loading="lazy" alt="Holiday types: family, beach, diving, sea, mountains and parties as photo cards"></div></div><figcaption><b>HOLIDAY TYPES</b>Family, beach, diving, sea, mountains and parties at a glance.</figcaption></figure></div>
+        <div class="wl-keys__col wl-keys__col--b"><figure class="wl-key" data-fade><div class="wl-win"><div class="wl-win__bar"><i></i><i></i><i></i><span>wanderlust.ua</span></div><div class="wl-win__img"><img src="assets/wanderlust/key-why.webp" width="1340" height="745" loading="lazy" alt="Why us: we guarantee safety, with three benefit cards"></div></div><figcaption><b>WHY US</b>Safety guarantee and support at every stage.</figcaption></figure><figure class="wl-key" data-fade><div class="wl-win"><div class="wl-win__bar"><i></i><i></i><i></i><span>wanderlust.ua</span></div><div class="wl-win__img"><img src="assets/wanderlust/key-family.webp" width="1340" height="764" loading="lazy" alt="Family tour block with a checklist of benefits and a booking button"></div></div><figcaption><b>FAMILY TOUR</b>Benefits as a checklist and one booking button.</figcaption></figure><figure class="wl-key" data-fade><div class="wl-win"><div class="wl-win__bar"><i></i><i></i><i></i><span>wanderlust.ua</span></div><div class="wl-win__img"><img src="assets/wanderlust/key-reviews.webp" width="1340" height="698" loading="lazy" alt="Traveller reviews in a slider"></div></div><figcaption><b>REVIEWS</b>Real traveller stories build confidence.</figcaption></figure></div>
         <figure class="wl-key wl-key--wide wl-fly" data-fly>
           <div class="fly" role="img" aria-label="Flight search designed as a boarding pass: from Ukraine to the USA, 20.04.2023, 2 adults, economy, Emirates">
             <div class="fly__in">
@@ -196,11 +199,11 @@
                   <p class="fly-t__k">ПОСАДКОВИЙ ТАЛОН</p>
                   <div class="fly-t__grid"><div class="fly-t__f"><span>Звідки</span><b data-type="Україна">Україна</b></div><div class="fly-t__f"><span>Куди</span><b data-type="США">США</b></div><div class="fly-t__f"><span>Дата відправлення</span><b data-type="20.04.2023">20.04.2023</b></div><div class="fly-t__f"><span>Туристи</span><b data-type="2 дорослих">2 дорослих</b></div><div class="fly-t__f"><span>Клас перельоту</span><b data-type="Економ">Економ</b></div><div class="fly-t__f"><span>Авіакомпанія</span><b data-type="Emirates">Emirates</b></div></div>
                 </div>
-                <i class="fly-t__perf"></i>
+                <i class="fly-t__perf"></i><span class="fly-t__stamp" aria-hidden="true">ЗАБРОНЬОВАНО ✓</span>
                 <div class="fly-t__stub">
                   <p class="fly-t__check"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Зі знижкою</p>
                   <div class="fly-t__code"><i style="--w:3"></i><i style="--w:4"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:3"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:4"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:6"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:4"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:3"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:3"></i><i style="--w:6"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:6"></i><i style="--w:2"></i><i style="--w:2"></i><i style="--w:4"></i><i style="--w:2"></i><em class="fly-t__laser"></em></div>
-                  <button class="fly-t__btn" type="button"><span>Знайти квитки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg></button>
+                  <i class="fly-t__burst" aria-hidden="true"></i><button class="fly-t__btn" type="button"><span>Знайти квитки</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg></button>
                 </div>
               </div>
             </div>
@@ -232,12 +235,12 @@
         <article class="wl-role__card" data-fade>
           <h3>UX/UI DESIGNER</h3>
           <p class="cs-text">I worked through the full design cycle: creative brief, brand archetype, competitor analysis, sitemap, wireframes and the final UI of the website, from the first search screen to booking.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-brief.webp" width="1180" height="720" loading="lazy" alt="The Wanderlust creative brief: what we design, what the client builds, monetisation and who we sell to"></figure>
+          <figure class="wl-role__img"><img src="assets/wanderlust/role-brief.webp" width="1600" height="976" loading="lazy" alt="The Wanderlust creative brief: what we design, what the client builds, monetisation and who we sell to"></figure>
         </article>
         <article class="wl-role__card" data-fade>
           <h3>BRAND &amp; STRATEGY</h3>
           <p class="cs-text">I defined who we sell to, what value we sell and how success is measured: conversion rate and average revenue per paying user. Key function: search for flights and trips. Without it, the product loses its point.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-strategy.webp" width="1120" height="720" loading="lazy" alt="The brand archetype board: Wanderlust over a coastline at night, with the strategy text"></figure>
+          <figure class="wl-role__img"><img src="assets/wanderlust/role-strategy.webp" width="1600" height="976" loading="lazy" alt="The brand archetype board: Wanderlust over a coastline at night, with the strategy text"></figure>
         </article>
       </div>
     </section>
@@ -252,19 +255,19 @@
           <span class="wl-research__n">01</span>
           <h3>COMPETITIVE ANALYSIS</h3>
           <p>A review of four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour. I compared their structure, search flows and the way they present tours and hot deals.</p>
-          <figure><img src="assets/wanderlust/research-1.webp" width="752" height="840" loading="lazy" alt="Four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour"></figure>
+          <figure><img src="assets/wanderlust/research-1.webp" width="1128" height="1260" loading="lazy" alt="Four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour"></figure>
         </article>
         <article data-fade>
           <span class="wl-research__n">02</span>
           <h3>COLOUR &amp; TYPE</h3>
           <p>Competitors use blue and orange with neutral sans-serifs. Wanderlust keeps a trusted navy and sky blue, adds a warm yellow accent, and pairs Montserrat with Open Sans.</p>
-          <figure><img src="assets/wanderlust/research-2.webp" width="752" height="840" loading="lazy" alt="Colours: deep navy #110B54, sky blue #0D99FF, sun yellow #F8C511, ink #14123A. Type: Montserrat Bold and Open Sans"></figure>
+          <figure><img src="assets/wanderlust/research-2.webp" width="1128" height="1260" loading="lazy" alt="Colours: deep navy #110B54, sky blue #0D99FF, sun yellow #F8C511, ink #14123A. Type: Montserrat Bold and Open Sans"></figure>
         </article>
         <article data-fade>
           <span class="wl-research__n">03</span>
           <h3>UI PATTERNS</h3>
           <p>Big search forms on the first screen, photo-led tour cards and deal banners. Insight: keep the search front and centre, but make the page lighter, calmer and less crowded.</p>
-          <figure><img src="assets/wanderlust/research-3.webp" width="752" height="840" loading="lazy" alt="Competitor home pages: Coral Travel and Tripmydream with big search forms and deal banners"></figure>
+          <figure><img src="assets/wanderlust/research-3.webp" width="1128" height="1260" loading="lazy" alt="Competitor home pages: Coral Travel and Tripmydream with big search forms and deal banners"></figure>
         </article>
       </div>
     </section>
@@ -424,8 +427,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796731310"></script>
-  <script src="case.js?v=1796731310"></script>
-  <script src="wanderlust.js?v=1796731310"></script>
+  <script src="lines.js?v=1796732475"></script>
+  <script src="case.js?v=1796732475"></script>
+  <script src="wanderlust.js?v=1796732475"></script>
 </body>
 </html>
