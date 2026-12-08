@@ -558,8 +558,8 @@ a:hover > .arr--up { transform: translateY(-25%); }
 .footer__photo { width: calc(170 * var(--u)); height: calc(170 * var(--u)); min-width: 96px; min-height: 96px; border-radius: calc(10 * var(--u)); }
 .footer__photo img { filter: grayscale(1); transition: filter 0.6s; }
 .footer__photo:hover img { filter: none; }
-.footer__talk { display: block; margin: calc(36 * var(--u)) 0 0; text-align: center; font-size: calc(250 * var(--u)); line-height: calc(250 * var(--u)); white-space: nowrap; color: inherit; transition: color 0.4s; }
-.footer__talk:hover { color: #8f86ff; }
+.footer__talk { display: block; margin: calc(36 * var(--u)) 0 0; text-align: center; font-size: calc(250 * var(--u)); line-height: calc(250 * var(--u)); white-space: nowrap; color: inherit; transition: color 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.footer__talk:hover { color: var(--deep-sea); }
 .footer__bottom {
   display: grid;
   grid-template-columns: calc(640 * var(--u)) 1fr auto;
