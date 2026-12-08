@@ -115,11 +115,4 @@
       .from($$(".bk-uf__tabs .bk-node", uf), { y: -30, autoAlpha: 0, duration: 0.9, stagger: { each: 0.1, from: "end" }, ease: "expo.out" }, 2.2)
       .from($$(".bk-node li", uf), { x: -8, autoAlpha: 0, duration: 0.5, stagger: 0.015, ease: "power2.out" }, 2.4);
   }
-
-  /* ---------- thank you: the letters bounce up ---------- */
-  const end = $(".bk-end__title");
-  if (end) {
-    end.innerHTML = [...end.textContent].map((c) => (c === " " ? " " : `<span style="display:inline-block">${c}</span>`)).join("");
-    gsap.from($$("span", end), { yPercent: 110, rotation: 8, autoAlpha: 0, duration: 1.2, stagger: 0.05, ease: "expo.out", scrollTrigger: { trigger: end, start: "top 85%" } });
-  }
 })();
