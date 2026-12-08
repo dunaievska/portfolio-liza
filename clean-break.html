@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796770720">
-  <link rel="stylesheet" href="case.css?v=1796770720">
+  <link rel="stylesheet" href="styles.css?v=1796771415">
+  <link rel="stylesheet" href="case.css?v=1796771415">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -79,8 +79,17 @@
           <ul class="cs-tags">
             <li>UX RESEARCH</li><li>UI DESIGN</li><li>PROTOTYPING</li><li>AI ASSISTANT</li>
           </ul>
-          <a class="cs-hero__cta link-u" href="#final" data-smooth data-magnetic>VIEW PROTOTYPE <span class="arr">→</span></a>
+          <div class="cs-hero__ctas">
+            <a class="cs-hero__btn" href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1181-6017&amp;starting-point-node-id=1181%3A6017&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener" data-magnetic>VIEW PROTOTYPE <span class="arr">↗</span></a>
+            <a class="cs-hero__cta link-u" href="#overview" data-smooth>READ THE CASE <span class="arr">↓</span></a>
+          </div>
         </div>
+        <dl class="cs-hero__stats">
+          <div><dt>5</dt><dd>USER<br>INTERVIEWS</dd></div>
+          <div><dt>4</dt><dd>APPS<br>BENCHMARKED</dd></div>
+          <div><dt>2</dt><dd>USER<br>PERSONAS</dd></div>
+          <div><dt>1,5</dt><dd>MONTHS<br>END TO END</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -142,6 +151,17 @@
       <p class="cs-label" data-fade>( 02 )&nbsp; FINAL DESIGN</p>
       <h2 class="cs-title">FINAL DESIGN</h2>
       <p class="cs-text cs-intro" data-fade>A focus on data visualisation and 2D illustrations in a soft palette — helping users track progress, reduce anxiety and get emotional support throughout their quitting journey.</p>
+      <div class="cs-proto" data-fade>
+        <div class="cs-proto__text"><p class="cs-proto__k">( INTERACTIVE PROTOTYPE · FIGMA )</p><p class="cs-proto__h">Tap through the real flows</p></div>
+        <nav class="cs-proto__flows" aria-label="Prototype flows">
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1181-6017&amp;starting-point-node-id=1181%3A6017&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">ONBOARDING <span class="arr">↗</span></a>
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1382-7980&amp;starting-point-node-id=1382%3A7980&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">HOME <span class="arr">↗</span></a>
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1275-8546&amp;starting-point-node-id=1275%3A8546&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">AI COACH <span class="arr">↗</span></a>
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1397-7743&amp;starting-point-node-id=1397%3A7743&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">HEALTH <span class="arr">↗</span></a>
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=1405-10061&amp;starting-point-node-id=1405%3A10061&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">COMMUNITY <span class="arr">↗</span></a>
+          <a href="https://www.figma.com/proto/cZTCTBFJjo8Yovm0yUb7JU/CleanBreak?node-id=272-2727&amp;starting-point-node-id=272%3A2727&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">PROFILE <span class="arr">↗</span></a>
+        </nav>
+      </div>
             <figure class="cs-round scene scene--hero" data-scene="stage" role="img" aria-label="Five Clean Break screens on iPhones over a deep green background, with progress cards: 4 days smoke-free, $377 saved, 54 cigarettes not smoked, 10% fewer cravings">
         <div class="scene__in">
           <i class="sc-glow" style="--x:680;--y:540;--w:1040;--h:640;background:radial-gradient(closest-side,rgba(143,240,214,.45),rgba(143,240,214,0))"></i>
@@ -279,21 +299,113 @@
       </ul>
     </section>
 
-    <!-- ============ 04 USABILITY TESTING ============ -->
+    <!-- ============ 04 USER INTERVIEWS ============ -->
+    <section class="cs cs--sea" id="interviews">
+      <div class="cs-bar"><span>CLEAN BREAK</span><span>USER INTERVIEWS</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 04 )&nbsp; USER INTERVIEWS</p>
+          <h2 class="cs-title">WHAT 5 SMOKERS<br>TOLD ME</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>One-to-one interviews with 5 smokers aged 22–45, from a student who smokes only at parties to a manager on two packs a day under stress. One guide of 27 questions: habits, past attempts to quit, quit apps, features, design and money, and the AI coach.</p>
+      </div>
+
+      <ul class="cbi-people">
+        <li data-fade><b>JOHN, 45</b><span>Office manager</span><small>Smoking for 27 years · 1–2 packs a day</small></li>
+        <li data-fade><b>LISA, 29</b><span>Bartender</span><small>A pack a day, then 5 years of vaping</small></li>
+        <li data-fade><b>EMILIA, 33</b><span>Sales assistant</span><small>15 years · a pack a day, now IQOS</small></li>
+        <li data-fade><b>YURA, 22</b><span>Student</span><small>Since 16 · only at parties</small></li>
+        <li data-fade><b>PASHA, 39</b><span>Restaurant owner</span><small>5–10 cigarettes a day · stress at work</small></li>
+      </ul>
+
+      <p class="cbt-k" data-fade>( WHAT THEY SAID · OUT OF 5 )</p>
+      <ul class="cbi-stats">
+        <li data-fade><b>5<i>/5</i></b><span class="cbi-bar" style="--n:5"></span><p>would delete the app if it feels complicated</p></li>
+        <li data-fade><b>5<i>/5</i></b><span class="cbi-bar" style="--n:5"></span><p>would chat with an AI during a strong craving, if it helps fast</p></li>
+        <li data-fade><b>4<i>/5</i></b><span class="cbi-bar" style="--n:4"></span><p>want smoke-free days or money saved on the first screen</p></li>
+        <li data-fade><b>4<i>/5</i></b><span class="cbi-bar" style="--n:4"></span><p>are afraid the AI will give generic answers; 3 worry about privacy</p></li>
+        <li data-fade><b>4<i>/5</i></b><span class="cbi-bar" style="--n:4"></span><p>would pay only after the app has proved it works</p></li>
+        <li data-fade><b>3<i>/5</i></b><span class="cbi-bar" style="--n:3"></span><p>asked for an emergency craving button without being prompted</p></li>
+        <li data-fade><b>3<i>/5</i></b><span class="cbi-bar" style="--n:3"></span><p>see no value in chatting with other quitters</p></li>
+        <li data-fade><b>5<i>/5</i></b><span class="cbi-bar" style="--n:5"></span><p>don’t need Apple Health sync: “the main thing is that the app helps quit smoking, not collect data”</p></li>
+      </ul>
+
+      <div class="cbi-quotes">
+        <figure data-fade><blockquote>“It just counted days and money. It didn’t help me in the moment when it was hardest — right when I was about to relapse.”</blockquote><figcaption>JOHN, 45 · about a quit app he tried</figcaption></figure>
+        <figure data-fade><blockquote>“It asked for more attention than my ex. Deleted in 3 days.”</blockquote><figcaption>LISA, 29 · about a quit app she tried</figcaption></figure>
+        <figure data-fade><blockquote>“The app shouldn’t just be a counter, but something that actually helps you in the hardest moments.”</blockquote><figcaption>EMILIA, 33 · after the interview</figcaption></figure>
+      </div>
+
+      <p class="cbt-k" data-fade>( FROM INSIGHT TO DESIGN )</p>
+      <ol class="cbi-map">
+        <li data-fade><span>01</span><div><small>INSIGHT</small><p>The counter alone doesn’t help. People relapse in one hard minute.</p></div><div><small>DESIGN DECISION</small><p>A “Craving now?” button and an AI coach with breathing, water and distraction.</p></div></li>
+        <li data-fade><span>02</span><div><small>INSIGHT</small><p>The first thing they want to see is progress: days, money, cigarettes.</p></div><div><small>DESIGN DECISION</small><p>Home opens on the smoke-free timer, money saved and cigarettes not smoked.</p></div></li>
+        <li data-fade><span>03</span><div><small>INSIGHT</small><p>“Complicated” is the reason to delete, together with ads and early paywalls.</p></div><div><small>DESIGN DECISION</small><p>Short onboarding, one main action per screen, no ads, core features free.</p></div></li>
+        <li data-fade><span>04</span><div><small>INSIGHT</small><p>AI is welcome only if it feels personal and private.</p></div><div><small>DESIGN DECISION</small><p>The coach answers from the user’s quit date, triggers and mood; privacy settings sit in the profile.</p></div></li>
+        <li data-fade><span>05</span><div><small>INSIGHT</small><p>Opinions on a community split: only 1 of 5 wants to share with strangers.</p></div><div><small>DESIGN DECISION</small><p>Community is a separate tab, never part of onboarding or the main flow.</p></div></li>
+      </ol>
+
+      <details class="cbi-guide" data-fade>
+        <summary>INTERVIEW GUIDE · ALL 27 QUESTIONS <span aria-hidden="true">+</span></summary>
+        <div class="cbi-guide__cols">
+          <div><h3>HABITS</h3><ol>
+            <li>What are you interested in?</li>
+            <li>Do you smoke cigarettes, or have you ever smoked?</li>
+            <li>How long have you been smoking?</li>
+            <li>On average, how many cigarettes did you smoke per day before trying to quit?</li>
+          </ol></div>
+          <div><h3>QUITTING</h3><ol start="5">
+            <li>What was the most challenging part of quitting for you?</li>
+            <li>What methods or aids have you used to try to quit (books, cold turkey…)?</li>
+            <li>What was your main motivation for quitting (health, finances, family)?</li>
+          </ol></div>
+          <div><h3>QUIT APPS</h3><ol start="8">
+            <li>Have you ever used a mobile app to help you quit smoking?</li>
+            <li>If yes, what did you like about it, and what was frustrating or missing?</li>
+            <li>What features would be most useful for you in such an app?</li>
+            <li>How often would you like to receive motivational notifications?</li>
+            <li>How important is tracking your progress with charts and statistics?</li>
+          </ol></div>
+          <div><h3>DESIGN &amp; MONEY</h3><ol start="13">
+            <li>What design would appeal to you more: serious and business-like, or bright and gamified?</li>
+            <li>What would make you delete the app a few days after installing it?</li>
+            <li>How do you feel about in-app purchases or subscriptions? What would you pay for?</li>
+            <li>How useful would it be to connect with other people who are quitting (forums, chat)?</li>
+            <li>What would you want to see on the main screen right after opening the app?</li>
+          </ol></div>
+          <div><h3>AI COACH</h3><ol start="18">
+            <li>How would you feel about an AI assistant that gives personalised advice based on your cravings, mood and progress?</li>
+            <li>Would you chat with an AI in real time during strong cravings to get immediate help and distraction?</li>
+            <li>What would be your main concerns about AI features in a quit-smoking app (privacy, lack of empathy)?</li>
+            <li>How often would you open the app during the day to log progress or get support?</li>
+            <li>How important is integration with health services (Apple Health, Google Fit)?</li>
+            <li>Would a reminder NOT to smoke during your most common triggers be helpful?</li>
+          </ol></div>
+          <div><h3>WRAP-UP</h3><ol start="24">
+            <li>Which aspects of quit-smoking apps stood out to you most after this interview?</li>
+            <li>Do you have any ideas for improving a mobile app like this?</li>
+            <li>Do I understand correctly that mobile apps make it easier for you to try to quit?</li>
+            <li>Is there anything you would like to add or emphasise before we finish?</li>
+          </ol></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 05 USABILITY TESTING ============ -->
     <section class="cs cs--light" id="testing">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>USABILITY TESTING</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 04 )&nbsp; USABILITY TESTING</p>
+          <p class="cs-label" data-fade>( 05 )&nbsp; USABILITY TESTING</p>
           <h2 class="cs-title">TESTING<br>THE DESIGN</h2>
         </div>
-        <p class="cs-text cs-head__aside" data-fade>Before handing the design to development I checked it against the two personas: scenarios from their goals and fears, an expert heuristic review of every key flow, a contrast check and a ranked list of fixes. The moderated test with 5 smokers runs on the same scenarios.</p>
+        <p class="cs-text cs-head__aside" data-fade>Before handing the design to development I checked it against the two personas: scenarios from their goals and fears, an expert heuristic review of every key flow, a contrast check and a ranked list of fixes. The moderated test with the 5 interview respondents runs on the same scenarios.</p>
       </div>
 
       <dl class="cbt-plan">
         <div data-fade><dt>( GOAL )</dt><dd>Can a stressed smoker get help during a craving and see real progress without thinking?</dd></div>
         <div data-fade><dt>( METHOD )</dt><dd>Heuristic review against Nielsen’s 10 heuristics and WCAG 2.2, then a moderated think-aloud test, 30 min each</dd></div>
-        <div data-fade><dt>( PARTICIPANTS )</dt><dd>5 smokers aged 28–45 who have tried to quit, matched to Kateryna and Pasha</dd></div>
+        <div data-fade><dt>( PARTICIPANTS )</dt><dd>The 5 interview respondents, aged 22–45, plus recruits matched to Kateryna and Pasha</dd></div>
         <div data-fade><dt>( METRICS )</dt><dd>Task success, time on task, errors, a one-question ease score after each task, SUS at the end</dd></div>
       </dl>
 
@@ -338,7 +450,7 @@
     <!-- ============ 05 MY ROLE ============ -->
     <section class="cs cs--dark" id="role">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>MY ROLE</span></div>
-      <p class="cs-label" data-fade>( 05 )&nbsp; MY ROLE</p>
+      <p class="cs-label" data-fade>( 06 )&nbsp; MY ROLE</p>
       <h2 class="cs-title">MY ROLE</h2>
       <div class="cs-role">
         <article class="cs-role__card" data-fade>
@@ -375,7 +487,7 @@
       <div class="cs-bar"><span>CLEAN BREAK</span><span>RESEARCH</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 06 )&nbsp; RESEARCH</p>
+          <p class="cs-label" data-fade>( 07 )&nbsp; RESEARCH</p>
           <h2 class="cs-title">RESEARCH</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>A review of 4 smoking-cessation apps, a mind map of desired features and a journey map of quitting. The opportunity: an AI chat with deep context that competitors lack.</p>
@@ -392,7 +504,7 @@
       <div class="cs-bar"><span>CLEAN BREAK</span><span>USER PERSONA</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 07 )&nbsp; USER PERSONA</p>
+          <p class="cs-label" data-fade>( 08 )&nbsp; USER PERSONA</p>
           <h2 class="cs-title">USER<br>PERSONA</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>Two key segments — a lawyer and a restaurateur — share the need for structure, measurable progress and fast support. Their pain points (fear of relapse, lack of time, privacy and the need for instant help in critical moments) shaped the key UX scenarios: simple onboarding, quick trackers and an embedded AI assistant.</p>
@@ -409,7 +521,7 @@
       <div class="cs-bar"><span>CLEAN BREAK</span><span>USER FLOW</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 08 )&nbsp; USER FLOW</p>
+          <p class="cs-label" data-fade>( 09 )&nbsp; USER FLOW</p>
           <h2 class="cs-title">USER<br>FLOW</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>A clear 4-step path: goal setting (onboarding), self-monitoring (health and progress tracking), gamified engagement (daily and weekly challenges) and instant crisis support (AI chat). The flow removes friction, keeps motivation through micro-achievements and gives real-time coping tools — with full privacy transparency.</p>
@@ -424,7 +536,7 @@
     <!-- ============ 09 LO-FI ============ -->
     <section class="cs cs--light" id="lofi">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>LO-FI PROTOTYPING</span></div>
-      <p class="cs-label" data-fade>( 09 )&nbsp; LO-FI PROTOTYPING</p>
+      <p class="cs-label" data-fade>( 10 )&nbsp; LO-FI PROTOTYPING</p>
       <h2 class="cs-title">LO-FI PROTOTYPING</h2>
       <p class="cs-text cs-intro" data-fade>Wireframes of the key flows to check the structure and navigation before visual design.</p>
       <figure class="cs-img cs-scroll" data-img-reveal>
@@ -442,7 +554,7 @@
     <!-- ============ 10 CONCLUSION ============ -->
     <section class="cs cs--blue" id="conclusion">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>CONCLUSION</span></div>
-      <p class="cs-label" data-fade>( 10 )&nbsp; CONCLUSION</p>
+      <p class="cs-label" data-fade>( 11 )&nbsp; CONCLUSION</p>
       <h2 class="cs-title">CONCLUSION</h2>
       <dl class="cs-stats">
         <div data-fade><dt data-count="5">5</dt><dd>INTERVIEWS</dd></div>
@@ -496,8 +608,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796770720"></script>
-  <script src="case.js?v=1796770720"></script>
-  <script src="smokefx.js?v=1796770720"></script>
+  <script src="lines.js?v=1796771415"></script>
+  <script src="case.js?v=1796771415"></script>
+  <script src="smokefx.js?v=1796771415"></script>
 </body>
 </html>
