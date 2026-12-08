@@ -698,3 +698,48 @@ html.sfx-arrive { --pfx-sky: #062a25; }
 .sfx__sub { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0; color: rgba(255, 255, 255, 0.75); font-family: var(--sans); font-size: max(11px, calc(15 * var(--u))); letter-spacing: 0.14em; }
 .sfx__sub i { width: 40px; height: 1px; background: rgba(143, 240, 214, 0.6); }
 @media (max-width: 767px) { .sfx__title { font-size: 13vw; white-space: normal; } }
+
+/* =====================================================================
+   Book transition (bookfx.js): home <-> BookLand
+   ===================================================================== */
+html.bfx-arrive { --pfx-sky: #07061f; }
+html.bfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 400; background: #07061f; }
+.bfx { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: auto; --navy: #07061f; --red: #ef2b3d; --paper: #f5efe2; }
+.bfx__dim { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 55%, rgba(40, 10, 50, 0.82), rgba(7, 6, 31, 0.96)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.bfx__stage { position: absolute; inset: 0; perspective: 1800px; }
+.bfx__book { position: absolute; left: 50%; top: 50%; width: var(--bw); height: var(--bh); margin: calc(var(--bh) / -2) 0 0 calc(var(--bw) / -2); transform-style: preserve-3d; transform-origin: 0% 50%; }
+.bfx__book > * { position: absolute; }
+.bfx__back { inset: 0; border-radius: 3px 10px 10px 3px; background: #0c0b2a; transform: translateZ(-8px); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); }
+.bfx__block { inset: 4px 6px 4px 0; border-radius: 0 6px 6px 0; background: var(--paper); transform: translateZ(-4px); box-shadow: inset -3px 0 0 #e4dccb, inset -6px 0 0 #f5efe2, inset -9px 0 0 #e4dccb; }
+.bfx__text, .bfx__lf b, .bfx__lb b { position: absolute; inset: 12% 14% 14% 12%; background: repeating-linear-gradient(180deg, rgba(12, 11, 42, 0.22) 0 2px, transparent 2px 11px); -webkit-mask: linear-gradient(90deg, #000 70%, rgba(0,0,0,.4)); mask: linear-gradient(90deg, #000 70%, rgba(0,0,0,.4)); }
+.bfx__leaf { inset: 4px 6px 4px 0; transform-style: preserve-3d; transform-origin: 0% 50%; transform: translateZ(calc(var(--i) * 0.5px)); }
+.bfx__lf, .bfx__lb { position: absolute; inset: 0; border-radius: 0 6px 6px 0; background: linear-gradient(90deg, #e9e1cf 0%, var(--paper) 8%, var(--paper) 100%); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.bfx__lb { transform: rotateY(180deg); border-radius: 6px 0 0 6px; background: linear-gradient(270deg, #e9e1cf 0%, var(--paper) 8%, var(--paper) 100%); }
+.bfx__lb b { inset: 12% 12% 14% 14%; }
+.bfx__cover { inset: 0; transform-style: preserve-3d; transform-origin: 0% 50%; transform: translateZ(3px); }
+.bfx__front, .bfx__inside { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden; }
+.bfx__front { display: flex; flex-direction: column; justify-content: space-between; padding: 12% 11%; border-radius: 3px 10px 10px 3px; color: #fff;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0, rgba(255, 255, 255, 0.08) 3.5%, rgba(0, 0, 0, 0) 6%), radial-gradient(90% 70% at 70% 30%, #3a0d2e 0%, #14103d 55%, #0c0b2a 100%); }
+.bfx__front small { color: rgba(255, 255, 255, 0.6); font-family: var(--sans); font-size: calc(var(--bh) * 0.028); letter-spacing: 0.12em; }
+.bfx__logo { margin: 0; font-family: var(--sans); font-weight: 800; font-size: calc(var(--bh) * 0.13); line-height: 1; letter-spacing: -0.02em; }
+.bfx__logo em { font-style: normal; color: var(--red); }
+.bfx__tag { align-self: flex-start; padding: 0.5em 1em; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 99px; font-size: calc(var(--bh) * 0.03); letter-spacing: 0.1em; }
+.bfx__front::after { content: ""; position: absolute; right: 11%; bottom: 12%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(239, 43, 61, 0.9), rgba(239, 43, 61, 0)); filter: blur(4px); }
+.bfx__shine { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%); }
+.bfx__inside { transform: rotateY(180deg); border-radius: 10px 3px 3px 10px; background: radial-gradient(rgba(239, 43, 61, 0.35) 1.2px, transparent 1.6px) 0 0 / 14px 14px, #0c0b2a; }
+.bfx__ink { position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 50%, #1a0f3e 0%, #07061f 70%); }
+.bfx__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; padding: 0 20px; color: #fff; text-align: center; pointer-events: none; z-index: 2; }
+.bfx__kicker { margin: 0; color: #ef2b3d; font-size: max(14px, calc(22 * var(--u))); letter-spacing: 0.06em; }
+.bfx__title { margin: 0; overflow: hidden; font-size: clamp(54px, calc(170 * var(--u)), 220px); line-height: 1.02; white-space: nowrap; }
+.bfx__title span { display: inline-block; }
+.bfx__sub { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0; color: rgba(255, 255, 255, 0.7); font-family: var(--sans); font-size: max(11px, calc(15 * var(--u))); letter-spacing: 0.14em; }
+.bfx__sub i { width: 40px; height: 1px; background: rgba(239, 43, 61, 0.7); }
+/* arriving: the two covers of an open book */
+.bfx.is-arriving { pointer-events: none; }
+.bfx__doors { position: absolute; inset: 0; perspective: 1400px; }
+.bfx__door { position: absolute; top: 0; bottom: 0; width: 50.2%; background: radial-gradient(rgba(239, 43, 61, 0.22) 1.2px, transparent 1.6px) 0 0 / 16px 16px, radial-gradient(90% 80% at 50% 50%, #1a0f3e 0%, #07061f 75%); }
+.bfx__door--l { left: 0; transform-origin: 0% 50%; box-shadow: inset -30px 0 40px -20px rgba(0, 0, 0, 0.6); }
+.bfx__door--r { right: 0; transform-origin: 100% 50%; box-shadow: inset 30px 0 40px -20px rgba(0, 0, 0, 0.6); }
+.bfx__door b { position: absolute; inset: 0; background: #000; opacity: 0; }
+.bfx__spine { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -50% 0; background: #ef2b3d; box-shadow: 0 0 24px 4px rgba(239, 43, 61, 0.7); }
+@media (max-width: 767px) { .bfx__title { font-size: 13vw; white-space: normal; } }
