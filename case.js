@@ -184,8 +184,8 @@
 
   /* ---------- entrance: a soft fade, then the project info settles in ---------- */
   gsap.set("[data-intro]", { autoAlpha: 0, y: 24 });
-  gsap.set("[data-intro-card]", { autoAlpha: 0, y: 60 });
-  gsap.set(".cs-hero__copy > *", { autoAlpha: 0, y: 30 });
+  gsap.set($$("[data-intro-card]"), { autoAlpha: 0, y: 60 });
+  gsap.set($$(".cs-hero__copy > *"), { autoAlpha: 0, y: 30 });
   gsap.set(veil, { autoAlpha: 1 });
   veil.classList.remove("is-boot");
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1200)]);
@@ -195,9 +195,9 @@
     gsap.timeline({ onComplete: () => lenis.start() })
       .to(veil, { autoAlpha: 0, duration: 0.8, ease: "power2.out" }, 0)
       .to("[data-intro]", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)
-      .to("[data-intro-card]", { autoAlpha: 1, y: 0, duration: 1.3 }, 0.3)
-      .from(".cs-hero__visual", { scale: 1.08, duration: 1.8 }, 0.3)
-      .to(".cs-hero__copy > *", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 1 }, 0.6);
+      .to($$("[data-intro-card]"), { autoAlpha: 1, y: 0, duration: 1.3 }, 0.3)
+      .from($$(".cs-hero__visual"), { scale: 1.08, duration: 1.8 }, 0.3)
+      .to($$(".cs-hero__copy > *"), { autoAlpha: 1, y: 0, stagger: 0.08, duration: 1 }, 0.6);
   });
 
   /* ---------- scroll reveals ---------- */
@@ -392,7 +392,7 @@
 
   /* ---------- top bar: shows after the hero, hides on scroll down ---------- */
   const topbar = $(".topbar");
-  const hero = $(".cs-hero");
+  const hero = $(".cs-hero") || $("[data-hero]");
   let barShown = false;
   const showBar = (on) => {
     if (on === barShown) return;

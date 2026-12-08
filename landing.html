@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="js-anim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanBreak landing page — case study · Liza Dunaievska</title>
+  <meta name="description" content="CleanBreak landing page: a marketing site for a quit-smoking iOS app, designed by Liza Dunaievska.">
+  <script>
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
+  </script>
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=1796688184">
+  <link rel="stylesheet" href="case.css?v=1796688184">
+  <link rel="stylesheet" href="landing.css?v=1796688184">
+</head>
+<body class="case case--landing">
+
+  <!-- Page-transition curtain: the page opens covered, then the curtain lifts -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="curtain__back" d=""></path>
+      <path class="curtain__front" d=""></path>
+    </svg>
+    <div class="curtain__label"><span class="curtain__title"></span><small class="curtain__sub"></small></div>
+  </div>
+
+  <div class="veil is-boot" aria-hidden="true"></div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__view">VIEW</span></div>
+
+  <header class="topbar" aria-label="Sticky navigation">
+    <a class="topbar__logo" href="index.html" data-transition data-label="Home">LIZA DUNAIEVSKA</a>
+    <nav class="topbar__nav">
+      <a href="index.html#works" data-transition data-label="Works">WORKS</a>
+      <a href="index.html#about" data-transition data-label="About">ABOUT</a>
+      <a href="index.html#skills" data-transition data-label="Skills">SKILLS</a>
+      <a href="#" data-soon data-label="CV">CV</a>
+      <a href="#contact" data-smooth>CONTACT</a>
+    </nav>
+    <span class="topbar__progress" aria-hidden="true"></span>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ CLEANBREAK LANDING (the case itself) ============ -->
+    <div class="lp" id="top">
+
+      <!-- hero -->
+      <section class="lp-hero cs-hero-like" data-hero>
+        <i class="lp-glow lp-glow--a" aria-hidden="true"></i>
+        <i class="lp-glow lp-glow--b" aria-hidden="true"></i>
+        <i class="lp-glow lp-glow--c" aria-hidden="true"></i>
+
+        <nav class="lp-nav" data-intro aria-label="CleanBreak landing navigation">
+          <a class="lp-brand" href="#top" data-smooth><img src="assets/landing/logo.webp" width="72" height="72" alt="">CleanBreak</a>
+          <span class="lp-nav__links">
+            <a href="#lp-cravings" data-smooth>Cravings</a>
+            <a href="#lp-health" data-smooth>Health</a>
+            <a href="#lp-coach" data-smooth>AI coach</a>
+            <a href="#lp-community" data-smooth>Community</a>
+          </span>
+          <a class="lp-btn" href="#lp-download" data-smooth data-magnetic>Get the app</a>
+        </nav>
+
+        <div class="lp-hero__copy">
+          <p class="lp-chip lp-chip--hero" data-intro><b>AI</b>Meet your personal quit coach</p>
+          <h1 class="lp-hero__title" data-intro>Freedom begins<br>with <span class="lp-grad">one choice.</span></h1>
+          <p class="lp-hero__lead" data-intro>CleanBreak helps you quit smoking and stay quit. Real-time help for every craving,<br class="lp-d">progress you can see, and a coach in your pocket, day and night.</p>
+          <div class="lp-badges" data-intro>
+            <a href="#lp-download" data-smooth><img src="assets/landing/badge-appstore-dark.webp" width="340" height="120" alt="Download on the App Store"></a>
+            <a href="#lp-download" data-smooth><img src="assets/landing/badge-google-light.webp" width="365" height="120" alt="Google Play, coming soon"></a>
+          </div>
+          <ul class="lp-checks" data-intro>
+            <li>Free to start</li><li>Help in one tap</li><li>Private by design</li>
+          </ul>
+        </div>
+
+        <div class="lp-devices" aria-hidden="true">
+          <i class="lp-arc"></i>
+          <div class="lp-dev" data-depth="0.6" style="--x:388;--y:834.39;--w:260"><img src="assets/landing/phone-cravings.webp" width="520" height="1126" alt=""></div>
+          <div class="lp-dev" data-depth="0.6" style="--x:792;--y:834.39;--w:260"><img src="assets/landing/phone-ai.webp" width="520" height="1126" alt=""></div>
+          <div class="lp-dev lp-dev--main" data-depth="1" style="--x:570;--y:724.39;--w:300"><img src="assets/landing/phone-home.webp" width="600" height="1300" alt=""></div>
+          <div class="lp-stat lp-stat--1" data-depth="1.6" style="--x:184;--y:944.39"><img src="assets/landing/stat-1.webp" width="88" height="88" alt=""><span><b>4d 11h 56m</b>smoke free</span></div>
+          <div class="lp-stat lp-stat--2" data-depth="1.4" style="--x:1070;--y:874.39"><img src="assets/landing/stat-2.webp" width="88" height="88" alt=""><span><b>$377</b>saved so far</span></div>
+          <div class="lp-stat lp-stat--3" data-depth="1.8" style="--x:1090;--y:1124.39"><img src="assets/landing/stat-3.webp" width="88" height="88" alt=""><span><b>54</b>cigarettes not smoked</span></div>
+        </div>
+      </section>
+
+      <!-- cravings -->
+      <section class="lp-sec lp-split" id="lp-cravings">
+        <figure class="lp-visual" data-visual><img src="assets/landing/visual-cravings.webp" width="1040" height="1440" loading="lazy" alt="Cravings screen: mood at the time of craving, a 'how do you feel?' picker and this week's cravings chart"></figure>
+        <div class="lp-text">
+          <p class="lp-chip" data-fade>Craving SOS</p>
+          <h2 class="lp-h2" data-fade>Every craving,<br><span class="lp-accent">handled in minutes.</span></h2>
+          <p class="lp-lead" data-fade>Most cravings pass in five to ten minutes. CleanBreak gives you something to do with every one of them.</p>
+          <ul class="lp-feats">
+            <li data-fade><img src="assets/landing/ic-crav-1.webp" width="96" height="96" alt=""><div><h3>Coping tools in one tap</h3><p>Deep breathing, a cold shower, a short workout, or a message to your AI coach.</p></div></li>
+            <li data-fade><img src="assets/landing/ic-crav-2.webp" width="96" height="96" alt=""><div><h3>Know your triggers</h3><p>Log your mood when the urge hits and learn what sets it off.</p></div></li>
+            <li data-fade><img src="assets/landing/ic-crav-3.webp" width="96" height="96" alt=""><div><h3>Watch them fade</h3><p>Weekly analytics show your cravings getting rarer and weaker.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- health -->
+      <section class="lp-sec lp-split lp-split--rev" id="lp-health">
+        <div class="lp-text">
+          <p class="lp-chip" data-fade>Health recovery</p>
+          <h2 class="lp-h2" data-fade>See your body<br><span class="lp-accent">heal, hour by hour.</span></h2>
+          <p class="lp-lead" data-fade>Your health starts improving 20 minutes after your last cigarette. CleanBreak turns every milestone into something you can see.</p>
+          <ul class="lp-tiles">
+            <li data-tile><img src="assets/landing/ring-1.webp" width="144" height="144" alt="86%"><b>Lungs</b><span>cleansing</span></li>
+            <li data-tile><img src="assets/landing/ring-2.webp" width="144" height="144" alt="48%"><b>Immunity</b><span>boosted</span></li>
+            <li data-tile><img src="assets/landing/ring-3.webp" width="144" height="144" alt="90%"><b>Energy</b><span>level</span></li>
+          </ul>
+          <dl class="lp-timeline">
+            <div data-fade><dt>20 minutes</dt><dd>Heart rate and blood pressure drop</dd></div>
+            <div data-fade><dt>12 hours</dt><dd>Carbon monoxide in your blood returns to normal</dd></div>
+            <div data-fade><dt>2 weeks</dt><dd>Circulation and lung function improve</dd></div>
+            <div data-fade><dt>1 year</dt><dd>Heart disease risk is about half that of a smoker</dd></div>
+          </dl>
+        </div>
+        <figure class="lp-visual" data-visual><img src="assets/landing/visual-health.webp" width="1040" height="1440" loading="lazy" alt="Health recovery screen: 'Stronger hourly', lungs, immunity and energy rings and a body-renewal timeline"></figure>
+      </section>
+
+      <!-- AI coach -->
+      <section class="lp-dark" id="lp-coach">
+        <div class="lp-sec lp-split">
+          <figure class="lp-visual" data-visual><img src="assets/landing/visual-ai.webp" width="1040" height="1440" loading="lazy" alt="AI chatbot screen: the quit coach answers a craving in seconds"></figure>
+          <div class="lp-text">
+            <p class="lp-chip lp-chip--dark" data-fade>AI quit coach</p>
+            <h2 class="lp-h2" data-fade>A coach that’s<br><span class="lp-accent">awake at 2 a.m.</span></h2>
+            <p class="lp-lead" data-fade>Talk through a craving, get a breathing exercise or a nudge to go for a walk. Quit Coach knows what you’re going through.</p>
+            <ul class="lp-feats">
+              <li data-fade><img src="assets/landing/ic-ai-1.webp" width="96" height="96" alt=""><div><h3>Real support, not scripts</h3><p>Answers tuned to your quit date, goals and progress.</p></div></li>
+              <li data-fade><img src="assets/landing/ic-ai-2.webp" width="96" height="96" alt=""><div><h3>Private by design</h3><p>Your conversations stay yours. Delete your account and your data goes with it.</p></div></li>
+              <li data-fade><img src="assets/landing/ic-ai-3.webp" width="96" height="96" alt=""><div><h3>You set the rules</h3><p>Choose how and when your coach checks in, in AI preferences.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- community -->
+      <section class="lp-sec lp-split lp-split--rev lp-split--mid" id="lp-community">
+        <div class="lp-text">
+          <p class="lp-chip" data-fade>Quit Crew</p>
+          <h2 class="lp-h2" data-fade>You’re not<br><span class="lp-accent">quitting alone.</span></h2>
+          <p class="lp-lead" data-fade>Share your wins, get support after a hard day, or find a quit buddy who’s on the same road.</p>
+          <ul class="lp-pills" data-pills>
+            <li>First week</li><li>Relapsed</li><li>Success stories</li><li>General support</li><li>Quit buddies</li><li>Win wall</li>
+          </ul>
+        </div>
+        <figure class="lp-visual" data-visual><img src="assets/landing/visual-community.webp" width="1040" height="1440" loading="lazy" alt="Quit Crew community screen with forums and support threads"></figure>
+      </section>
+
+      <!-- principles -->
+      <section class="lp-principles">
+        <div data-fade><h3>Simple</h3><b>Bright and clutter-free</b><p>Only what matters on screen: time, money and health.</p></div>
+        <div data-fade><h3>Visual</h3><b>Progress you can feel</b><p>Days, money and cigarettes not smoked, counted live.</p></div>
+        <div data-fade><h3>Yours</h3><b>Free at the core</b><p>Pay only for extras that prove their worth to you.</p></div>
+      </section>
+
+      <!-- team -->
+      <section class="lp-team">
+        <p class="lp-chip" data-fade>The team</p>
+        <h2 class="lp-h2 lp-h2--center" data-fade>Made by two people <span class="lp-accent">who care.</span></h2>
+        <p class="lp-lead lp-lead--center" data-fade>One writes the code, one designs every screen. Both want you to make it to day one hundred.</p>
+        <div class="lp-team__grid">
+          <article class="lp-person" data-person>
+            <figure class="lp-person__visual">
+              <img src="assets/landing/team-festus.webp" width="1040" height="600" loading="lazy" alt="Festus: avatar with a streak counter and a Craving SOS card">
+              <code class="lp-code">if slip { keepProgress() }</code>
+            </figure>
+            <p class="lp-role">Developer</p>
+            <h3>Hi, I’m Festus 👋</h3>
+            <p class="lp-person__text">I built CleanBreak because quitting is mostly a solo fight, and it often happens late at night. So the app had to be calm, honest and always on your side.</p>
+            <ul class="lp-pills lp-pills--sm"><li>Numbers that never lie</li><li>A slip isn’t a reset</li><li>Help one tap away</li></ul>
+            <footer class="lp-sign"><i>F</i><span><b>Festus Obi</b>CleanBreak developer</span></footer>
+          </article>
+          <article class="lp-person" data-person>
+            <figure class="lp-person__visual">
+              <img src="assets/landing/team-liza.webp" width="1040" height="600" loading="lazy" alt="Liza: avatar with the CleanBreak palette and Manrope type card">
+            </figure>
+            <p class="lp-role">Product designer</p>
+            <h3>Hi, I’m Liza 🎨</h3>
+            <p class="lp-person__text">I designed CleanBreak, from the first research to the last pixel. Every screen starts with one question: what does someone need in the hardest minute of a craving?</p>
+            <ul class="lp-pills lp-pills--sm"><li>Research with real quitters</li><li>Calm colours</li><li>Readable at a glance</li></ul>
+            <footer class="lp-sign lp-sign--dark"><i>L</i><span><b>Yelyzaveta Dunaievska</b>Product designer</span></footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- download -->
+      <section class="lp-download" id="lp-download">
+        <div class="lp-download__card" data-download>
+          <i class="lp-ring" style="--d:900;--x:1010;--y:200"></i>
+          <i class="lp-ring" style="--d:640;--x:1010;--y:200"></i>
+          <div class="lp-download__copy">
+            <h2 class="lp-h2 lp-h2--xl" data-fade>Your last cigarette<br><span class="lp-accent">starts here.</span></h2>
+            <p class="lp-lead" data-fade>Download CleanBreak, set your quit date and let the counter run.</p>
+            <div class="lp-badges lp-badges--left" data-fade>
+              <a href="#lp-download" data-smooth><img src="assets/landing/badge-appstore-light.webp" width="340" height="120" alt="Download on the App Store"></a>
+              <span class="lp-gp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 3.5l9 9-9 8M14 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><small>Coming soon</small>Google Play</span></span>
+            </div>
+          </div>
+          <img class="lp-download__phone" src="assets/landing/phone-home.webp" width="600" height="1300" loading="lazy" alt="CleanBreak home screen: 4 days 11 hours 56 minutes smoke free">
+        </div>
+      </section>
+
+      <footer class="lp-foot">
+        <a class="lp-brand" href="#top" data-smooth><img src="assets/landing/logo.webp" width="72" height="72" alt="">CleanBreak</a>
+        <span class="lp-foot__credit">Design by Dunaievska Yelyzaveta · Development by Festus Obi · Sample data</span>
+        <span class="lp-nav__links">
+          <a href="#lp-cravings" data-smooth>Cravings</a>
+          <a href="#lp-health" data-smooth>Health</a>
+          <a href="#lp-coach" data-smooth>AI coach</a>
+          <a href="#lp-community" data-smooth>Community</a>
+        </span>
+      </footer>
+    </div>
+
+    <!-- ============ NEXT PROJECT ============ -->
+    <section class="cs cs--light cs-next">
+      <div class="cs-bar"><span>CLEAN BREAK</span><span>NEXT PROJECT</span></div>
+      <p class="cs-next__label">( NEXT PROJECT )</p>
+      <a class="cs-next__title" href="#" data-soon data-label="Wanderlust">WANDERLUST <span class="arr">→</span></a>
+      <a class="cs-next__back link-u" href="index.html#works" data-transition data-label="Works">BACK TO ALL WORKS</a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <p class="label footer__label" data-fade>( CONTACT )</p>
+          <ul class="footer__links">
+            <li data-fade><a class="link-u" href="https://www.facebook.com/" target="_blank" rel="noopener" data-magnetic>FACEBOOK&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.instagram.com/" target="_blank" rel="noopener" data-magnetic>INSTAGRAM&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-magnetic>LINKEDIN&nbsp;&nbsp;<span class="arr">→</span></a></li>
+          </ul>
+        </div>
+        <figure class="footer__photo" data-img-reveal>
+          <img src="assets/photo.webp" width="248" height="248" alt="" loading="lazy">
+        </figure>
+      </div>
+      <hr class="rule rule--light" data-rule>
+      <p class="footer__talk">LET’S TALK</p>
+      <div class="footer__bottom">
+        <span>LIZA DUNAIEVSKA</span>
+        <span class="footer__year">© 2026</span>
+        <a class="link-u" href="#top" data-smooth data-magnetic>BACK TO TOP&nbsp;&nbsp;<span class="arr arr--up">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="lines.js?v=1796688184"></script>
+  <script src="case.js?v=1796688184"></script>
+  <script src="landing.js?v=1796688184"></script>
+</body>
+</html>
