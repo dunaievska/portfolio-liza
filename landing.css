@@ -383,3 +383,13 @@ html:not(.js-anim) .lp [data-intro] { opacity: 1; }
   .lp-foot__credit { font-size: 12px; line-height: 1.5; }
   .lp-foot .lp-nav__links { display: none; }
 }
+
+/* ---------- case intro above the live landing ---------- */
+.lp-case { padding-top: calc(110 * var(--u)); }
+.lp-case .cs-facts { margin-top: calc(60 * var(--u)); padding-top: calc(30 * var(--u)); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.lp-case__go { display: inline-block; margin-top: calc(60 * var(--u)); color: #fff; font-size: max(16px, calc(24 * var(--u))); }
+@media (max-width: 767px) {
+  .lp-case { padding-top: 90px; }
+  .lp-case__go { margin-top: 36px; }
+}
+

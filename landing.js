@@ -48,7 +48,8 @@
     .to(stats, { scale: 1, autoAlpha: 1, y: 0, duration: 1.1, ease: "back.out(1.7)", stagger: 0.14 }, 1.05);
 
   const ready = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]);
-  ready.then(() => setTimeout(() => intro.play(), 450));
+  // the case intro sits above the landing: play the hero once it comes into view
+  ready.then(() => ScrollTrigger.create({ trigger: hero, start: "top 75%", once: true, onEnter: () => intro.play() }));
 
   // floats only while the hero is visible
   ScrollTrigger.create({

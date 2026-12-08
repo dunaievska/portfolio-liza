@@ -121,8 +121,8 @@ canvas.cs-hero__wave { opacity: 0.75; }
 .cs-title {
   margin: calc(10 * var(--u)) 0 0 calc(-4 * var(--u));
   font-weight: 400;
-  font-size: calc(170 * var(--u));
-  line-height: calc(160 * var(--u));
+  font-size: calc(140 * var(--u));
+  line-height: calc(132 * var(--u));
 }
 .cs-text { margin: 0; font-family: var(--sans); font-size: var(--text-20); line-height: 1.5; }
 .cs-intro { width: calc(794 * var(--u)); margin-top: calc(40 * var(--u)); }
@@ -348,7 +348,7 @@ canvas.cs-hero__wave { opacity: 0.75; }
 .cs--blue .cs-bar, .cs--blue .cs-label { color: rgba(255,255,255,0.75); }
 .cs--blue .cs-bar, .cs--blue .cs-rule { border-color: rgba(255,255,255,0.25); }
 .cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: calc(90 * var(--u)) 0 calc(70 * var(--u)); }
-.cs-stats dt { font-size: calc(170 * var(--u)); line-height: calc(140 * var(--u)); }
+.cs-stats dt { font-size: calc(120 * var(--u)); line-height: calc(110 * var(--u)); }
 .cs-stats dd { margin: calc(20 * var(--u)) 0 0; font-size: max(14px, calc(22 * var(--u))); }
 .cs-psr { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: calc(50 * var(--u)); }
 .cs-psr > div { padding: 0 calc(40 * var(--u)) 0 calc(20 * var(--u)); border-left: 1px solid rgba(255,255,255,0.25); }

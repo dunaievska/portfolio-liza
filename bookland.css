@@ -189,7 +189,6 @@
 .bk-uf__tabs .bk-node::before { content: ""; position: absolute; left: 50%; top: calc(-28 * var(--u)); width: 1px; height: calc(28 * var(--u)); background: rgba(255, 255, 255, 0.35); }
 
 /* ---------- conclusion: compact ---------- */
-.bk-conc .cs-title { font-size: calc(120 * var(--u)); line-height: calc(116 * var(--u)); }
 .bk-conc .cs-psr { margin-top: calc(30 * var(--u)); }
 .bk-conc .cs-psr h3 { font-size: max(16px, calc(22 * var(--u))); }
 .bk-conc .cs-psr p { font-size: max(14px, calc(17 * var(--u))); }
@@ -246,7 +245,6 @@
   .bk-uf__link { height: 30px; }
   .bk-uf__drop { left: 50%; right: auto; height: 100%; }
   .bk-uf__bar, .bk-uf__tabs .bk-node::before { display: none; }
-  .bk-conc .cs-title { font-size: 15vw; line-height: 0.95; }
 }
 
 /* ---------- overview: process ---------- */

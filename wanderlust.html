@@ -9,9 +9,9 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796748662">
-  <link rel="stylesheet" href="case.css?v=1796748662">
-  <link rel="stylesheet" href="wanderlust.css?v=1796748662">
+  <link rel="stylesheet" href="styles.css?v=1796752710">
+  <link rel="stylesheet" href="case.css?v=1796752710">
+  <link rel="stylesheet" href="wanderlust.css?v=1796752710">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -125,44 +125,169 @@
       </div>
     </section>
 
-    <!-- ============ 02 BEFORE & AFTER ============ -->
-    <section class="cs cs--dark" id="before-after">
-      <div class="cs-bar"><span>WANDERLUST</span><span>BEFORE &amp; AFTER</span></div>
-      <p class="cs-label" data-fade>( 02 )&nbsp; BEFORE &amp; AFTER</p>
-      <h2 class="cs-title">BEFORE &amp; AFTER</h2>
-      <div class="wl-ba" data-compare>
-        <div class="wl-ba__col">
-          <p class="wl-ba__head" data-fade><span class="wl-pill">BEFORE</span>First version</p>
-          <figure class="cs-img wl-ba__win" data-img-reveal>
-            <img src="assets/wanderlust/before.webp" width="1340" height="1728" loading="lazy"
-                 alt="The first version of the main page: a busy dark photo collage, a floating search pill and flat country plates">
-          </figure>
-        </div>
-        <div class="wl-ba__col wl-ba__col--after">
-          <p class="wl-ba__head" data-fade><span class="wl-pill wl-pill--blue">AFTER</span>AI-assisted redesign · Claude</p>
-<div class="wl-ba__lit"><i class="wl-ba__glow"></i>
-          <figure class="cs-img wl-ba__win wl-ba__win--after" data-img-reveal>
-            <img src="assets/wanderlust/after.webp" width="1340" height="1728" loading="lazy"
-                 alt="The redesigned main page: a calm navy hero, a full search form and photo-led country cards">
-          </figure>
-          </div>
-        </div>
+    <!-- ============ 02 MY ROLE ============ -->
+    <section class="cs cs--dark" id="role">
+      <div class="cs-bar"><span>WANDERLUST</span><span>MY ROLE</span></div>
+      <p class="cs-label" data-fade>( 02 )&nbsp; MY ROLE</p>
+      <h2 class="cs-title">MY ROLE</h2>
+      <div class="wl-role">
+        <article class="wl-role__card" data-fade>
+          <h3>UX/UI DESIGNER</h3>
+          <p class="cs-text">I worked through the full design cycle: creative brief, brand archetype, competitor analysis, sitemap, wireframes and the final UI of the website, from the first search screen to booking.</p>
+          <figure class="wl-role__img"><img src="assets/wanderlust/role-brief.webp" width="1600" height="976" loading="lazy" alt="The Wanderlust creative brief: what we design, what the client builds, monetisation and who we sell to"></figure>
+        </article>
+        <article class="wl-role__card" data-fade>
+          <h3>BRAND &amp; STRATEGY</h3>
+          <p class="cs-text">I defined who we sell to, what value we sell and how success is measured: conversion rate and average revenue per paying user. Key function: search for flights and trips. Without it, the product loses its point.</p>
+          <figure class="wl-role__img"><img src="assets/wanderlust/role-strategy.webp" width="1600" height="976" loading="lazy" alt="The brand archetype board: Wanderlust over a coastline at night, with the strategy text"></figure>
+        </article>
       </div>
-      <p class="wl-kicker" data-fade>WHAT CHANGED</p>
-      <ul class="wl-changed">
-        <li data-fade><span>01</span><b>NAVIGATION</b><small>BEFORE</small><p>A floating search pill</p><small>AFTER</small><p>A full top bar: logo, sections and login</p></li>
-        <li data-fade><span>02</span><b>SEARCH</b><small>BEFORE</small><p>Category tabs only</p><small>AFTER</small><p>A real form: where, when, travellers and a clear CTA</p></li>
-        <li data-fade><span>03</span><b>HIERARCHY</b><small>BEFORE</small><p>A busy dark photo collage</p><small>AFTER</small><p>A calm navy hero that puts the headline first</p></li>
-        <li data-fade><span>04</span><b>COUNTRY CARDS</b><small>BEFORE</small><p>Flat plates with small images</p><small>AFTER</small><p>Photo-led cards with a ‘Details’ button</p></li>
-      </ul>
     </section>
 
-    <!-- ============ 03 FINAL DESIGN ============ -->
+    <!-- ============ 03 RESEARCH ============ -->
+    <section class="cs cs--light" id="research">
+      <div class="cs-bar"><span>WANDERLUST</span><span>RESEARCH</span></div>
+      <p class="cs-label" data-fade>( 03 )&nbsp; RESEARCH</p>
+      <h2 class="cs-title">RESEARCH</h2>
+      <div class="wl-research">
+        <article data-fade>
+          <span class="wl-research__n">01</span>
+          <h3>COMPETITIVE ANALYSIS</h3>
+          <p>A review of four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour. I compared their structure, search flows and the way they present tours and hot deals.</p>
+          <figure><img src="assets/wanderlust/research-1.webp" width="1128" height="1260" loading="lazy" alt="Four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour"></figure>
+        </article>
+        <article data-fade>
+          <span class="wl-research__n">02</span>
+          <h3>COLOUR &amp; TYPE</h3>
+          <p>Competitors use blue and orange with neutral sans-serifs. Wanderlust keeps a trusted navy and sky blue, adds a warm yellow accent, and pairs Montserrat with Open Sans.</p>
+          <figure><img src="assets/wanderlust/research-2.webp" width="1128" height="1260" loading="lazy" alt="Colours: deep navy #110B54, sky blue #0D99FF, sun yellow #F8C511, ink #14123A. Type: Montserrat Bold and Open Sans"></figure>
+        </article>
+        <article data-fade>
+          <span class="wl-research__n">03</span>
+          <h3>UI PATTERNS</h3>
+          <p>Big search forms on the first screen, photo-led tour cards and deal banners. Insight: keep the search front and centre, but make the page lighter, calmer and less crowded.</p>
+          <figure><img src="assets/wanderlust/research-3.webp" width="1128" height="1260" loading="lazy" alt="Competitor home pages: Coral Travel and Tripmydream with big search forms and deal banners"></figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 04 BRAND ARCHETYPE ============ -->
+    <section class="cs cs--light" id="archetype">
+      <div class="cs-bar"><span>WANDERLUST</span><span>BRAND ARCHETYPE</span></div>
+      <div class="wl-arch">
+        <div class="wl-arch__text">
+          <p class="cs-label" data-fade>( 04 )&nbsp; BRAND ARCHETYPE</p>
+          <h2 class="cs-title">THE<br>EXPLORER</h2>
+          <p class="cs-text" data-fade>Wanderlust means a strong desire to wander and explore the world. The brand speaks as the Explorer: independent, decisive and curious, for people for whom routine is a chain on their feet. Design keywords: simplicity, calm, lightness.</p>
+        </div>
+        <div class="wl-arch__boards" data-boards>
+          <figure><img src="assets/wanderlust/archetype-type.webp" width="650" height="952" loading="lazy" alt="Typography board: Mont Heavy for headings and San Francisco Pro for text"></figure>
+          <figure><img src="assets/wanderlust/archetype-wind.webp" width="650" height="952" loading="lazy" alt="Graphic motif board: wind, shown through waves, fabric, grass and autumn leaves"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 SITEMAP ============ -->
+    <section class="cs cs--dark" id="sitemap">
+      <div class="cs-bar"><span>WANDERLUST</span><span>SITEMAP</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 05 )&nbsp; INFORMATION ARCHITECTURE</p>
+          <h2 class="cs-title">SITEMAP</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>The site is built around five sections: Flights, Tours, Hotels, Country and Insurance, plus language (UA, EN, PL) and currency switches. Every path leads from search to a detail page and then to booking and payment.</p>
+      </div>
+      <dl class="wl-nums">
+        <div data-fade><dt data-count="8">8</dt><dd>MAIN SECTIONS</dd></div>
+        <div data-fade><dt data-count="37">37</dt><dd>PAGES &amp; STATES</dd></div>
+        <div data-fade><dt data-count="3">3</dt><dd>LANGUAGES</dd></div>
+        <div data-fade><dt data-count="5">5</dt><dd>CURRENCIES</dd></div>
+      </dl>
+      <div class="wl-map" data-map>
+        <p class="wl-map__root">WANDERLUST · HOME</p>
+        <i class="wl-map__stem"></i><i class="wl-map__bus"></i>
+        <ul class="wl-map__cols">
+          <li><span>01</span><b>HOME</b><small>6 pages</small><ul><li>Search bar</li><li>Benefits</li><li>Pay in parts</li><li>Holiday types</li><li>Turnkey tours</li><li>Deals</li></ul></li>
+          <li><span>02</span><b>FLIGHTS</b><small>3 pages</small><ul><li>Ticket search</li><li>Choose flight</li><li>Sign up &amp; payment</li></ul></li>
+          <li><span>03</span><b>TOURS</b><small>6 pages</small><ul><li>Tour search</li><li>Preferences</li><li>Tour list</li><li>Details &amp; reviews</li><li>Payment</li><li>Paid tour</li></ul></li>
+          <li><span>04</span><b>HOTELS</b><small>4 pages</small><ul><li>Search &amp; filters</li><li>Hotel page</li><li>Booking &amp; payment</li><li>Paid hotel</li></ul></li>
+          <li><span>05</span><b>COUNTRY</b><small>4 pages</small><ul><li>Country list</li><li>Selected country</li><li>Resorts &amp; details</li><li>Choose tour / hotel</li></ul></li>
+          <li><span>06</span><b>INSURANCE</b><small>5 pages</small><ul><li>About insurance</li><li>Calculate</li><li>Policy price</li><li>Personal info</li><li>Payment</li></ul></li>
+          <li><span>07</span><b>ACCOUNT</b><small>5 pages</small><ul><li>Sign in</li><li>Register</li><li>Forgot password</li><li>Confirm email</li><li>New password</li></ul></li>
+          <li><span>08</span><b>FAQ</b><small>4 pages</small><ul><li>Flights</li><li>Tours</li><li>Countries</li><li>Turnkey tour</li></ul></li>
+        </ul>
+        <div class="wl-map__global">
+          <p><small>GLOBAL · LANGUAGE</small>EN · UA · PL</p>
+          <p><small>GLOBAL · CURRENCY</small>UAH · USD · EUR · GBP · PLN</p>
+          <p><small>GLOBAL · FOOTER</small>Contacts · Social · Flights · Tours · Country</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 WIREFRAMES ============ -->
+    <section class="cs cs--light" id="wireframes">
+      <div class="cs-bar"><span>WANDERLUST</span><span>WIREFRAMES</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 06 )&nbsp; LO-FI WIREFRAMES &amp; USER FLOWS</p>
+          <h2 class="cs-title">WIREFRAMES</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>Before visual design I mapped the three core flows as lo-fi wireframes: from the first search to a paid booking. Each flow takes four steps, so the user always sees where they are and what comes next.</p>
+      </div>
+      <dl class="wl-nums wl-nums--light">
+        <div data-fade><dt>50+</dt><dd>WIREFRAME SCREENS</dd></div>
+        <div data-fade><dt data-count="3">3</dt><dd>CORE USER FLOWS</dd></div>
+        <div data-fade><dt data-count="4">4</dt><dd>STEPS TO PAYMENT</dd></div>
+        <div data-fade><dt data-count="7">7</dt><dd>SECTIONS COVERED</dd></div>
+      </dl>
+      <div class="wl-flow" data-flow>
+        <div class="wl-flow__head"><span class="wl-flow__no">01</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A FLIGHT</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Search → Payment</p></div>
+        <ol class="wl-flow__steps">
+          <li><figure><img src="assets/wanderlust/wf-1-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search tickets"></figure><span>01</span><b>Search tickets</b></li>
+          <li><figure><img src="assets/wanderlust/wf-1-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Choose flight"></figure><span>02</span><b>Choose flight</b></li>
+          <li><figure><img src="assets/wanderlust/wf-1-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Checkout"></figure><span>03</span><b>Checkout</b></li>
+          <li><figure><img src="assets/wanderlust/wf-1-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Payment"></figure><span>04</span><b>Payment</b></li>
+        </ol>
+      </div>
+      <div class="wl-flow" data-flow>
+        <div class="wl-flow__head"><span class="wl-flow__no">02</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A TOUR</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Preferences → Paid tour</p></div>
+        <ol class="wl-flow__steps">
+          <li><figure><img src="assets/wanderlust/wf-2-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search and preferences"></figure><span>01</span><b>Search &amp; preferences</b></li>
+          <li><figure><img src="assets/wanderlust/wf-2-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Tour list"></figure><span>02</span><b>Tour list</b></li>
+          <li><figure><img src="assets/wanderlust/wf-2-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Tour details"></figure><span>03</span><b>Tour details</b></li>
+          <li><figure><img src="assets/wanderlust/wf-2-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Paid tour"></figure><span>04</span><b>Paid tour</b></li>
+        </ol>
+      </div>
+      <div class="wl-flow" data-flow>
+        <div class="wl-flow__head"><span class="wl-flow__no">03</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A HOTEL</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Filters → Paid hotel</p></div>
+        <ol class="wl-flow__steps">
+          <li><figure><img src="assets/wanderlust/wf-3-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search and filters"></figure><span>01</span><b>Search &amp; filters</b></li>
+          <li><figure><img src="assets/wanderlust/wf-3-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Hotel page"></figure><span>02</span><b>Hotel page</b></li>
+          <li><figure><img src="assets/wanderlust/wf-3-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Booking and payment"></figure><span>03</span><b>Booking &amp; payment</b></li>
+          <li><figure><img src="assets/wanderlust/wf-3-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Paid hotel"></figure><span>04</span><b>Paid hotel</b></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 07 AI-ASSISTED REDESIGN ============ -->
+    <section class="cs cs--blue" id="ai">
+      <div class="cs-bar"><span>WANDERLUST</span><span>AI-ASSISTED REDESIGN</span></div>
+      <p class="cs-label" data-fade>( 07 )&nbsp; AI-ASSISTED REDESIGN</p>
+      <h2 class="cs-title wl-title--fit">DESIGNED WITH CLAUDE</h2>
+      <p class="cs-text wl-ai__lead" data-fade>I redesigned the Wanderlust main page together with Claude, Anthropic’s AI assistant, and then reviewed and refined the result myself in Figma.</p>
+      <ol class="wl-steps" data-steps>
+        <li><span>01</span><b>FIRST VERSION</b><p>My original concept: research, sitemap, wireframes and the first UI.</p></li>
+        <li class="is-on"><span>02</span><b>REDESIGN WITH CLAUDE</b><p>The main page reworked together with Claude AI.</p></li>
+        <li><span>03</span><b>DESIGNER’S REVIEW</b><p>I reviewed the result, refined it in Figma and aligned it to the brand and grid.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ 08 FINAL DESIGN ============ -->
     <section class="cs cs--light" id="final">
       <div class="cs-bar"><span>WANDERLUST</span><span>FINAL DESIGN</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 03 )&nbsp; FINAL DESIGN · DESKTOP &amp; MOBILE</p>
+          <p class="cs-label" data-fade>( 08 )&nbsp; FINAL DESIGN · DESKTOP &amp; MOBILE</p>
           <h2 class="cs-title">FINAL DESIGN</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>The final UI keeps the brand promise of simplicity, calm and lightness: a deep navy base, sky-blue actions, warm yellow accents and real travel photography. One search form leads every journey.</p>
@@ -224,161 +349,36 @@
       </div>
     </section>
 
-    <!-- ============ 04 AI-ASSISTED REDESIGN ============ -->
-    <section class="cs cs--blue" id="ai">
-      <div class="cs-bar"><span>WANDERLUST</span><span>AI-ASSISTED REDESIGN</span></div>
-      <p class="cs-label" data-fade>( 04 )&nbsp; AI-ASSISTED REDESIGN</p>
-      <h2 class="cs-title wl-title--fit">DESIGNED WITH CLAUDE</h2>
-      <p class="cs-text wl-ai__lead" data-fade>I redesigned the Wanderlust main page together with Claude, Anthropic’s AI assistant, and then reviewed and refined the result myself in Figma.</p>
-      <ol class="wl-steps" data-steps>
-        <li><span>01</span><b>FIRST VERSION</b><p>My original concept: research, sitemap, wireframes and the first UI.</p></li>
-        <li class="is-on"><span>02</span><b>REDESIGN WITH CLAUDE</b><p>The main page reworked together with Claude AI.</p></li>
-        <li><span>03</span><b>DESIGNER’S REVIEW</b><p>I reviewed the result, refined it in Figma and aligned it to the brand and grid.</p></li>
-      </ol>
-    </section>
-
-    <!-- ============ 05 MY ROLE ============ -->
-    <section class="cs cs--dark" id="role">
-      <div class="cs-bar"><span>WANDERLUST</span><span>MY ROLE</span></div>
-      <p class="cs-label" data-fade>( 05 )&nbsp; MY ROLE</p>
-      <h2 class="cs-title">MY ROLE</h2>
-      <div class="wl-role">
-        <article class="wl-role__card" data-fade>
-          <h3>UX/UI DESIGNER</h3>
-          <p class="cs-text">I worked through the full design cycle: creative brief, brand archetype, competitor analysis, sitemap, wireframes and the final UI of the website, from the first search screen to booking.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-brief.webp" width="1600" height="976" loading="lazy" alt="The Wanderlust creative brief: what we design, what the client builds, monetisation and who we sell to"></figure>
-        </article>
-        <article class="wl-role__card" data-fade>
-          <h3>BRAND &amp; STRATEGY</h3>
-          <p class="cs-text">I defined who we sell to, what value we sell and how success is measured: conversion rate and average revenue per paying user. Key function: search for flights and trips. Without it, the product loses its point.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-strategy.webp" width="1600" height="976" loading="lazy" alt="The brand archetype board: Wanderlust over a coastline at night, with the strategy text"></figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ 06 RESEARCH ============ -->
-    <section class="cs cs--light" id="research">
-      <div class="cs-bar"><span>WANDERLUST</span><span>RESEARCH</span></div>
-      <p class="cs-label" data-fade>( 06 )&nbsp; RESEARCH</p>
-      <h2 class="cs-title">RESEARCH</h2>
-      <div class="wl-research">
-        <article data-fade>
-          <span class="wl-research__n">01</span>
-          <h3>COMPETITIVE ANALYSIS</h3>
-          <p>A review of four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour. I compared their structure, search flows and the way they present tours and hot deals.</p>
-          <figure><img src="assets/wanderlust/research-1.webp" width="1128" height="1260" loading="lazy" alt="Four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour"></figure>
-        </article>
-        <article data-fade>
-          <span class="wl-research__n">02</span>
-          <h3>COLOUR &amp; TYPE</h3>
-          <p>Competitors use blue and orange with neutral sans-serifs. Wanderlust keeps a trusted navy and sky blue, adds a warm yellow accent, and pairs Montserrat with Open Sans.</p>
-          <figure><img src="assets/wanderlust/research-2.webp" width="1128" height="1260" loading="lazy" alt="Colours: deep navy #110B54, sky blue #0D99FF, sun yellow #F8C511, ink #14123A. Type: Montserrat Bold and Open Sans"></figure>
-        </article>
-        <article data-fade>
-          <span class="wl-research__n">03</span>
-          <h3>UI PATTERNS</h3>
-          <p>Big search forms on the first screen, photo-led tour cards and deal banners. Insight: keep the search front and centre, but make the page lighter, calmer and less crowded.</p>
-          <figure><img src="assets/wanderlust/research-3.webp" width="1128" height="1260" loading="lazy" alt="Competitor home pages: Coral Travel and Tripmydream with big search forms and deal banners"></figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ 07 BRAND ARCHETYPE ============ -->
-    <section class="cs cs--light" id="archetype">
-      <div class="cs-bar"><span>WANDERLUST</span><span>BRAND ARCHETYPE</span></div>
-      <div class="wl-arch">
-        <div class="wl-arch__text">
-          <p class="cs-label" data-fade>( 07 )&nbsp; BRAND ARCHETYPE</p>
-          <h2 class="cs-title">THE<br>EXPLORER</h2>
-          <p class="cs-text" data-fade>Wanderlust means a strong desire to wander and explore the world. The brand speaks as the Explorer: independent, decisive and curious, for people for whom routine is a chain on their feet. Design keywords: simplicity, calm, lightness.</p>
+    <!-- ============ 09 BEFORE & AFTER ============ -->
+    <section class="cs cs--dark" id="before-after">
+      <div class="cs-bar"><span>WANDERLUST</span><span>BEFORE &amp; AFTER</span></div>
+      <p class="cs-label" data-fade>( 09 )&nbsp; BEFORE &amp; AFTER</p>
+      <h2 class="cs-title">BEFORE &amp; AFTER</h2>
+      <div class="wl-ba" data-compare>
+        <div class="wl-ba__col">
+          <p class="wl-ba__head" data-fade><span class="wl-pill">BEFORE</span>First version</p>
+          <figure class="cs-img wl-ba__win" data-img-reveal>
+            <img src="assets/wanderlust/before.webp" width="1340" height="1728" loading="lazy"
+                 alt="The first version of the main page: a busy dark photo collage, a floating search pill and flat country plates">
+          </figure>
         </div>
-        <div class="wl-arch__boards" data-boards>
-          <figure><img src="assets/wanderlust/archetype-type.webp" width="650" height="952" loading="lazy" alt="Typography board: Mont Heavy for headings and San Francisco Pro for text"></figure>
-          <figure><img src="assets/wanderlust/archetype-wind.webp" width="650" height="952" loading="lazy" alt="Graphic motif board: wind, shown through waves, fabric, grass and autumn leaves"></figure>
+        <div class="wl-ba__col wl-ba__col--after">
+          <p class="wl-ba__head" data-fade><span class="wl-pill wl-pill--blue">AFTER</span>AI-assisted redesign · Claude</p>
+<div class="wl-ba__lit"><i class="wl-ba__glow"></i>
+          <figure class="cs-img wl-ba__win wl-ba__win--after" data-img-reveal>
+            <img src="assets/wanderlust/after.webp" width="1340" height="1728" loading="lazy"
+                 alt="The redesigned main page: a calm navy hero, a full search form and photo-led country cards">
+          </figure>
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- ============ 08 SITEMAP ============ -->
-    <section class="cs cs--dark" id="sitemap">
-      <div class="cs-bar"><span>WANDERLUST</span><span>SITEMAP</span></div>
-      <div class="cs-head">
-        <div>
-          <p class="cs-label" data-fade>( 08 )&nbsp; INFORMATION ARCHITECTURE</p>
-          <h2 class="cs-title">SITEMAP</h2>
-        </div>
-        <p class="cs-text cs-head__aside" data-fade>The site is built around five sections: Flights, Tours, Hotels, Country and Insurance, plus language (UA, EN, PL) and currency switches. Every path leads from search to a detail page and then to booking and payment.</p>
-      </div>
-      <dl class="wl-nums">
-        <div data-fade><dt data-count="8">8</dt><dd>MAIN SECTIONS</dd></div>
-        <div data-fade><dt data-count="37">37</dt><dd>PAGES &amp; STATES</dd></div>
-        <div data-fade><dt data-count="3">3</dt><dd>LANGUAGES</dd></div>
-        <div data-fade><dt data-count="5">5</dt><dd>CURRENCIES</dd></div>
-      </dl>
-      <div class="wl-map" data-map>
-        <p class="wl-map__root">WANDERLUST · HOME</p>
-        <i class="wl-map__stem"></i><i class="wl-map__bus"></i>
-        <ul class="wl-map__cols">
-          <li><span>01</span><b>HOME</b><small>6 pages</small><ul><li>Search bar</li><li>Benefits</li><li>Pay in parts</li><li>Holiday types</li><li>Turnkey tours</li><li>Deals</li></ul></li>
-          <li><span>02</span><b>FLIGHTS</b><small>3 pages</small><ul><li>Ticket search</li><li>Choose flight</li><li>Sign up &amp; payment</li></ul></li>
-          <li><span>03</span><b>TOURS</b><small>6 pages</small><ul><li>Tour search</li><li>Preferences</li><li>Tour list</li><li>Details &amp; reviews</li><li>Payment</li><li>Paid tour</li></ul></li>
-          <li><span>04</span><b>HOTELS</b><small>4 pages</small><ul><li>Search &amp; filters</li><li>Hotel page</li><li>Booking &amp; payment</li><li>Paid hotel</li></ul></li>
-          <li><span>05</span><b>COUNTRY</b><small>4 pages</small><ul><li>Country list</li><li>Selected country</li><li>Resorts &amp; details</li><li>Choose tour / hotel</li></ul></li>
-          <li><span>06</span><b>INSURANCE</b><small>5 pages</small><ul><li>About insurance</li><li>Calculate</li><li>Policy price</li><li>Personal info</li><li>Payment</li></ul></li>
-          <li><span>07</span><b>ACCOUNT</b><small>5 pages</small><ul><li>Sign in</li><li>Register</li><li>Forgot password</li><li>Confirm email</li><li>New password</li></ul></li>
-          <li><span>08</span><b>FAQ</b><small>4 pages</small><ul><li>Flights</li><li>Tours</li><li>Countries</li><li>Turnkey tour</li></ul></li>
-        </ul>
-        <div class="wl-map__global">
-          <p><small>GLOBAL · LANGUAGE</small>EN · UA · PL</p>
-          <p><small>GLOBAL · CURRENCY</small>UAH · USD · EUR · GBP · PLN</p>
-          <p><small>GLOBAL · FOOTER</small>Contacts · Social · Flights · Tours · Country</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 09 WIREFRAMES ============ -->
-    <section class="cs cs--light" id="wireframes">
-      <div class="cs-bar"><span>WANDERLUST</span><span>WIREFRAMES</span></div>
-      <div class="cs-head">
-        <div>
-          <p class="cs-label" data-fade>( 09 )&nbsp; LO-FI WIREFRAMES &amp; USER FLOWS</p>
-          <h2 class="cs-title">WIREFRAMES</h2>
-        </div>
-        <p class="cs-text cs-head__aside" data-fade>Before visual design I mapped the three core flows as lo-fi wireframes: from the first search to a paid booking. Each flow takes four steps, so the user always sees where they are and what comes next.</p>
-      </div>
-      <dl class="wl-nums wl-nums--light">
-        <div data-fade><dt>50+</dt><dd>WIREFRAME SCREENS</dd></div>
-        <div data-fade><dt data-count="3">3</dt><dd>CORE USER FLOWS</dd></div>
-        <div data-fade><dt data-count="4">4</dt><dd>STEPS TO PAYMENT</dd></div>
-        <div data-fade><dt data-count="7">7</dt><dd>SECTIONS COVERED</dd></div>
-      </dl>
-      <div class="wl-flow" data-flow>
-        <div class="wl-flow__head"><span class="wl-flow__no">01</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A FLIGHT</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Search → Payment</p></div>
-        <ol class="wl-flow__steps">
-          <li><figure><img src="assets/wanderlust/wf-1-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search tickets"></figure><span>01</span><b>Search tickets</b></li>
-          <li><figure><img src="assets/wanderlust/wf-1-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Choose flight"></figure><span>02</span><b>Choose flight</b></li>
-          <li><figure><img src="assets/wanderlust/wf-1-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Checkout"></figure><span>03</span><b>Checkout</b></li>
-          <li><figure><img src="assets/wanderlust/wf-1-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Payment"></figure><span>04</span><b>Payment</b></li>
-        </ol>
-      </div>
-      <div class="wl-flow" data-flow>
-        <div class="wl-flow__head"><span class="wl-flow__no">02</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A TOUR</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Preferences → Paid tour</p></div>
-        <ol class="wl-flow__steps">
-          <li><figure><img src="assets/wanderlust/wf-2-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search and preferences"></figure><span>01</span><b>Search &amp; preferences</b></li>
-          <li><figure><img src="assets/wanderlust/wf-2-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Tour list"></figure><span>02</span><b>Tour list</b></li>
-          <li><figure><img src="assets/wanderlust/wf-2-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Tour details"></figure><span>03</span><b>Tour details</b></li>
-          <li><figure><img src="assets/wanderlust/wf-2-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Paid tour"></figure><span>04</span><b>Paid tour</b></li>
-        </ol>
-      </div>
-      <div class="wl-flow" data-flow>
-        <div class="wl-flow__head"><span class="wl-flow__no">03</span><div class="wl-flow__t"><p class="wl-kicker">USER FLOW</p><h3 class="wl-h3">BOOK A HOTEL</h3></div><i></i><p class="wl-flow__meta"><b>4 screens</b>Filters → Paid hotel</p></div>
-        <ol class="wl-flow__steps">
-          <li><figure><img src="assets/wanderlust/wf-3-1.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Search and filters"></figure><span>01</span><b>Search &amp; filters</b></li>
-          <li><figure><img src="assets/wanderlust/wf-3-2.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Hotel page"></figure><span>02</span><b>Hotel page</b></li>
-          <li><figure><img src="assets/wanderlust/wf-3-3.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Booking and payment"></figure><span>03</span><b>Booking &amp; payment</b></li>
-          <li><figure><img src="assets/wanderlust/wf-3-4.webp" width="574" height="402" loading="lazy" alt="Lo-fi wireframe: Paid hotel"></figure><span>04</span><b>Paid hotel</b></li>
-        </ol>
-      </div>
+      <p class="wl-kicker" data-fade>WHAT CHANGED</p>
+      <ul class="wl-changed">
+        <li data-fade><span>01</span><b>NAVIGATION</b><small>BEFORE</small><p>A floating search pill</p><small>AFTER</small><p>A full top bar: logo, sections and login</p></li>
+        <li data-fade><span>02</span><b>SEARCH</b><small>BEFORE</small><p>Category tabs only</p><small>AFTER</small><p>A real form: where, when, travellers and a clear CTA</p></li>
+        <li data-fade><span>03</span><b>HIERARCHY</b><small>BEFORE</small><p>A busy dark photo collage</p><small>AFTER</small><p>A calm navy hero that puts the headline first</p></li>
+        <li data-fade><span>04</span><b>COUNTRY CARDS</b><small>BEFORE</small><p>Flat plates with small images</p><small>AFTER</small><p>Photo-led cards with a ‘Details’ button</p></li>
+      </ul>
     </section>
 
     <!-- ============ 10 CONCLUSION ============ -->
@@ -438,9 +438,9 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796748662"></script>
-  <script src="case.js?v=1796748662"></script>
-  <script src="wanderlust.js?v=1796748662"></script>
-  <script src="planefx.js?v=1796748662"></script>
+  <script src="lines.js?v=1796752710"></script>
+  <script src="case.js?v=1796752710"></script>
+  <script src="wanderlust.js?v=1796752710"></script>
+  <script src="planefx.js?v=1796752710"></script>
 </body>
 </html>

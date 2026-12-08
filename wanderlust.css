@@ -78,7 +78,6 @@
 .wl-browser__shine { position: absolute; inset: 5.5% 4.8% 16.6% 7.2%; overflow: hidden; border-radius: calc(10 * var(--u)); background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%); translate: -120% 0; pointer-events: none; }
 
 /* conclusion: compact */
-.case--wl #conclusion .cs-title { font-size: calc(120 * var(--u)); line-height: calc(116 * var(--u)); }
 .case--wl #conclusion .cs-stats { margin: calc(44 * var(--u)) 0 calc(40 * var(--u)); }
 .case--wl #conclusion .cs-stats > div { padding-left: calc(24 * var(--u)); border-left: 1px solid rgba(255, 255, 255, 0.25); }
 .case--wl #conclusion .cs-stats dt { font-size: calc(96 * var(--u)); line-height: 1; }
@@ -308,7 +307,7 @@
 }
 
 /* AI redesign */
-.wl-title--fit { font-size: calc(158 * var(--u)); line-height: calc(156 * var(--u)); white-space: nowrap; }
+.wl-title--fit { white-space: nowrap; }
 .wl-ai__lead { width: calc(720 * var(--u)); margin-top: calc(40 * var(--u)) !important; }
 .wl-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); margin: calc(60 * var(--u)) 0 0; padding: 0; list-style: none; counter-reset: s; }
 .wl-steps li {
@@ -436,7 +435,6 @@
   .wl-flow__meta b { display: inline; margin-right: 6px; }
   .wl-flow__steps li::after { display: none; }
   .wl-flow__steps span { top: 14px; left: 14px; min-width: 24px; height: 24px; font-size: 11px; }
-  .case--wl #conclusion .cs-title { font-size: 15vw; line-height: 0.95; }
   .case--wl #conclusion .cs-stats > div { padding-left: 14px; }
   .case--wl #conclusion .cs-stats dt { font-size: 16vw; }
   .wl-win__bar { height: 24px; gap: 5px; }
