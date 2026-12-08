@@ -115,7 +115,8 @@
       .to(chars, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.9, stagger: { each: 0.04, from: "center" }, ease: "power3.out" }, 1.05)
       .to(s.fx.querySelector(".sfx__sub"), { autoAlpha: 1, duration: 0.6 }, 1.4)
       .to(s.state, { emit: 2, duration: 0.6 }, 1.2)
-      .to({}, { duration: 0.35 });
+      .to({}, { duration: 0.2 })
+      .timeScale(1.7);
   }
 
   /* ---------- arriving ---------- */
@@ -128,7 +129,7 @@
     gsap.set(targets, { filter: "blur(16px)" });
     const chars = s.fx.querySelectorAll(".sfx__title span");
     gsap.timeline({
-      delay: 0.45,
+      delay: 0.15,
       onComplete: () => { s.stop(); kill(s.fx); gsap.set(targets, { clearProps: "filter" }); },
     })
       .to(s.fx.querySelectorAll(".sfx__kicker, .sfx__sub"), { autoAlpha: 0, y: -10, duration: 0.5, ease: "power2.in" }, 0)
@@ -137,7 +138,8 @@
       .to(s.fx.querySelector(".sfx__base"), { autoAlpha: 0, duration: 1.5, ease: "power2.inOut" }, 0.45)
       .to(s.fx.querySelector(".sfx__glow"), { autoAlpha: 0, scale: 1.4, duration: 1.2 }, 0.35)
       .to(targets, { filter: "blur(0px)", duration: 1.7, ease: "power2.out" }, 0.6)
-      .to(s.state, { fade: 0, duration: 1.5, ease: "power2.in" }, 1.0);
+      .to(s.state, { fade: 0, duration: 1.5, ease: "power2.in" }, 1.0)
+      .timeScale(1.7);
   }
 
   const stored = sessionStorage.getItem(KEY);

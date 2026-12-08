@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796771932">
-  <link rel="stylesheet" href="case.css?v=1796771932">
+  <link rel="stylesheet" href="styles.css?v=1796772220">
+  <link rel="stylesheet" href="case.css?v=1796772220">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -410,8 +410,17 @@
           <p class="cs-label" data-fade>( 05 )&nbsp; USABILITY TESTING</p>
           <h2 class="cs-title">TESTING<br>THE DESIGN</h2>
         </div>
-        <p class="cs-text cs-head__aside" data-fade>Before handing the design to development I checked it against the two personas: scenarios from their goals and fears, an expert heuristic review of every key flow, a contrast check and a ranked list of fixes. The moderated test with the 5 interview respondents runs on the same scenarios.</p>
+        <p class="cs-text cs-head__aside" data-fade>Evaluation before development: hypotheses from the interviews, scenarios from the two personas, an expert heuristic review of four key flows and a WCAG contrast check, ending in a prioritised backlog. The moderated test with the 5 respondents is planned on the same scenarios, with a clear bar to ship.</p>
       </div>
+
+
+      <ol class="cbt-status" data-fade aria-label="Research status">
+        <li class="is-done"><i>✓</i><b>User interviews</b><small>5 respondents · 27 questions</small></li>
+        <li class="is-done"><i>✓</i><b>Heuristic review</b><small>4 flows · 6 findings</small></li>
+        <li class="is-done"><i>✓</i><b>Accessibility check</b><small>WCAG 2.2 AA · 2 fails</small></li>
+        <li class="is-next"><i>4</i><b>Moderated test</b><small>Planned · 5 people · 30 min</small></li>
+        <li class="is-next"><i>5</i><b>SUS &amp; iteration</b><small>Planned · after the test</small></li>
+      </ol>
 
       <dl class="cbt-plan">
         <div data-fade><dt>( GOAL )</dt><dd>Can a stressed smoker get help during a craving and see real progress without thinking?</dd></div>
@@ -419,6 +428,32 @@
         <div data-fade><dt>( PARTICIPANTS )</dt><dd>The 5 interview respondents, aged 22–45, plus recruits matched to Kateryna and Pasha</dd></div>
         <div data-fade><dt>( METRICS )</dt><dd>Task success, time on task, errors, a one-question ease score after each task, SUS at the end</dd></div>
       </dl>
+
+      <div class="cbt-two">
+        <div>
+          <p class="cbt-k" data-fade>( HYPOTHESES TO PROVE OR KILL )</p>
+          <ol class="cbt-hyp">
+            <li data-fade><b>H1</b><p>If craving help is one tap from Home, a stressed user starts breathing in under 30 seconds.</p><small>Interviews: 3 of 5 asked for a craving button</small></li>
+            <li data-fade><b>H2</b><p>Days, money and cigarettes on Home answer “is it worth it?” without any navigation.</p><small>Interviews: 4 of 5 want this on the first screen</small></li>
+            <li data-fade><b>H3</b><p>A “Log a slip” action keeps people who smoked once in the app instead of deleting it.</p><small>Interviews: apps were dropped within days</small></li>
+          </ol>
+        </div>
+        <div>
+          <p class="cbt-k" data-fade>( ONE SESSION · 30 MIN )</p>
+          <div class="cbt-proto" data-fade role="img" aria-label="Session plan: 3 minutes intro, 4 minutes warm-up, 16 minutes tasks T1 to T4, 4 minutes SUS questionnaire, 3 minutes debrief">
+            <span style="--m:3">Intro<small>3′</small></span>
+            <span style="--m:4">Warm-up<small>4′</small></span>
+            <span style="--m:16" class="is-main">Tasks T1–T4 · think aloud<small>16′</small></span>
+            <span style="--m:4">SUS<small>4′</small></span>
+            <span style="--m:3">Debrief<small>3′</small></span>
+          </div>
+          <ul class="cbt-rules">
+            <li data-fade><b>Success</b> task done without a hint, within the pass limit</li>
+            <li data-fade><b>Severity</b> Nielsen 0–4: frequency × impact × persistence</li>
+            <li data-fade><b>Bar to ship</b> ≥ 4 of 5 pass T1 and T2, SUS ≥ 68 (industry average)</li>
+          </ul>
+        </div>
+      </div>
 
       <p class="cbt-k" data-fade>( SCENARIOS FROM THE PERSONAS )</p>
       <ol class="cbt-tasks">
@@ -459,6 +494,39 @@
             <div title="Outlined Log in button: 1.6:1, needs 3:1"><span>“Log in” button</span><i class="cbt-track"><i class="cbt-fill s3" style="--v:0.32"></i></i><b>1.6:1</b></div>
           </div>
           <p class="cbt-chart__note">Both fail. Scale 0–5:1</p>
+        </figure>
+      </div>
+
+      <div class="cbt-two cbt-two--charts">
+        <figure class="cbt-chart" data-fade>
+          <figcaption><b>Where the issues sit</b><span>Findings by flow and severity. Copy slips repeat in every flow</span></figcaption>
+          <table class="cbt-heat">
+            <thead><tr><th></th><th scope="col">Major</th><th scope="col">Minor</th><th scope="col">Cosmetic</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Onboarding</th><td class="cbt-hm cbt-hm--s3" data-n="0">–</td><td class="cbt-hm cbt-hm--s2" data-n="1">1</td><td class="cbt-hm cbt-hm--s1" data-n="1">1</td><td class="cbt-tot">2</td></tr>
+            <tr><th scope="row">Home</th><td class="cbt-hm cbt-hm--s3" data-n="1">1</td><td class="cbt-hm cbt-hm--s2" data-n="0">–</td><td class="cbt-hm cbt-hm--s1" data-n="1">1</td><td class="cbt-tot">2</td></tr>
+            <tr><th scope="row">Craving &amp; AI coach</th><td class="cbt-hm cbt-hm--s3" data-n="1">1</td><td class="cbt-hm cbt-hm--s2" data-n="1">1</td><td class="cbt-hm cbt-hm--s1" data-n="1">1</td><td class="cbt-tot">3</td></tr>
+            <tr><th scope="row">Health</th><td class="cbt-hm cbt-hm--s3" data-n="0">–</td><td class="cbt-hm cbt-hm--s2" data-n="1">1</td><td class="cbt-hm cbt-hm--s1" data-n="1">1</td><td class="cbt-tot">2</td></tr>
+            </tbody>
+          </table>
+          <p class="cbt-chart__note">The craving flow carries the most risk: it is the moment the app exists for</p>
+        </figure>
+        <figure class="cbt-chart" data-fade>
+          <figcaption><b>Impact vs effort</b><span>My estimate, used to order the next sprint</span></figcaption>
+          <div class="cbt-ie" role="img" aria-label="Impact versus effort: SOS in one tap high impact medium effort; log a slip high impact higher effort; contrast and copy medium impact low effort; health sources medium impact low effort; labelled mood scale lower impact low effort">
+            <span class="cbt-ie__q cbt-ie__q--1">QUICK WINS</span>
+            <span class="cbt-ie__q cbt-ie__q--2">BIG BETS</span>
+            <span class="cbt-ie__q cbt-ie__q--3">FILL-INS</span>
+            <span class="cbt-ie__q cbt-ie__q--4">LATER</span>
+            <i class="cbt-dot s3" style="--x:56;--y:80" title="SOS in one tap"><em>SOS in one tap</em></i>
+            <i class="cbt-dot s3 is-l" style="--x:84;--y:64" title="Log a slip"><em>Log a slip</em></i>
+            <i class="cbt-dot s2" style="--x:20;--y:66" title="Contrast &amp; copy"><em>Contrast &amp; copy</em></i>
+            <i class="cbt-dot s2" style="--x:30;--y:55" title="Health sources"><em>Health sources</em></i>
+            <i class="cbt-dot s2" style="--x:24;--y:36" title="Labelled mood scale"><em>Mood scale</em></i>
+            <span class="cbt-ie__ax cbt-ie__ax--x">EFFORT →</span>
+            <span class="cbt-ie__ax cbt-ie__ax--y">IMPACT →</span>
+          </div>
+          <p class="cbt-chart__note">Contrast, copy and sources ship first; SOS and slip logging go to the test as prototypes</p>
         </figure>
       </div>
 
@@ -653,8 +721,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796771932"></script>
-  <script src="case.js?v=1796771932"></script>
-  <script src="smokefx.js?v=1796771932"></script>
+  <script src="lines.js?v=1796772220"></script>
+  <script src="case.js?v=1796772220"></script>
+  <script src="smokefx.js?v=1796772220"></script>
 </body>
 </html>
