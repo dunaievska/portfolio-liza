@@ -632,3 +632,25 @@ a:hover > .arr--up { transform: translateY(-25%); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
+
+/* =====================================================================
+   Plane transition (planefx.js): home <-> Wanderlust
+   ===================================================================== */
+html.pfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 400; background: var(--pfx-sky, #110b54); }
+.pfx { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: auto; }
+.pfx__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pfx__fat, .pfx__sky { stroke: var(--sky); fill: var(--sky); }
+.pfx__fat { fill: none; }
+.pfx__trail { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5; stroke-linecap: round; transform: translate(-7px, 5px); }
+.pfx__trail--b { stroke: rgba(255, 255, 255, 0.45); transform: translate(7px, -5px); }
+.pfx__plane { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); }
+.pfx__clouds { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.pfx.is-covered .pfx__clouds { opacity: 1; }
+.pfx__clouds i { position: absolute; left: 0; width: var(--w); height: calc(var(--w) * 0.28); border-radius: 99px; background: #fff; filter: blur(6px); }
+.pfx__clouds i::before { content: ""; position: absolute; left: 22%; bottom: 35%; width: 45%; height: 130%; border-radius: 50%; background: inherit; }
+.pfx__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2em; padding: 0 20px; color: #fff; text-align: center; pointer-events: none; }
+.pfx__kicker { margin: 0; color: #f8c511; font-size: max(14px, calc(22 * var(--u))); letter-spacing: 0.06em; }
+.pfx__title { margin: 0; overflow: hidden; font-size: clamp(54px, calc(170 * var(--u)), 220px); line-height: 1.02; white-space: nowrap; }
+.pfx__title span { display: inline-block; }
+.pfx__chip { margin: 0.9em 0 0; padding: 0.7em 1.4em; border: 1px dashed rgba(255, 255, 255, 0.45); border-radius: 99px; background: rgba(255, 255, 255, 0.08); font-family: var(--sans); font-size: max(11px, calc(15 * var(--u))); letter-spacing: 0.08em; }
+@media (max-width: 767px) { .pfx__title { font-size: 13vw; white-space: normal; } }
