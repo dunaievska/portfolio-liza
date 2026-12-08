@@ -104,18 +104,19 @@
     });
   }
 
-  /* ---------- section visuals: open like a window, then parallax inside ---------- */
+  /* ---------- section visuals: the card opens like a window, the phone rises into it,
+     the floating cards pop in; on scroll the phone and cards drift at different depths ---------- */
   $$("[data-visual]").forEach((fig) => {
-    const img = $("img", fig);
-    gsap.set(img, { scale: 1.12 });
+    const ph = $(".ph", fig);
+    const cards = $$(".lp-fc", fig);
     gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 85%" } })
-      .fromTo(fig, { clipPath: "inset(18% 10% 18% 10% round 48px)", y: 60 },
+      .fromTo(fig, { clipPath: "inset(14% 8% 14% 8% round 48px)", y: 60 },
         { clipPath: "inset(0% 0% 0% 0% round 0px)", y: 0, duration: 1.5, ease: "expo.inOut" })
-      .from(img, { scale: 1.4, duration: 2, ease: "expo.out" }, 0.15);
-    gsap.fromTo(img, { yPercent: -4 }, {
-      yPercent: 4, ease: "none",
-      scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: 0.8 },
-    });
+      .from(ph, { yPercent: 22, rotation: 4, duration: 1.8, ease: "expo.out" }, 0.2)
+      .from(cards, { scale: 0.7, autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.14, ease: "back.out(1.7)" }, 0.75);
+    const st = { trigger: fig, start: "top bottom", end: "bottom top", scrub: 0.8 };
+    gsap.fromTo(ph, { y: () => fig.offsetWidth * 0.05 }, { y: () => -fig.offsetWidth * 0.05, ease: "none", scrollTrigger: { ...st, invalidateOnRefresh: true } });
+    cards.forEach((el, i) => gsap.fromTo(el, { yPercent: 30 + i * 15 }, { yPercent: -30 - i * 15, ease: "none", scrollTrigger: st }));
   });
 
   /* ---------- health tiles: the rings spin into place ---------- */
