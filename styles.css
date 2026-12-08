@@ -636,21 +636,65 @@ a:hover > .arr--up { transform: translateY(-25%); }
 /* =====================================================================
    Plane transition (planefx.js): home <-> Wanderlust
    ===================================================================== */
-html.pfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 400; background: var(--pfx-sky, #110b54); }
-.pfx { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: auto; }
+html.pfx-arrive body::after, html.sfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 400; background: var(--pfx-sky, #110b54); }
+.pfx { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: auto; perspective: 900px; }
+.pfx__back { position: absolute; inset: 0; background: radial-gradient(120% 90% at 80% 10%, var(--sky2), var(--sky) 60%); }
 .pfx__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pfx__fat, .pfx__sky { stroke: var(--sky); fill: var(--sky); }
-.pfx__fat { fill: none; }
-.pfx__trail { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5; stroke-linecap: round; transform: translate(-7px, 5px); }
-.pfx__trail--b { stroke: rgba(255, 255, 255, 0.45); transform: translate(7px, -5px); }
-.pfx__plane { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); }
-.pfx__clouds { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
-.pfx.is-covered .pfx__clouds { opacity: 1; }
+.pfx__fat { fill: none; stroke: url(#pfxG); stroke-linecap: round; }
+.pfx__trail { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5; stroke-linecap: round; transform: translate(-8px, 6px); }
+.pfx__trail--b { stroke: rgba(255, 255, 255, 0.45); transform: translate(8px, -6px); }
+.pfx__plane { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.4)); }
+.pfx__ghost { opacity: 0.18; }
+.pfx__ghost + .pfx__ghost { opacity: 0.1; }
+.pfx__ghost + .pfx__ghost + .pfx__ghost { opacity: 0.05; }
+.pfx__sun { position: absolute; top: 10%; width: 60vmin; height: 60vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 170, 0.75), rgba(248, 197, 17, 0.25) 40%, rgba(248, 197, 17, 0) 100%); pointer-events: none; mix-blend-mode: screen; }
+.pfx__clouds, .pfx__lines { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.pfx.is-covered .pfx__clouds, .pfx.is-covered .pfx__lines { opacity: 1; }
 .pfx__clouds i { position: absolute; left: 0; width: var(--w); height: calc(var(--w) * 0.28); border-radius: 99px; background: #fff; filter: blur(6px); }
 .pfx__clouds i::before { content: ""; position: absolute; left: 22%; bottom: 35%; width: 45%; height: 130%; border-radius: 50%; background: inherit; }
+.pfx__lines i { position: absolute; left: 0; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)); }
 .pfx__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2em; padding: 0 20px; color: #fff; text-align: center; pointer-events: none; }
 .pfx__kicker { margin: 0; color: #f8c511; font-size: max(14px, calc(22 * var(--u))); letter-spacing: 0.06em; }
-.pfx__title { margin: 0; overflow: hidden; font-size: clamp(54px, calc(170 * var(--u)), 220px); line-height: 1.02; white-space: nowrap; }
+.pfx__title { margin: 0; overflow: hidden; font-size: clamp(54px, calc(160 * var(--u)), 210px); line-height: 1.02; white-space: nowrap; }
 .pfx__title span { display: inline-block; }
-.pfx__chip { margin: 0.9em 0 0; padding: 0.7em 1.4em; border: 1px dashed rgba(255, 255, 255, 0.45); border-radius: 99px; background: rgba(255, 255, 255, 0.08); font-family: var(--sans); font-size: max(11px, calc(15 * var(--u))); letter-spacing: 0.08em; }
-@media (max-width: 767px) { .pfx__title { font-size: 13vw; white-space: normal; } }
+/* the boarding pass */
+.pfx__pass { position: relative; display: flex; margin-top: 0.8em; border-radius: 16px; background: #fff; color: #110b54; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); font-size: clamp(11px, calc(14 * var(--u)), 16px); text-align: left; }
+.pfx__pass small { display: block; color: #8a88a6; font-family: var(--sans); font-size: 0.75em; letter-spacing: 0.1em; }
+.pfx__pass b { display: block; font-weight: 400; font-size: 2.6em; line-height: 1; }
+.pfx__pass em { display: block; margin-top: 0.3em; color: #6b6b80; font-family: var(--sans); font-style: normal; font-size: 0.75em; letter-spacing: 0.06em; }
+.pfx__pass-main { display: flex; align-items: center; gap: 1.6em; padding: 1.2em 1.6em; }
+.pfx__pass-fly { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: #f8c511; color: #110b54; }
+.pfx__pass-fly svg { width: 1.4em; height: 1.4em; }
+.pfx__pass-perf { width: 0; border-left: 2px dashed #d5d3e3; margin: 0.8em 0; }
+.pfx__pass-stub { display: flex; gap: 1.2em; align-items: center; padding: 1.2em 1.6em; }
+.pfx__pass-stub b { font-size: 1.8em; }
+.pfx__stamp { position: absolute; right: -1em; top: -1.1em; padding: 0.35em 0.8em; border: 2px solid #ef2b3d; border-radius: 6px; background: rgba(255, 255, 255, 0.9); color: #ef2b3d; font-size: 1.1em; letter-spacing: 0.06em; rotate: -12deg; }
+/* the airplane window */
+.pfx__port { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 46% / 34%; box-shadow: 0 0 0 300vmax var(--sky); }
+.pfx__glass { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35); }
+.pfx__shade { position: absolute; inset: 0; background: linear-gradient(180deg, #eef0f6 0%, #d6dae6 70%, #c3c8d8 100%); }
+.pfx__shade i { position: absolute; left: 35%; right: 35%; bottom: 8%; height: 6%; border-radius: 99px; background: #aeb4c6; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2); }
+.pfx__shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%); }
+.pfx__frame { position: absolute; inset: -5%; border-radius: 46% / 34%; border: max(10px, 2.4vmin) solid #e9ecf3; box-shadow: inset 0 0 0 3px #c4c9d6, inset 0 10px 24px rgba(0, 0, 0, 0.35), 0 20px 50px rgba(0, 0, 0, 0.45); pointer-events: none; }
+@media (max-width: 767px) {
+  .pfx__title { font-size: 13vw; white-space: normal; }
+  .pfx__pass { font-size: 10px; }
+  .pfx__pass-main { gap: 1em; padding: 1em 1.2em; }
+  .pfx__pass-stub { padding: 1em; }
+}
+
+/* =====================================================================
+   Smoke transition (smokefx.js): home <-> Clean Break
+   ===================================================================== */
+html.sfx-arrive { --pfx-sky: #062a25; }
+.sfx { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: auto; }
+.sfx__base { position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 60%, #0f5247 0%, #0b3e36 45%, #062a25 100%); }
+.sfx__cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sfx__glow { position: absolute; left: 50%; top: 50%; width: 90vmin; height: 90vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(143, 240, 214, 0.28), rgba(143, 240, 214, 0)); pointer-events: none; }
+.sfx__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; padding: 0 20px; color: #fff; text-align: center; pointer-events: none; }
+.sfx__kicker { margin: 0; color: #8ff0d6; font-size: max(14px, calc(22 * var(--u))); letter-spacing: 0.06em; }
+.sfx__title { margin: 0; font-size: clamp(54px, calc(170 * var(--u)), 220px); line-height: 1.02; white-space: nowrap; text-shadow: 0 0 40px rgba(143, 240, 214, 0.35); }
+.sfx__title span { display: inline-block; }
+.sfx__sub { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0; color: rgba(255, 255, 255, 0.75); font-family: var(--sans); font-size: max(11px, calc(15 * var(--u))); letter-spacing: 0.14em; }
+.sfx__sub i { width: 40px; height: 1px; background: rgba(143, 240, 214, 0.6); }
+@media (max-width: 767px) { .sfx__title { font-size: 13vw; white-space: normal; } }
