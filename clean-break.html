@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796747634">
-  <link rel="stylesheet" href="case.css?v=1796747634">
+  <link rel="stylesheet" href="styles.css?v=1796748662">
+  <link rel="stylesheet" href="case.css?v=1796748662">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -377,6 +377,54 @@
       </figure>
     </section>
 
+    <!-- ============ 09 USABILITY TESTING ============ -->
+    <section class="cs cs--light" id="testing">
+      <div class="cs-bar"><span>CLEAN BREAK</span><span>USABILITY TESTING</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 09 )&nbsp; USABILITY TESTING</p>
+          <h2 class="cs-title">TESTING<br>THE DESIGN</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>Before handing the design to development I checked it against the two personas: scenarios from their goals and fears, an expert heuristic review of every key flow, a contrast check and a ranked list of fixes. The moderated test with 5 smokers runs on the same scenarios.</p>
+      </div>
+
+      <dl class="cbt-plan">
+        <div data-fade><dt>( GOAL )</dt><dd>Can a stressed smoker get help during a craving and see real progress without thinking?</dd></div>
+        <div data-fade><dt>( METHOD )</dt><dd>Heuristic review against Nielsen’s 10 heuristics and WCAG 2.2, then a moderated think-aloud test, 30 min each</dd></div>
+        <div data-fade><dt>( PARTICIPANTS )</dt><dd>5 smokers aged 28–45 who have tried to quit, matched to Kateryna and Pasha</dd></div>
+        <div data-fade><dt>( METRICS )</dt><dd>Task success, time on task, errors, a one-question ease score after each task, SUS at the end</dd></div>
+      </dl>
+
+      <p class="cbt-k" data-fade>( SCENARIOS FROM THE PERSONAS )</p>
+      <ol class="cbt-tasks">
+        <li data-fade><span class="cbt-who">KATERYNA · STRESS AT WORK</span><b>T1</b><p>“A stressful call has just ended and you want a cigarette. Get help right now.”</p><small><i>Pass:</i> a breathing exercise starts in 3 taps or fewer, under 30 seconds</small></li>
+        <li data-fade><span class="cbt-who">PASHA · MEASURABLE PROGRESS</span><b>T2</b><p>“Your partner asks if quitting is worth it. Show the money you saved and how your body has recovered.”</p><small><i>Pass:</i> finds money on Home and the recovery timeline in Health</small></li>
+        <li data-fade><span class="cbt-who">PASHA · A REPORT, NOT A FEELING</span><b>T3</b><p>“Send your progress for the week to a friend.”</p><small><i>Pass:</i> opens the share sheet from Achievements without help</small></li>
+        <li data-fade><span class="cbt-who">KATERYNA · FEAR OF RELAPSE</span><b>T4</b><p>“You smoked one cigarette at a party. Tell the app and keep going.”</p><small><i>Pass:</i> the slip is logged and the history is kept</small></li>
+      </ol>
+
+      <div class="cbt-findhead" data-fade>
+        <p class="cbt-k">( HEURISTIC REVIEW · 6 FINDINGS )</p>
+        <p class="cbt-scale"><span class="s3">3</span>major <span class="s2">2</span>minor <span class="s1">1</span>cosmetic</p>
+      </div>
+      <ol class="cbt-find">
+        <li data-fade><em class="s3">3</em><div><span class="cbt-h">H7 · FLEXIBILITY &amp; EFFICIENCY</span><h3>Craving help is hidden behind the chat</h3><p>In the worst moment the user first opens the AI chat, types or waits for the bot, and only then gets the breathing exercise: four or more steps.</p></div><div class="cbt-fix"><span>FIX</span><p>An SOS button on Home that starts breathing in one tap. The chat becomes the second step.</p><small>Pasha: “breaking down at critical moments”</small></div></li>
+        <li data-fade><em class="s3">3</em><div><span class="cbt-h">H3 · USER CONTROL · H9 · RECOVERY</span><h3>There is no way to log a slip</h3><p>The smoke-free timer only counts up. After one cigarette the user either hides it from the app or starts again from zero.</p></div><div class="cbt-fix"><span>FIX</span><p>A “Log a slip” action that saves the time and trigger and keeps the total of smoke-free days.</p><small>Kateryna: “losing progress or data”</small></div></li>
+        <li data-fade><em class="s2">2</em><div><span class="cbt-h">WCAG 1.4.3 · CONTRAST</span><h3>Light text on aqua is hard to read</h3><p>Onboarding hint text measures about 2.3:1 and the outlined “Log in” button about 1.6:1, against the 4.5:1 minimum for body text.</p></div><div class="cbt-fix"><span>FIX</span><p>Dark teal text on aqua, a filled secondary button, contrast checked for every text style.</p><small>Both personas, outdoors and on the go</small></div></li>
+        <li data-fade><em class="s2">2</em><div><span class="cbt-h">H2 · REAL WORLD · TRUST</span><h3>Health numbers have no source</h3><p>“86% lungs cleansing” and “48% immunity boosted” appear without an explanation. The WHO is cited only deep inside Health improvement.</p></div><div class="cbt-fix"><span>FIX</span><p>A source line and an info tip on every health metric: what it means and where it comes from.</p><small>Kateryna: “unreliable or ineffective methods”</small></div></li>
+        <li data-fade><em class="s2">2</em><div><span class="cbt-h">WCAG 1.4.1 · USE OF COLOUR</span><h3>The mood scale relies on colour</h3><p>Six faces from red to green, small and unlabelled: hard to tell apart for colour-blind users and hard to hit with a shaking hand.</p></div><div class="cbt-fix"><span>FIX</span><p>Five labelled options from “Awful” to “Great” with 44 pt tap areas.</p><small>Kateryna: tracking triggers</small></div></li>
+        <li data-fade><em class="s1">1</em><div><span class="cbt-h">H4 · CONSISTENCY</span><h3>Copy errors cost trust</h3><p>“Login In”, “You’re State Today”, “quiting”, “Craving are normal”: small slips feel careless in a health app.</p></div><div class="cbt-fix"><span>FIX</span><p>A copy pass and one calm voice: short sentences, second person.</p><small>Both personas</small></div></li>
+      </ol>
+
+      <p class="cs-changed__label cbt-k" data-fade>( NEXT ITERATION · BY IMPACT )</p>
+      <ul class="cbt-next">
+        <li data-fade><span>01</span><b>SOS IN ONE TAP</b><small>Craving help from Home, before any chat</small></li>
+        <li data-fade><span>02</span><b>LOG A SLIP</b><small>Honest tracking without losing progress</small></li>
+        <li data-fade><span>03</span><b>CONTRAST &amp; COPY</b><small>WCAG AA for every text style</small></li>
+        <li data-fade><span>04</span><b>SOURCES FOR HEALTH DATA</b><small>Trust for the sceptical user</small></li>
+      </ul>
+    </section>
+
     <!-- ============ QUOTE ============ -->
     <section class="cs cs--dark cs-quote">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>USER FEEDBACK</span></div>
@@ -385,10 +433,10 @@
       <p class="cs-quote__by" data-fade>— how users described the interface in testing</p>
     </section>
 
-    <!-- ============ 09 CONCLUSION ============ -->
+    <!-- ============ 10 CONCLUSION ============ -->
     <section class="cs cs--blue" id="conclusion">
       <div class="cs-bar"><span>CLEAN BREAK</span><span>CONCLUSION</span></div>
-      <p class="cs-label" data-fade>( 09 )&nbsp; CONCLUSION</p>
+      <p class="cs-label" data-fade>( 10 )&nbsp; CONCLUSION</p>
       <h2 class="cs-title">CONCLUSION</h2>
       <dl class="cs-stats">
         <div data-fade><dt data-count="5">5</dt><dd>INTERVIEWS</dd></div>
@@ -442,8 +490,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796747634"></script>
-  <script src="case.js?v=1796747634"></script>
-  <script src="smokefx.js?v=1796747634"></script>
+  <script src="lines.js?v=1796748662"></script>
+  <script src="case.js?v=1796748662"></script>
+  <script src="smokefx.js?v=1796748662"></script>
 </body>
 </html>
