@@ -67,6 +67,73 @@
    * ------------------------------------------------------------------ */
   const lines = window.HeroLines(document.querySelector(".hero__lines"), document.querySelector(".hero"));
 
+  /* ------------------------------------------------------------------
+   * Works: a click on a picture opens it large (the case opens only
+   * from the VIEW CASE link). Click, Esc or scroll closes it.
+   * ------------------------------------------------------------------ */
+  (() => {
+    let box = null, src = null, busy = false;
+    const fit = (w, h) => {
+      const k = Math.min((innerWidth * 0.9) / w, (innerHeight * 0.86) / h);
+      return { w: w * k, h: h * k };
+    };
+    const toRect = (big, r, w, h) => {
+      const dx = r.left + r.width / 2 - innerWidth / 2, dy = r.top + r.height / 2 - innerHeight / 2;
+      big.style.transform = `translate(${dx}px, ${dy}px) scale(${r.width / w}, ${r.height / h})`;
+    };
+    function open(btn) {
+      if (box || busy) return;
+      const img = btn.querySelector("img");
+      const r = img.getBoundingClientRect();
+      const n = fit(img.naturalWidth || r.width, img.naturalHeight || r.height);
+      src = btn;
+      box = document.createElement("div");
+      box.className = "zoom";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-label", img.alt);
+      const big = document.createElement("img");
+      big.className = "zoom__img";
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      big.style.width = n.w + "px";
+      big.style.height = n.h + "px";
+      toRect(big, r, n.w, n.h);
+      const x = document.createElement("span");
+      x.className = "zoom__close";
+      x.textContent = "CLOSE \u2715";
+      box.append(big, x);
+      document.body.appendChild(box);
+      img.style.visibility = "hidden";
+      box.addEventListener("click", close);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        box.classList.add("is-open");
+        big.style.transform = "none";
+      }));
+      window.addEventListener("wheel", close, { passive: true });
+      window.addEventListener("touchmove", close, { passive: true });
+      window.addEventListener("keydown", onKey);
+    }
+    function close() {
+      if (!box || busy) return;
+      busy = true;
+      window.removeEventListener("wheel", close);
+      window.removeEventListener("touchmove", close);
+      window.removeEventListener("keydown", onKey);
+      const big = box.querySelector(".zoom__img"), img = src.querySelector("img");
+      toRect(big, img.getBoundingClientRect(), big.offsetWidth, big.offsetHeight);
+      box.classList.remove("is-open");
+      const b = box;
+      setTimeout(() => {
+        img.style.visibility = "";
+        b.parentNode && b.parentNode.removeChild(b);
+        box = null; busy = false;
+        src.focus({ preventScroll: true });
+      }, reduceMotion ? 0 : 560);
+    }
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    $$("[data-zoom]").forEach((btn) => btn.addEventListener("click", () => open(btn)));
+  })();
+
   /* ==================================================================
    * Fallback: no motion libraries or reduced motion
    * ================================================================== */
@@ -527,7 +594,9 @@
     window.addEventListener("pointermove", (e) => {
       cx(e.clientX);
       cy(e.clientY);
-      const m = e.target.closest("[data-cursor]") ? "view" : e.target.closest("a, button") ? "link" : "";
+      const tc = e.target.closest("[data-cursor]");
+      const m = tc ? "view" : e.target.closest("a, button") ? "link" : "";
+      if (tc) view.textContent = tc.dataset.cursorLabel || "VIEW";
       if (m === mode) return;
       mode = m;
       gsap.to(view, { scale: m === "view" ? 1 : 0, duration: 0.5, ease: m === "view" ? "back.out(1.6)" : "power3.out" });

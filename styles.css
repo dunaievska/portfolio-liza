@@ -717,3 +717,12 @@ html.bfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 4
 .bfx__sub { display: flex; align-items: center; gap: 14px; margin: 0.5em 0 0; color: rgba(255, 255, 255, 0.7); font-family: var(--sans); font-size: max(11px, calc(14 * var(--u))); letter-spacing: 0.16em; }
 .bfx__sub i { width: 40px; height: 1px; background: currentColor; opacity: 0.6; }
 @media (max-width: 767px) { .bfx__title { font-size: 13vw; white-space: normal; } }
+
+/* ---------- works: click a picture to see it large ---------- */
+button.card__media { width: 100%; padding: 0; border: 0; font: inherit; color: inherit; cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgba(8, 8, 14, 0); cursor: zoom-out; transition: background 0.5s ease; }
+.zoom.is-open { background: rgba(8, 8, 14, 0.88); }
+.zoom__img { display: block; object-fit: cover; border-radius: 6px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); transform-origin: 50% 50%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.zoom__close { position: absolute; top: 22px; right: 28px; color: #fff; font-size: 18px; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.4s; }
+.zoom.is-open .zoom__close { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .zoom, .zoom__img { transition: none; } }
