@@ -117,33 +117,57 @@ window.HeroLines = function (canvas, host, opts) {
     ctx.lineWidth = Math.max(0.7, 1.2 * Math.min(sx, 1.2));
     ctx.lineJoin = "round";
 
-    const R2 = 170 * 170;
+    // the cursor opens a small round window in the lines (screen px)
+    const RAD = Math.max(30, 56 * Math.min(sx, sy)), PAD = RAD * 0.6;
+    const mx = mouse.x * sx, my = (mouse.y - Y0) * sy;
+    const lens = mouse.power > 0.01;
+    if (PX.length < sampleXs.length) { PX = new Float32Array(sampleXs.length); PY = new Float32Array(sampleXs.length); }
     for (let i = 0; i < COUNT; i++) {
       const f = i / (COUNT - 1);
       const belly = Math.sin(f * Math.PI); // inner lines shimmer more
-      ctx.beginPath();
+      // build the line, then bend it around a round hole at the cursor
+      let n = 0, ni = 0, near = Infinity, side = 1;
       for (let s = 0; s < sampleXs.length; s++) {
         const x = sampleXs[s];
         if (x > maxX) break;
         let y = ay[s] + (by[s] - ay[s]) * f;
         y += (7 + boost * 10) * belly * Math.sin(x * 0.011 + t * 0.9 + f * 5.0);
         y += 3 * Math.sin(x * 0.027 - t * 1.3 + f * 9.0);
-
-        if (mouse.power > 0.01) {
-          const dx = x - mouse.x, dy = y - mouse.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < R2 * 4) {
-            const fall = Math.exp(-d2 / R2);
-            y += (dy >= 0 ? 1 : -1) * 46 * fall * mouse.power;
+        PX[n] = x * sx; PY[n] = (y - Y0) * sy;
+        const qx = PX[n] - mx, qy = PY[n] - my, q = qx * qx + qy * qy;
+        if (q < near) { near = q; ni = n; }
+        n++;
+      }
+      // local frame of the line at its closest point: tangent (tx,ty), normal (-ty,tx)
+      let tx = 1, ty = 0;
+      if (lens && n > 2) {
+        const i0 = Math.max(0, ni - 2), i1 = Math.min(n - 1, ni + 2);
+        tx = PX[i1] - PX[i0]; ty = PY[i1] - PY[i0];
+        const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+        side = (-(PX[ni] - mx) * ty + (PY[ni] - my) * tx) >= 0 ? 1 : -1;
+      }
+      ctx.beginPath();
+      for (let k = 0; k < n; k++) {
+        let px = PX[k], py = PY[k];
+        if (lens) {
+          const rx = px - mx, ry = py - my;
+          const u = rx * tx + ry * ty, Ho2 = (RAD + PAD) * (RAD + PAD) - u * u;
+          if (Ho2 > 0) {
+            const Ho = Math.sqrt(Ho2), H = Math.sqrt(Math.max(0, RAD * RAD - u * u));
+            const a = side * (-rx * ty + ry * tx);
+            if (a < Ho) {
+              const push = (H + Math.max(0, a) * (Ho - H) / Ho - a) * side * mouse.power;
+              px += -ty * push; py += tx * push;
+            }
           }
         }
-
-        const px = x * sx, py = (y - Y0) * sy;
-        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.stroke();
     }
   }
+
+  let PX = new Float32Array(0), PY = new Float32Array(0);
 
   function loop(now) {
     draw(now);
