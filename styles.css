@@ -718,29 +718,14 @@ html.bfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 4
 .bfx__edge { top: 4px; bottom: 4px; right: 4px; width: 12px; transform-origin: 100% 50%; transform: rotateY(-90deg);
   background: repeating-linear-gradient(90deg, #e6dfd0 0 1px, #fbf8f1 1px 2px); }
 /* pages */
-.bfx__last, .bfx__leaf { top: 3px; bottom: 3px; left: 0; right: 4px; }
+.bfx__last { top: 3px; bottom: 3px; left: 0; right: 4px; }
 .bfx__last { transform: translateZ(-10px); background: var(--pg); color: #fff; display: flex; flex-direction: column; padding: 10% 9%; border-radius: 0 4px 4px 0; }
 .bfx__last p { margin: auto 0; font-family: "Anton", "Impact", sans-serif; font-size: calc(var(--bh) * 0.075); line-height: 1; text-align: center; letter-spacing: 0.01em; }
 .bfx__last .bfx__pk { color: rgba(255, 255, 255, 0.55); }
-.bfx__last::before, .bfx__face--r::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.06) 5%, rgba(0, 0, 0, 0) 14%); }
-.bfx__leaf { transform-style: preserve-3d; transform-origin: 0% 50%; }
-.bfx__face { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 9% 9% 8%; overflow: hidden; color: var(--ink); background: var(--paper);
-  -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 0 4px 4px 0; }
-.bfx__face--l { transform: rotateY(180deg); border-radius: 4px 0 0 4px; }
-.bfx__face--l::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.05) 5%, rgba(0, 0, 0, 0) 14%); }
+.bfx__last::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.06) 5%, rgba(0, 0, 0, 0) 14%); }
 .bfx__pk { font-family: var(--sans); font-size: calc(var(--bh) * 0.022); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8b879a; }
-.bfx__fig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 7% 0 6%; }
-.bfx__fig img { display: block; max-width: 100%; max-height: 100%; border-radius: 3px; box-shadow: 0 10px 24px -8px rgba(21, 19, 58, 0.45); }
-.bfx__fig.is-phone img { height: 100%; width: auto; border-radius: calc(var(--bh) * 0.04); border: calc(var(--bh) * 0.007) solid #15133a; }
-.bfx__pc { font-family: var(--sans); font-size: calc(var(--bh) * 0.032); font-weight: 700; letter-spacing: -0.01em; }
-.bfx__pn { position: absolute; bottom: 4.5%; right: 9%; font-family: var(--sans); font-size: calc(var(--bh) * 0.02); color: #a29eb0; }
-.bfx__face--l .bfx__pn { right: auto; left: 9%; }
-.bfx__word { margin: 22% 0 8%; font-family: "Anton", "Impact", sans-serif; font-size: calc(var(--bh) * 0.13); line-height: 0.95; color: var(--ink); }
-.bfx__lines { height: 34%; background: repeating-linear-gradient(180deg, rgba(21, 19, 58, 0.16) 0 1.5px, transparent 1.5px calc(var(--bh) * 0.032));
-  -webkit-mask: linear-gradient(90deg, #000 78%, transparent 78%) bottom / 100% calc(var(--bh) * 0.032) no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - var(--bh) * 0.032) no-repeat;
-  mask: linear-gradient(90deg, #000 62%, transparent 62%) bottom / 100% calc(var(--bh) * 0.032) no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - var(--bh) * 0.032) no-repeat; }
 .bfx__sh { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55)); }
-.bfx__face--l .bfx__sh, .bfx__inside .bfx__sh { background: linear-gradient(270deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55)); }
+.bfx__inside .bfx__sh { background: linear-gradient(270deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55)); }
 /* hard cover */
 .bfx__cover { inset: 0; transform-style: preserve-3d; transform-origin: 0% 50%; }
 .bfx__front, .bfx__inside { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
@@ -757,8 +742,8 @@ html.bfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 4
 .bfx__cf { display: flex; justify-content: space-between; margin-top: auto; font-family: var(--sans); font-size: calc(var(--bh) * 0.02); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.55; }
 .bfx__cf b { font-weight: 600; }
 .bfx__shine { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0) 62%); }
-.bfx__inside { transform: rotateY(180deg); border-radius: 6px 2px 2px 6px; background: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px) 0 0 / 12px 12px, var(--c1); }
-.bfx__inside::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 14%); }
+.bfx__inside { transform: rotateY(180deg); border-radius: 6px 2px 2px 6px; background: radial-gradient(rgba(21, 19, 58, 0.12) 1px, transparent 1.4px) 0 0 / 12px 12px, var(--paper); box-shadow: inset 0 0 0 calc(var(--bh) * 0.012) var(--c1); }
+.bfx__inside::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 14%); }
 /* the screen we push into */
 .bfx__ink { position: absolute; inset: 0; background: var(--pg); opacity: 0; visibility: hidden; }
 .bfx__label { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; padding: 0 20px; color: #fff; text-align: center; pointer-events: none; }
