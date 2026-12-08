@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" class="js-anim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookLand — reading and audiobook app case study · Liza Dunaievska</title>
+  <meta name="description" content="BookLand: an iOS app for e-books and audiobooks in one place, even offline. Competitor analysis, key insights, user flow and 57 screens of UI design, by Liza Dunaievska.">
+  <script>
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
+  </script>
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=1796734807">
+  <link rel="stylesheet" href="case.css?v=1796734807">
+  <link rel="stylesheet" href="bookland.css?v=1796734807">
+</head>
+<body class="case case--bk">
+
+  <!-- Page-transition curtain: the page opens covered, then the curtain lifts -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="curtain__back" d=""></path>
+      <path class="curtain__front" d=""></path>
+    </svg>
+    <div class="curtain__label"><span class="curtain__title"></span><small class="curtain__sub"></small></div>
+  </div>
+
+  <div class="veil is-boot" aria-hidden="true"></div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__view">VIEW</span></div>
+
+  <header class="topbar" aria-label="Sticky navigation">
+    <a class="topbar__logo" href="index.html" data-transition data-label="Home">LIZA DUNAIEVSKA</a>
+    <nav class="topbar__nav">
+      <a href="index.html#works" data-transition data-label="Works">WORKS</a>
+      <a href="index.html#about" data-transition data-label="About">ABOUT</a>
+      <a href="index.html#skills" data-transition data-label="Skills">SKILLS</a>
+      <a href="#" data-soon data-label="CV">CV</a>
+      <a href="#contact" data-smooth>CONTACT</a>
+    </nav>
+    <span class="topbar__progress" aria-hidden="true"></span>
+  </header>
+
+  <main class="page">
+
+    <!-- ============ HERO ============ -->
+    <section class="cs-hero" id="top">
+      <canvas class="cs-hero__wave cs-hero__lines" aria-hidden="true"></canvas>
+      <noscript><img class="cs-hero__wave" src="assets/hero-lines.svg" alt=""></noscript>
+      <nav class="cs-nav" aria-label="Main">
+        <a href="index.html#works" data-transition data-label="Works">WORKS</a>
+        <a href="index.html#about" data-transition data-label="About">ABOUT</a>
+        <a href="index.html#skills" data-transition data-label="Skills">SKILLS</a>
+        <a href="#" data-soon data-label="CV">CV</a>
+        <a href="#contact" data-smooth>CONTACT</a>
+      </nav>
+      <div class="cs-hero__meta" data-intro>
+        <span>( CASE 04 )</span>
+        <span>UX/UI DESIGN · MOBILE APP</span>
+      </div>
+      <h1 class="cs-hero__title">BOOKLAND</h1>
+
+      <div class="cs-hero__card" data-intro-card>
+        <div class="cs-hero__visual bk-hv" role="img" aria-label="BookLand on two iPhones: the start screen ‘Explore the world of books’ with a wall of covers, and the home screen with e-books and audiobooks">
+          <div class="bk-hv__in">
+            <i class="bk-hv__glow"></i>
+            <div class="bk-hv__ly" data-dev="0.5"><div class="ph" style="--pw:322;--cx:1112;--cy:452"><div class="ph__body"><img src="assets/bookland/scr-home.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div>
+            <div class="bk-hv__ly" data-dev="1"><div class="ph" style="--pw:372;--cx:826;--cy:438"><div class="ph__body"><img src="assets/bookland/scr-start.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div>
+          </div>
+        </div>
+        <div class="cs-hero__copy">
+          <p class="cs-hero__label">( ABOUT THE PROJECT )</p>
+          <h2 class="cs-hero__headline">E-BOOKS AND<br>AUDIOBOOKS<br>IN ONE APP</h2>
+          <p class="cs-hero__desc bk-hero__desc">An iOS app for reading and listening to books, even without the internet. The design is built on an analysis of eight competitor apps: four direct and four indirect.</p>
+          <ul class="cs-tags bk-tags">
+            <li>RESEARCH</li><li>iOS APP</li><li>USER FLOW</li><li class="is-accent">UI DESIGN</li>
+          </ul>
+          <dl class="bk-hstats">
+            <div><dt>57</dt><dd>SCREENS</dd></div>
+            <div><dt>4</dt><dd>KEY FLOWS</dd></div>
+            <div><dt>2</dt><dd>FORMATS</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="cs cs--dark" id="overview">
+      <div class="cs-bar"><span>BOOKLAND</span><span>OVERVIEW</span></div>
+      <div class="cs-overview">
+        <p class="cs-label" data-fade>( OVERVIEW )</p>
+        <p class="cs-text cs-overview__text" data-fade>A UX/UI project for BookLand, an iOS app where people read e-books and listen to audiobooks in one place, even offline. I started with a competitor analysis and turned its findings into a user flow and the final interface.</p>
+      </div>
+      <hr class="cs-rule" data-rule>
+      <dl class="cs-facts">
+        <div data-fade><dt>( ROLE )</dt><dd>UX/UI<br>DESIGNER</dd></div>
+        <div data-fade><dt>( PLATFORM )</dt><dd>iOS<br>MOBILE APP</dd></div>
+        <div data-fade><dt>( SCOPE )</dt><dd>57<br>SCREENS</dd></div>
+        <div data-fade><dt>( WORK DONE )</dt><dd>COMPETITOR<br>ANALYSIS, USER<br>FLOW, UI DESIGN</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ 01 PROBLEM ============ -->
+    <section class="cs cs--light" id="problem">
+      <div class="cs-bar"><span>BOOKLAND</span><span>THE PROBLEM</span></div>
+      <p class="cs-label" data-fade>( 01 )&nbsp; THE PROBLEM</p>
+      <h2 class="cs-title">BOOK APPS<br>FEEL CLUTTERED</h2>
+      <div class="cs-problem bk-problem">
+        <div class="cs-problem__text">
+          <p class="cs-text" data-fade>In my competitor analysis the existing book apps were hard to use: very long home screens, a hidden or missing search, no catalogue, no language switch and many books behind a paywall without a preview.</p>
+          <hr class="cs-rule" data-rule>
+          <p class="cs-label" data-fade>( THE SOLUTION )</p>
+          <p class="cs-text" data-fade>One calm app where e-books and audiobooks live side by side: a format switch and search on the home screen, five clear tabs and a personal library built from the genres the reader picks.</p>
+        </div>
+        <div class="bk-cmp" data-cmp role="table" aria-label="Competitor analysis, usability: Абук, Аудіокниги, Ebook Reader, MyBook and the BookLand goals">
+          <p class="bk-cmp__k">COMPETITOR ANALYSIS · USABILITY</p>
+          <i class="bk-cmp__col" aria-hidden="true"></i>
+          <div class="bk-cmp__row bk-cmp__row--head" role="row"><span role="columnheader"></span><span role="columnheader">АБУК</span><span role="columnheader">АУДІОКНИГИ</span><span role="columnheader">EBOOK READER</span><span role="columnheader">MYBOOK</span><span role="columnheader" class="is-bk">BOOKLAND</span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">Search on the home screen</span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">Language switch</span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">Offline mode</span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">Intuitive interface</span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-p" aria-label="Partly">~</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">E-books and audiobooks</span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__row" role="row"><span role="rowheader">Reviews and ratings</span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-n" aria-label="No">✕</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span><span role="cell"><i class="bk-mk is-y" aria-label="Yes">✓</i></span></div>
+          <div class="bk-cmp__legend"><span><i class="is-y"></i>Yes</span><span><i class="is-p"></i>Partly</span><span><i class="is-n"></i>No</span><em>BookLand column: goals from my analysis</em></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 FINAL DESIGN ============ -->
+    <section class="cs cs--light" id="final">
+      <div class="cs-bar"><span>BOOKLAND</span><span>FINAL DESIGN</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 02 )&nbsp; FINAL DESIGN · iOS APP</p>
+          <h2 class="cs-title">FINAL DESIGN</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>A dark navy base, one bold red accent and real book covers. E-books and audiobooks share one home screen and switch with a single tab at the top.</p>
+      </div>
+      <figure class="cs-round scene scene--bk" data-scene="stage" role="img" aria-label="Five BookLand screens on iPhones over a navy stage with a red glow: audiobooks home, the reader, the audiobook player, favourites and search">
+        <div class="scene__in">
+          <i class="sc-glow" style="--x:680;--y:470;--w:1300;--h:900;background:radial-gradient(closest-side,rgba(239,43,61,.34),rgba(239,43,61,0))"></i>
+          <i class="sc-glow" style="--x:200;--y:620;--w:700;--h:600;background:radial-gradient(closest-side,rgba(92,60,255,.35),rgba(92,60,255,0))"></i>
+          <i class="sc-glow" style="--x:1160;--y:620;--w:700;--h:600;background:radial-gradient(closest-side,rgba(92,60,255,.35),rgba(92,60,255,0))"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:1200;--o:.04"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:900;--o:.05"></i>
+          <i class="sc-ring" style="--x:680;--y:470;--d:620;--o:.07"></i>
+          <p class="bk-stage__k">E-BOOK · AUDIOBOOK · LIBRARY</p>
+          <div class="ly" data-depth="0.5"><div class="lm"><div class="ph" style="--pw:250;--cx:215;--cy:531"><div class="ph__body"><img src="assets/bookland/st-audio.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div></div>
+          <div class="ly" data-depth="0.5"><div class="lm"><div class="ph" style="--pw:250;--cx:1145;--cy:531"><div class="ph__body"><img src="assets/bookland/st-search.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div></div>
+          <div class="ly" data-depth="0.8"><div class="lm"><div class="ph" style="--pw:290;--cx:440;--cy:492"><div class="ph__body"><img src="assets/bookland/st-reader.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div></div>
+          <div class="ly" data-depth="0.8"><div class="lm"><div class="ph" style="--pw:290;--cx:920;--cy:492"><div class="ph__body"><img src="assets/bookland/st-fav.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div></div>
+          <div class="ly" data-depth="1.15"><div class="lm"><div class="ph" style="--pw:340;--cx:680;--cy:463"><div class="ph__body"><img src="assets/bookland/st-player.webp" width="938" height="2030" loading="lazy" alt=""><i class="ph__island"></i><i class="ph__glare"></i></div></div></div></div>
+          <i class="bk-stage__floor"></i>
+        </div>
+      </figure>
+
+      <div class="bk-subhead">
+        <div><p class="bk-kicker" data-fade>APP STORE</p><h3 class="bk-h3" data-fade>READ AND LISTEN, EVEN OFFLINE</h3></div>
+        <p class="bk-subhead__t" data-fade>Store screenshots that sell the main promise: a million books, e-books and audiobooks in one app, offline access and author-read audiobooks.</p>
+      </div>
+      <div class="bk-store" data-store>
+        <div class="bk-store__in">
+          <i class="bk-store__blob bk-store__blob--a"></i><i class="bk-store__blob bk-store__blob--b"></i>
+          <figure class="bk-store__card" style="--x:40;--y:70" data-depth="0.6"><img src="assets/bookland/store-1.webp" width="642" height="1389" loading="lazy" alt="Over a million books in your phone: the BookLand start screen"></figure>
+          <figure class="bk-store__card" style="--x:370;--y:150" data-depth="1"><img src="assets/bookland/store-2.webp" width="642" height="1389" loading="lazy" alt="Audio and e-books in one app: the home screen with a format switch"></figure>
+          <figure class="bk-store__card" style="--x:700;--y:70" data-depth="0.6"><img src="assets/bookland/store-3.webp" width="642" height="1389" loading="lazy" alt="Read and listen even without the internet: new books"></figure>
+          <figure class="bk-store__card" style="--x:1030;--y:150" data-depth="1"><img src="assets/bookland/store-4.webp" width="642" height="1389" loading="lazy" alt="Listen to audiobooks in the author&#x27;s voice: a book page"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 KEY FLOWS ============ -->
+    <section class="cs cs--light" id="flows">
+      <div class="cs-bar"><span>BOOKLAND</span><span>KEY FLOWS</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 03 )&nbsp; KEY FLOWS · 57 SCREENS</p>
+          <h2 class="cs-title">KEY FLOWS</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>Four core journeys of the app, from the first launch to reading, listening and building a personal library.</p>
+      </div>
+      <div class="bk-flow" data-flow>
+        <div class="bk-flow__head"><p class="bk-kicker">FLOW 01</p><h3 class="bk-h3">ONBOARDING</h3><i></i><span class="bk-flow__n">7 screens</span></div>
+        <ol class="bk-flow__steps"><li><figure><img src="assets/bookland/fl-1-1.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 1: Launch"></figure><span>01</span>Launch</li><li><figure><img src="assets/bookland/fl-1-2.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 2: Onboarding 1"></figure><span>02</span>Onboarding 1</li><li><figure><img src="assets/bookland/fl-1-3.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 3: Onboarding 2"></figure><span>03</span>Onboarding 2</li><li><figure><img src="assets/bookland/fl-1-4.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 4: Onboarding 3"></figure><span>04</span>Onboarding 3</li><li><figure><img src="assets/bookland/fl-1-5.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 5: Start screen"></figure><span>05</span>Start screen</li><li><figure><img src="assets/bookland/fl-1-6.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 6: Pick genres"></figure><span>06</span>Pick genres</li><li><figure><img src="assets/bookland/fl-1-7.webp" width="536" height="1167" loading="lazy" alt="Onboarding flow, step 7: Library ready"></figure><span>07</span>Library ready</li></ol>
+      </div>
+      <div class="bk-flow" data-flow>
+        <div class="bk-flow__head"><p class="bk-kicker">FLOW 02</p><h3 class="bk-h3">SIGN IN &amp; SIGN UP</h3><i></i><span class="bk-flow__n">7 screens</span></div>
+        <ol class="bk-flow__steps"><li><figure><img src="assets/bookland/fl-2-1.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 1: Sign in"></figure><span>01</span>Sign in</li><li><figure><img src="assets/bookland/fl-2-2.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 2: Login"></figure><span>02</span>Login</li><li><figure><img src="assets/bookland/fl-2-3.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 3: Data entry"></figure><span>03</span>Data entry</li><li><figure><img src="assets/bookland/fl-2-4.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 4: Registration 1"></figure><span>04</span>Registration 1</li><li><figure><img src="assets/bookland/fl-2-5.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 5: Registration 2"></figure><span>05</span>Registration 2</li><li><figure><img src="assets/bookland/fl-2-6.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 6: Registration 3"></figure><span>06</span>Registration 3</li><li><figure><img src="assets/bookland/fl-2-7.webp" width="536" height="1167" loading="lazy" alt="Sign In &amp; Sign Up flow, step 7: Registration 4"></figure><span>07</span>Registration 4</li></ol>
+      </div>
+      <div class="bk-flow" data-flow>
+        <div class="bk-flow__head"><p class="bk-kicker">FLOW 03</p><h3 class="bk-h3">READ &amp; LISTEN</h3><i></i><span class="bk-flow__n">7 screens</span></div>
+        <ol class="bk-flow__steps"><li><figure><img src="assets/bookland/fl-3-1.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 1: Home"></figure><span>01</span>Home</li><li><figure><img src="assets/bookland/fl-3-2.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 2: Permission"></figure><span>02</span>Permission</li><li><figure><img src="assets/bookland/fl-3-3.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 3: Book page"></figure><span>03</span>Book page</li><li><figure><img src="assets/bookland/fl-3-4.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 4: Read"></figure><span>04</span>Read</li><li><figure><img src="assets/bookland/fl-3-5.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 5: Listen"></figure><span>05</span>Listen</li><li><figure><img src="assets/bookland/fl-3-6.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 6: Audiobooks"></figure><span>06</span>Audiobooks</li><li><figure><img src="assets/bookland/fl-3-7.webp" width="536" height="1167" loading="lazy" alt="Read &amp; Listen flow, step 7: Player"></figure><span>07</span>Player</li></ol>
+      </div>
+      <div class="bk-flow" data-flow>
+        <div class="bk-flow__head"><p class="bk-kicker">FLOW 04</p><h3 class="bk-h3">LIBRARY &amp; SEARCH</h3><i></i><span class="bk-flow__n">7 screens</span></div>
+        <ol class="bk-flow__steps"><li><figure><img src="assets/bookland/fl-4-1.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 1: Favourites tab"></figure><span>01</span>Favourites tab</li><li><figure><img src="assets/bookland/fl-4-2.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 2: Favourites"></figure><span>02</span>Favourites</li><li><figure><img src="assets/bookland/fl-4-3.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 3: My books"></figure><span>03</span>My books</li><li><figure><img src="assets/bookland/fl-4-4.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 4: Empty state"></figure><span>04</span>Empty state</li><li><figure><img src="assets/bookland/fl-4-5.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 5: Search"></figure><span>05</span>Search</li><li><figure><img src="assets/bookland/fl-4-6.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 6: Typing"></figure><span>06</span>Typing</li><li><figure><img src="assets/bookland/fl-4-7.webp" width="536" height="1167" loading="lazy" alt="Library &amp; Search flow, step 7: Result"></figure><span>07</span>Result</li></ol>
+      </div>
+    </section>
+
+    <!-- ============ 04 MY ROLE ============ -->
+    <section class="cs cs--dark" id="role">
+      <div class="cs-bar"><span>BOOKLAND</span><span>MY ROLE</span></div>
+      <p class="cs-label" data-fade>( 04 )&nbsp; MY ROLE</p>
+      <h2 class="cs-title">MY ROLE</h2>
+      <div class="cs-role bk-role">
+        <article class="cs-role__card" data-fade>
+          <h3>UX RESEARCH</h3>
+          <p class="cs-text">I analysed four direct competitors and four indirect ones: their UI, functions, strengths and weaknesses, summed up in one comparison table.</p>
+          <ol class="cs-role__steps bk-steps">
+            <li><span class="cs-role__dot">01</span><b>COMPETITORS</b><small>4 direct and 4 indirect</small></li>
+            <li><span class="cs-role__dot">02</span><b>UI ANALYSIS</b><small>Colours, fonts, composition, decorations</small></li>
+            <li><span class="cs-role__dot">03</span><b>UX ANALYSIS</b><small>Functions, strengths, weaknesses</small></li>
+            <li><span class="cs-role__dot is-red">04</span><b>CONCLUSIONS</b><small>7 directions for BookLand</small></li>
+          </ol>
+        </article>
+        <article class="cs-role__card" data-fade>
+          <h3>UX/UI DESIGN</h3>
+          <p class="cs-text">I built the user flow and designed 57 screens of the iOS app: onboarding, sign-up, home, reader, audiobook player, library and search.</p>
+          <ul class="bk-tiles">
+            <li><b class="is-red" data-count="57">57</b><small>iOS SCREENS</small></li>
+            <li><b data-count="4">4</b><small>KEY FLOWS</small></li>
+            <li><b data-count="5">5</b><small>NAV TABS</small></li>
+          </ul>
+          <p class="cs-role__small">WHAT I DESIGNED</p>
+          <ul class="bk-chips">
+            <li>User flow</li><li>Onboarding</li><li>Sign in &amp; sign up</li><li>Genre picker</li><li>Home</li><li>Reader</li><li>Audiobook player</li><li>Favourites</li><li>My books</li><li>Search</li><li>Options &amp; errors</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 RESEARCH ============ -->
+    <section class="cs cs--light" id="research">
+      <div class="cs-bar"><span>BOOKLAND</span><span>RESEARCH</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 05 )&nbsp; RESEARCH</p>
+          <h2 class="cs-title">RESEARCH</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>I analysed four direct competitors and four indirect ones, then compared the direct apps by UI (colours, fonts, composition, decorations) and by UX (what helps and what slows the reader down).</p>
+      </div>
+      <h3 class="bk-sec" data-fade><sup>01</sup>COMPETITORS</h3>
+      <div class="bk-comps">
+        <div class="bk-comp bk-comp--direct" data-fade><div class="bk-comp__t"><h4>DIRECT</h4><p>Book apps for reading and listening</p></div><ul><li><img src="assets/bookland/ic-abuk.webp" width="160" height="160" loading="lazy" alt="">Абук</li><li><img src="assets/bookland/ic-audio.webp" width="160" height="160" loading="lazy" alt="">Аудіокниги</li><li><img src="assets/bookland/ic-ebook.webp" width="160" height="160" loading="lazy" alt="">Ebook Reader</li><li><img src="assets/bookland/ic-mybook.webp" width="160" height="160" loading="lazy" alt="">MyBook</li></ul></div>
+        <div class="bk-comp " data-fade><div class="bk-comp__t"><h4>INDIRECT</h4><p>Other ways people get stories</p></div><ul><li><img src="assets/bookland/ic-library.webp" width="160" height="160" loading="lazy" alt="">Бібліотека</li><li><img src="assets/bookland/ic-books.webp" width="160" height="160" loading="lazy" alt="">Книги</li><li><img src="assets/bookland/ic-podcast.webp" width="160" height="160" loading="lazy" alt="">Подкасти</li><li><img src="assets/bookland/ic-youtube.webp" width="160" height="160" loading="lazy" alt="">YouTube</li></ul></div>
+      </div>
+      <h3 class="bk-sec" data-fade><sup>02</sup>UI ANALYSIS</h3>
+        <div class="bk-ui" data-fade role="table" aria-label="UI analysis of four direct competitors">
+        <div class="bk-ui__row bk-ui__row--head" role="row"><span role="columnheader">CRITERIA</span><span role="columnheader"><img src="assets/bookland/ic-abuk.webp" width="160" height="160" alt="">АБУК</span><span role="columnheader"><img src="assets/bookland/ic-audio.webp" width="160" height="160" alt="">АУДІОКНИГИ</span><span role="columnheader"><img src="assets/bookland/ic-ebook.webp" width="160" height="160" alt="">EBOOK READER</span><span role="columnheader"><img src="assets/bookland/ic-mybook.webp" width="160" height="160" alt="">MYBOOK</span></div>
+        <div class="bk-ui__row" role="row"><span role="rowheader">COLOURS</span><span role="cell"><b class="bk-ui__sw"><i style="background:#000"></i><i style="background:#3d8bff"></i></b>Dark, blue brand and accent, white type</span><span role="cell"><b class="bk-ui__sw"><i style="background:#000"></i><i style="background:#f8c511"></i><i style="background:#ff8a1f"></i></b>Dark, yellow brand, orange accent</span><span role="cell"><b class="bk-ui__sw"><i style="background:#000"></i><i style="background:#c9a77c"></i><i style="background:#3d8bff"></i></b>Dark, light brown brand, blue accent, black type</span><span role="cell"><b class="bk-ui__sw"><i style="background:#000"></i><i style="background:#f07a6a"></i></b>Dark, coral brand and accent</span></div>
+        <div class="bk-ui__row" role="row"><span role="rowheader">FONTS</span><span role="cell">Readable, minimal, font pairs</span><span role="cell">Well readable, restrained, font pairs</span><span role="cell">Readable, font pairs, accents inside the reader</span><span role="cell">Readable, minimal, font pairs</span></div>
+        <div class="bk-ui__row" role="row"><span role="rowheader">COMPOSITION</span><span role="cell">Asymmetric, open, lots of free space</span><span role="cell">Asymmetric, closed, little free space</span><span role="cell">Asymmetric, open, enough free space</span><span role="cell">Asymmetric, closed, little free space</span></div>
+        <div class="bk-ui__row" role="row"><span role="rowheader">DECORATIONS</span><span role="cell">No animation, page flip, many 2D illustrations</span><span role="cell">No animation, page flip, 2D illustrations, audio with music</span><span role="cell">Bookshelf imitation, 2D illustrations, no audio</span><span role="cell">No decorations, 2D illustrations, audio</span></div>
+        </div>
+      <h3 class="bk-sec" data-fade><sup>03</sup>UX ANALYSIS</h3>
+      <div class="bk-ux">
+        <article class="bk-ux__card" style="--c:#3d8bff" data-fade><h4>АБУК</h4><p class="is-ok">WHAT WORKS</p><ul class="is-ok"><li>Read and listen from the home screen</li><li>Keeps the last book where you stopped</li></ul><p class="is-bad">WHAT SLOWS USERS DOWN</p><ul class="is-bad"><li>Very long home screen, too many categories</li><li>Ukrainian only</li><li>No search or account on the home screen</li></ul></article>
+        <article class="bk-ux__card" style="--c:#ff9d1f" data-fade><h4>АУДІОКНИГИ</h4><p class="is-ok">WHAT WORKS</p><ul class="is-ok"><li>Clear for all age groups</li><li>Simple, not overloaded catalogue</li></ul><p class="is-bad">WHAT SLOWS USERS DOWN</p><ul class="is-bad"><li>Listening only</li><li>An ad first on the home screen</li><li>Unclear “random book” button</li></ul></article>
+        <article class="bk-ux__card" style="--c:#c9a77c" data-fade><h4>EBOOK READER</h4><p class="is-ok">WHAT WORKS</p><ul class="is-ok"><li>Bookshelf design</li><li>Text size buttons</li></ul><p class="is-bad">WHAT SLOWS USERS DOWN</p><ul class="is-bad"><li>Search is barely visible</li><li>No catalogue</li><li>No back arrow in the reader</li></ul></article>
+        <article class="bk-ux__card" style="--c:#f07a6a" data-fade><h4>MYBOOK</h4><p class="is-ok">WHAT WORKS</p><ul class="is-ok"><li>Handy reader: progress, audio, text, bookmarks</li><li>Modern design</li></ul><p class="is-bad">WHAT SLOWS USERS DOWN</p><ul class="is-bad"><li>Endless home screen</li><li>Repeated category lists</li><li>About 90% of books paid, no preview</li></ul></article>
+      </div>
+    </section>
+
+    <!-- ============ 06 KEY INSIGHTS ============ -->
+    <section class="cs cs--light" id="insights">
+      <div class="cs-bar"><span>BOOKLAND</span><span>KEY INSIGHTS</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 06 )&nbsp; KEY INSIGHTS</p>
+          <h2 class="cs-title">HOW TO<br>STAND OUT</h2>
+        </div>
+        <div class="cs-head__aside">
+          <p class="cs-text" data-fade>My conclusions from the analysis: what the competitors get wrong and what direction BookLand takes instead.</p>
+          <dl class="bk-istats">
+            <div data-fade><dt data-count="8">8</dt><dd>APPS ANALYSED</dd></div>
+            <div data-fade><dt data-count="7">7</dt><dd>FINDINGS</dd></div>
+            <div data-fade><dt class="is-red" data-count="7">7</dt><dd>DIRECTIONS</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="bk-ins" data-ins>
+        <div class="bk-ins__head"><span>WHAT I FOUND IN COMPETITORS</span><span>DIRECTION FOR BOOKLAND</span></div>
+        <ol>
+          <li><p class="bk-ins__found"><span>UX</span>Long home screens overloaded with categories (Абук, MyBook)</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>01</span>An intuitive interface and simpler navigation</p></li>
+          <li><p class="bk-ins__found"><span>UX</span>Search hidden or missing on the home screen (Абук, Ebook Reader, MyBook)</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>02</span>Optimised navigation with fewer taps to the main actions</p></li>
+          <li><p class="bk-ins__found"><span>UX</span>No language switch in any of the four apps</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>03</span>A language switch inside the app</p></li>
+          <li><p class="bk-ins__found"><span>UX</span>Offline mode in only two of the four apps</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>04</span>Reading and listening to favourite books offline</p></li>
+          <li><p class="bk-ins__found"><span>UI</span>Dark backgrounds, no gradients, plain minimal fonts</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>05</span>Decorative fonts and contrasting colours</p></li>
+          <li><p class="bk-ins__found"><span>UI</span>Closed compositions with little free space (Аудіокниги, MyBook)</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>06</span>An asymmetric composition with enough free space</p></li>
+          <li><p class="bk-ins__found"><span>UI</span>Almost no animation or video, only 2D illustrations</p><i class="bk-ins__arrow" aria-hidden="true"></i><p class="bk-ins__dir"><span>07</span>Extra decorations such as animation and video</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 07 USER FLOW ============ -->
+    <section class="cs cs--dark" id="userflow">
+      <div class="cs-bar"><span>BOOKLAND</span><span>USER FLOW</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 07 )&nbsp; USER FLOW</p>
+          <h2 class="cs-title">USER FLOW</h2>
+        </div>
+        <p class="cs-text cs-head__aside" data-fade>The path goes from the first launch through sign-up and genre choice to a home screen with five tabs. Every book can be read or listened to from its own page.</p>
+      </div>
+      <dl class="bk-ustats">
+        <div data-fade><dt data-count="57">57</dt><dd>SCREENS</dd></div>
+        <div data-fade><dt data-count="4">4</dt><dd>KEY FLOWS</dd></div>
+        <div data-fade><dt data-count="5">5</dt><dd>NAVIGATION TABS</dd></div>
+        <div data-fade><dt data-count="2">2</dt><dd>FORMATS: E-BOOK &amp; AUDIO</dd></div>
+      </dl>
+      <div class="bk-uf" data-uf>
+        <div class="bk-uf__top"><div class="bk-node"><span>01</span><h4>ONBOARDING</h4><small>5 screens</small><ul><li>Launch screen</li><li>3 intro screens</li><li>Start screen</li></ul></div><i class="bk-uf__arrow" aria-hidden="true"></i><div class="bk-node"><span>02</span><h4>ACCOUNT</h4><small>15 screens</small><ul><li>Sign in</li><li>Sign up in 4 steps</li><li>Forgot password</li><li>Password changed</li></ul></div><i class="bk-uf__arrow" aria-hidden="true"></i><div class="bk-node"><span>03</span><h4>PERSONALISE</h4><small>3 screens</small><ul><li>Pick 3+ genres</li><li>More genres</li><li>Library is created</li></ul></div><i class="bk-uf__arrow" aria-hidden="true"></i><div class="bk-node is-home"><span>04</span><h4>HOME</h4><small>E-books · Audiobooks</small><ul><li>Format switch on top</li><li>Cover carousel</li><li>Now reading</li><li>Search</li></ul></div></div>
+        <div class="bk-uf__link" aria-hidden="true"><i class="bk-uf__drop"></i><i class="bk-uf__bar"></i></div>
+        <div class="bk-uf__tabs"><div class="bk-node"><span>TAB 1</span><h4>HOME</h4><small>E-books</small><ul><li>Book page</li><li>Reader</li><li>Notifications permission</li><li>Pop-up</li></ul></div><div class="bk-node"><span>TAB 2</span><h4>LISTEN</h4><small>Audiobooks</small><ul><li>Audiobook home</li><li>Player</li><li>Chapters</li><li>Feedback</li></ul></div><div class="bk-node"><span>TAB 3</span><h4>FAVOURITES</h4><small>Saved books</small><ul><li>E-books</li><li>Audiobooks</li></ul></div><div class="bk-node"><span>TAB 4</span><h4>MY BOOKS</h4><small>Personal library</small><ul><li>All, audio, e-books</li><li>Shelves, unread, finished</li><li>Archive</li><li>Empty state</li></ul></div><div class="bk-node"><span>TAB 5</span><h4>OPTIONS</h4><small>Account</small><ul><li>Settings</li><li>Confirmation</li><li>Error state</li></ul></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 08 CONCLUSION ============ -->
+    <section class="cs cs--blue bk-conc" id="conclusion">
+      <div class="cs-bar"><span>BOOKLAND</span><span>CONCLUSION</span></div>
+      <p class="cs-label" data-fade>( 08 )&nbsp; CONCLUSION</p>
+      <h2 class="cs-title">CONCLUSION</h2>
+      <dl class="cs-stats">
+        <div data-fade><dt data-count="8">8</dt><dd>COMPETITORS</dd></div>
+        <div data-fade><dt data-count="57">57</dt><dd>SCREENS</dd></div>
+        <div data-fade><dt data-count="4">4</dt><dd>KEY FLOWS</dd></div>
+        <div data-fade><dt data-count="2">2</dt><dd>FORMATS</dd></div>
+      </dl>
+      <hr class="cs-rule" data-rule>
+      <div class="cs-psr">
+        <div data-fade><span>01</span><h3>PROBLEM</h3><p>Book apps are cluttered: long home screens, hidden search, no catalogue and paywalls without a preview.</p></div>
+        <div data-fade><span>02</span><h3>SOLUTION</h3><p>One app for e-books and audiobooks with a format switch and search on the home screen and five clear tabs.</p></div>
+        <div data-fade><span>03</span><h3>RESULT</h3><p>A full iOS app design: 57 screens in 4 key flows, from onboarding to the reader, player and personal library.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ THE END ============ -->
+    <section class="cs cs--light bk-end">
+      <div class="cs-bar"><span>BOOKLAND</span><span>THE END</span></div>
+      <p class="bk-end__label" data-fade>( THANK YOU FOR WATCHING )</p>
+      <p class="bk-end__title">THANK YOU</p>
+      <div class="bk-end__links" data-fade>
+        <a class="link-u" href="index.html" data-transition data-label="Home">BACK TO HOME&nbsp;&nbsp;<span class="arr arr--up">↑</span></a>
+        <a class="link-u" href="index.html#works" data-transition data-label="Works">ALL WORKS&nbsp;&nbsp;<span class="arr">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <p class="label footer__label" data-fade>( CONTACT )</p>
+          <ul class="footer__links">
+            <li data-fade><a class="link-u" href="https://www.facebook.com/" target="_blank" rel="noopener" data-magnetic>FACEBOOK&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.instagram.com/" target="_blank" rel="noopener" data-magnetic>INSTAGRAM&nbsp;&nbsp;<span class="arr">→</span></a></li>
+            <li data-fade><a class="link-u" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-magnetic>LINKEDIN&nbsp;&nbsp;<span class="arr">→</span></a></li>
+          </ul>
+        </div>
+        <figure class="footer__photo" data-img-reveal>
+          <img src="assets/photo.webp" width="248" height="248" alt="" loading="lazy">
+        </figure>
+      </div>
+      <hr class="rule rule--light" data-rule>
+      <p class="footer__talk">LET’S TALK</p>
+      <div class="footer__bottom">
+        <span>LIZA DUNAIEVSKA</span>
+        <span class="footer__year">© 2026</span>
+        <a class="link-u" href="#top" data-smooth data-magnetic>BACK TO TOP&nbsp;&nbsp;<span class="arr arr--up">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="lines.js?v=1796734807"></script>
+  <script src="case.js?v=1796734807"></script>
+  <script src="bookland.js?v=1796734807"></script>
+</body>
+</html>
