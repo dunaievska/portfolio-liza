@@ -9,9 +9,9 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796773784">
-  <link rel="stylesheet" href="case.css?v=1796773784">
-  <link rel="stylesheet" href="wanderlust.css?v=1796773784">
+  <link rel="stylesheet" href="styles.css?v=1796774096">
+  <link rel="stylesheet" href="case.css?v=1796774096">
+  <link rel="stylesheet" href="wanderlust.css?v=1796774096">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -237,74 +237,84 @@
       </ol>
     </section>
 
-    <!-- ============ 05 MY ROLE ============ -->
-    <section class="cs cs--dark" id="role">
-      <div class="cs-bar"><span>WANDERLUST</span><span>MY ROLE</span></div>
-      <p class="cs-label" data-fade>( 05 )&nbsp; MY ROLE</p>
-      <h2 class="cs-title">MY ROLE</h2>
-      <div class="wl-role">
-        <article class="wl-role__card" data-fade>
-          <h3>UX/UI DESIGNER</h3>
-          <p class="cs-text">I worked through the full design cycle: creative brief, brand archetype, competitor analysis, sitemap, wireframes and the final UI of the website, from the first search screen to booking.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-brief.webp" width="1600" height="976" loading="lazy" alt="The Wanderlust creative brief: what we design, what the client builds, monetisation and who we sell to"></figure>
-        </article>
-        <article class="wl-role__card" data-fade>
-          <h3>BRAND &amp; STRATEGY</h3>
-          <p class="cs-text">I defined who we sell to, what value we sell and how success is measured: conversion rate and average revenue per paying user. Key function: search for flights and trips. Without it, the product loses its point.</p>
-          <figure class="wl-role__img"><img src="assets/wanderlust/role-strategy.webp" width="1600" height="976" loading="lazy" alt="The brand archetype board: Wanderlust over a coastline at night, with the strategy text"></figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ 06 RESEARCH ============ -->
-    <section class="cs cs--light" id="research">
-      <div class="cs-bar"><span>WANDERLUST</span><span>RESEARCH</span></div>
-      <p class="cs-label" data-fade>( 06 )&nbsp; RESEARCH</p>
-      <h2 class="cs-title">RESEARCH</h2>
-      <div class="wl-research">
-        <article data-fade>
-          <span class="wl-research__n">01</span>
-          <h3>COMPETITIVE ANALYSIS</h3>
-          <p>A review of four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour. I compared their structure, search flows and the way they present tours and hot deals.</p>
-          <figure><img src="assets/wanderlust/research-1.webp" width="1128" height="1260" loading="lazy" alt="Four competitors: Tripmydream, Join Up, Coral Travel and ANEX Tour"></figure>
-        </article>
-        <article data-fade>
-          <span class="wl-research__n">02</span>
-          <h3>COLOUR &amp; TYPE</h3>
-          <p>Competitors use blue and orange with neutral sans-serifs. Wanderlust keeps a trusted navy and sky blue, adds a warm yellow accent, and pairs Montserrat with Open Sans.</p>
-          <figure><img src="assets/wanderlust/research-2.webp" width="1128" height="1260" loading="lazy" alt="Colours: deep navy #110B54, sky blue #0D99FF, sun yellow #F8C511, ink #14123A. Type: Montserrat Bold and Open Sans"></figure>
-        </article>
-        <article data-fade>
-          <span class="wl-research__n">03</span>
-          <h3>UI PATTERNS</h3>
-          <p>Big search forms on the first screen, photo-led tour cards and deal banners. Insight: keep the search front and centre, but make the page lighter, calmer and less crowded.</p>
-          <figure><img src="assets/wanderlust/research-3.webp" width="1128" height="1260" loading="lazy" alt="Competitor home pages: Coral Travel and Tripmydream with big search forms and deal banners"></figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ 07 BRAND ARCHETYPE ============ -->
-    <section class="cs cs--light" id="archetype">
-      <div class="cs-bar"><span>WANDERLUST</span><span>BRAND ARCHETYPE</span></div>
-      <div class="wl-arch">
-        <div class="wl-arch__text">
-          <p class="cs-label" data-fade>( 07 )&nbsp; BRAND ARCHETYPE</p>
-          <h2 class="cs-title">THE<br>EXPLORER</h2>
-          <p class="cs-text" data-fade>Wanderlust means a strong desire to wander and explore the world. The brand speaks as the Explorer: independent, decisive and curious, for people for whom routine is a chain on their feet. Design keywords: simplicity, calm, lightness.</p>
+    <!-- ============ 05 STRATEGY & BRAND ============ -->
+    <section class="cs cs--dark wl-sb" id="strategy">
+      <div class="cs-bar"><span>WANDERLUST</span><span>STRATEGY &amp; BRAND</span></div>
+      <div class="cs-head">
+        <div>
+          <p class="cs-label" data-fade>( 05 )&nbsp; STRATEGY &amp; BRAND</p>
+          <h2 class="cs-title">STRATEGY<br>&amp; BRAND</h2>
         </div>
-        <div class="wl-arch__boards" data-boards>
-          <figure><img src="assets/wanderlust/archetype-type.webp" width="650" height="952" loading="lazy" alt="Typography board: Mont Heavy for headings and San Francisco Pro for text"></figure>
-          <figure><img src="assets/wanderlust/archetype-wind.webp" width="650" height="952" loading="lazy" alt="Graphic motif board: wind, shown through waves, fabric, grass and autumn leaves"></figure>
-        </div>
+        <p class="cs-text cs-head__aside" data-fade>Before a single screen I set the ground rules: who we sell to, what success looks like, what competitors do and how the brand should feel. Every later decision traces back to this page.</p>
+      </div>
+
+      <div class="wl-sb__grid">
+        <article class="wl-sb__card wl-sb__hero" data-fade>
+          <img src="assets/wanderlust/sb-coast.webp" width="750" height="700" loading="lazy" alt="">
+          <div class="wl-sb__hero-in">
+            <p class="wl-sb__k">( BRAND ARCHETYPE )</p>
+            <h3 class="wl-sb__big">THE<br>EXPLORER</h3>
+            <p>Wanderlust is a strong desire to explore the world. The brand speaks as the Explorer: independent, decisive and curious, for people for whom routine is a chain on their feet.</p>
+            <ul class="wl-sb__chips"><li>SIMPLICITY</li><li>CALM</li><li>LIGHTNESS</li></ul>
+          </div>
+        </article>
+
+        <article class="wl-sb__card" data-fade>
+          <p class="wl-sb__k">( MY ROLE · UX/UI DESIGNER )</p>
+          <ol class="wl-sb__steps">
+            <li>Brief</li><li>Archetype</li><li>Competitors</li><li>Sitemap</li><li>Wireframes</li><li class="is-on">Final UI</li>
+          </ol>
+          <p class="wl-sb__note">The full cycle, from the creative brief to the booking screen</p>
+        </article>
+
+        <article class="wl-sb__card" data-fade>
+          <p class="wl-sb__k">( STRATEGY )</p>
+          <div class="wl-sb__kpi">
+            <div><b>Search</b><span>flights &amp; trips is the key function: without it the product loses its point</span></div>
+            <div><b>CR · ARPPU</b><span>success = conversion rate and revenue per paying user</span></div>
+          </div>
+        </article>
+
+        <article class="wl-sb__card" data-fade>
+          <p class="wl-sb__k">( 4 COMPETITORS REVIEWED )</p>
+          <ul class="wl-sb__comp"><li>Tripmydream</li><li>Join Up</li><li>Coral Travel</li><li>ANEX Tour</li></ul>
+          <p class="wl-sb__quote">“Keep the search front and centre, but make the page lighter, calmer and less crowded.”</p>
+        </article>
+
+        <article class="wl-sb__card" data-fade>
+          <p class="wl-sb__k">( COLOUR )</p>
+          <ul class="wl-sb__pal">
+            <li style="--c:#110B54"><i></i><b>Deep navy</b><span>#110B54</span></li>
+            <li style="--c:#0D99FF"><i></i><b>Sky blue</b><span>#0D99FF</span></li>
+            <li style="--c:#F8C511"><i></i><b>Sun yellow</b><span>#F8C511</span></li>
+            <li style="--c:#14123A"><i></i><b>Ink</b><span>#14123A</span></li>
+          </ul>
+          <p class="wl-sb__note">Trusted navy and sky blue from the category, one warm accent of our own</p>
+        </article>
+
+        <article class="wl-sb__card wl-sb__wind" data-fade>
+          <div class="wl-sb__wind-t">
+            <p class="wl-sb__k">( GRAPHIC MOTIF )</p>
+            <h3 class="wl-sb__mid">WIND</h3>
+            <p>Invisible but felt everywhere: playful, light, a symbol of freedom. It moves through fabric, grass and leaves, and through the soft curves of the UI.</p>
+          </div>
+          <div class="wl-sb__mood">
+            <img src="assets/wanderlust/sb-wind-1.webp" width="186" height="233" loading="lazy" alt="">
+            <img src="assets/wanderlust/sb-wind-2.webp" width="186" height="182" loading="lazy" alt="">
+            <img src="assets/wanderlust/sb-wind-3.webp" width="236" height="298" loading="lazy" alt="">
+            <img src="assets/wanderlust/sb-wind-4.webp" width="266" height="146" loading="lazy" alt="">
+            <img src="assets/wanderlust/sb-wind-5.webp" width="180" height="194" loading="lazy" alt="">
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ 08 SITEMAP ============ -->
+    <!-- ============ 06 SITEMAP ============ -->
     <section class="cs cs--dark" id="sitemap">
       <div class="cs-bar"><span>WANDERLUST</span><span>SITEMAP</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 08 )&nbsp; INFORMATION ARCHITECTURE</p>
+          <p class="cs-label" data-fade>( 06 )&nbsp; INFORMATION ARCHITECTURE</p>
           <h2 class="cs-title">SITEMAP</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>The site is built around five sections: Flights, Tours, Hotels, Country and Insurance, plus language (UA, EN, PL) and currency switches. Every path leads from search to a detail page and then to booking and payment.</p>
@@ -336,12 +346,12 @@
       </div>
     </section>
 
-    <!-- ============ 09 WIREFRAMES ============ -->
+    <!-- ============ 07 WIREFRAMES ============ -->
     <section class="cs cs--light" id="wireframes">
       <div class="cs-bar"><span>WANDERLUST</span><span>WIREFRAMES</span></div>
       <div class="cs-head">
         <div>
-          <p class="cs-label" data-fade>( 09 )&nbsp; LO-FI WIREFRAMES &amp; USER FLOWS</p>
+          <p class="cs-label" data-fade>( 07 )&nbsp; LO-FI WIREFRAMES &amp; USER FLOWS</p>
           <h2 class="cs-title">WIREFRAMES</h2>
         </div>
         <p class="cs-text cs-head__aside" data-fade>Before visual design I mapped the three core flows as lo-fi wireframes: from the first search to a paid booking. Each flow takes four steps, so the user always sees where they are and what comes next.</p>
@@ -381,10 +391,10 @@
       </div>
     </section>
 
-    <!-- ============ 10 CONCLUSION ============ -->
+    <!-- ============ 08 CONCLUSION ============ -->
     <section class="cs cs--blue" id="conclusion">
       <div class="cs-bar"><span>WANDERLUST</span><span>CONCLUSION</span></div>
-      <p class="cs-label" data-fade>( 10 )&nbsp; CONCLUSION</p>
+      <p class="cs-label" data-fade>( 08 )&nbsp; CONCLUSION</p>
       <h2 class="cs-title">CONCLUSION</h2>
       <dl class="cs-stats">
         <div data-fade><dt data-count="4">4</dt><dd>COMPETITORS</dd></div>
@@ -438,9 +448,9 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796773784"></script>
-  <script src="case.js?v=1796773784"></script>
-  <script src="wanderlust.js?v=1796773784"></script>
-  <script src="planefx.js?v=1796773784"></script>
+  <script src="lines.js?v=1796774096"></script>
+  <script src="case.js?v=1796774096"></script>
+  <script src="wanderlust.js?v=1796774096"></script>
+  <script src="planefx.js?v=1796774096"></script>
 </body>
 </html>
