@@ -158,7 +158,7 @@
     let key = null;
     if (onHome && file === "clean-break.html") key = "out";
     else if (onCb && (file === "index.html" || file === "./" || file === "/")) key = "home";
-    if (!key || window.Wipe) return; // the line wipe handles every page change
+    if (!key) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     leave(href, key);
