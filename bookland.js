@@ -19,8 +19,8 @@
     const lys = $$("[data-dev]", hv);
     gsap.from($(".bk-hv__glow", hv), { autoAlpha: 0, scale: 0.6, duration: 2.4, delay: 0.6, ease: "expo.out" });
     gsap.from(lys[1], { yPercent: 14, autoAlpha: 0, duration: 1.8, delay: 0.8, ease: "expo.out" });
-    gsap.from(lys[0], { xPercent: -8, yPercent: 8, autoAlpha: 0, duration: 1.8, delay: 1.1, ease: "expo.out" });
-    $$(".ph", hv).forEach((p, i) => gsap.to(p, { y: -8, duration: 3 + i * 0.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.4 + i * 0.3 }));
+    gsap.from(lys[0], { yPercent: 10, scale: 0.92, autoAlpha: 0, duration: 1.8, delay: 1.05, ease: "expo.out" });
+    gsap.from(lys[2].children, { y: 40, scale: 0.85, autoAlpha: 0, duration: 1.2, stagger: 0.12, delay: 1.5, ease: "back.out(1.6)" });
     if (fine && wide) {
       const card = hv.closest(".cs-hero__card");
       const mv = lys.map((el) => ({ d: +el.dataset.dev, x: gsap.quickTo(el, "x", { duration: 1.2, ease: "power3" }), y: gsap.quickTo(el, "y", { duration: 1.2, ease: "power3" }) }));
