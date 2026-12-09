@@ -725,3 +725,14 @@ canvas.cs-hero__wave { opacity: 0.75; }
   .cbt-hm { height: 34px; }
   .cbt-rules b { display: block; min-width: 0; }
 }
+
+/* Clean Break hero: App Store "coming soon" badge (not a link yet) */
+.cb-store { position: relative; display: inline-flex; align-items: center; gap: calc(12 * var(--s)); padding: calc(11 * var(--s)) calc(22 * var(--s)) calc(11 * var(--s)) calc(16 * var(--s)); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: calc(14 * var(--s)); background: #000; color: #fff; cursor: default; white-space: nowrap; }
+.cb-store__logo { width: calc(30 * var(--s)); min-width: 18px; height: auto; }
+.cb-store__t { display: flex; flex-direction: column; line-height: 1.05; }
+.cb-store__t small { font-family: var(--sans); font-size: max(9px, calc(12 * var(--s))); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.75); }
+.cb-store__t b { font-family: var(--sans); font-weight: 600; font-size: max(15px, calc(25 * var(--s))); letter-spacing: -0.01em; }
+.cb-store__soon { position: absolute; top: calc(-14 * var(--s)); right: calc(-16 * var(--s)); padding: 3px 8px; border-radius: 99px; background: #8ff0d6; color: #062a25; font-style: normal; font-size: max(9px, calc(11 * var(--s))); letter-spacing: 0.06em; line-height: 1.2; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); animation: cbSoon 2.6s ease-in-out infinite; }
+@keyframes cbSoon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .cb-store__soon { animation: none; } }
+@media (max-width: 767px) { .cb-store { padding: 8px 16px 8px 12px; border-radius: 12px; } .cb-store__soon { top: -11px; right: -12px; } }
