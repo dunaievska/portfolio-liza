@@ -209,7 +209,7 @@
     const href = a.getAttribute("href");
     const file = href.split("#")[0];
     let key = null, dir = 1;
-    if (onHome && file === "wanderlust.html") key = "out";
+    if (!onWl && file === "wanderlust.html") key = "out";
     else if (onWl && (file === "index.html" || file === "./" || file === "/")) { key = "home"; dir = -1; }
     if (!key) return;
     e.preventDefault();

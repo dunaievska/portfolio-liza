@@ -156,7 +156,7 @@
     const href = a.getAttribute("href");
     const file = href.split("#")[0];
     let key = null;
-    if (onHome && file === "clean-break.html") key = "out";
+    if (!onCb && file === "clean-break.html") key = "out";
     else if (onCb && (file === "index.html" || file === "./" || file === "/")) key = "home";
     if (!key) return;
     e.preventDefault();
