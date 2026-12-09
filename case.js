@@ -173,13 +173,10 @@
     if (busy) return;
     busy = true;
     lenis.stop();
-    await coverIn();
-    labelIn(title, sub);
-    await wait(sub ? 1300 : 650);
+    await Wipe.cover();
     if (action && action() === false) return; // leaving the page
-    labelOut();
-    await wait(250);
-    await coverOut();
+    await wait(60);
+    await Wipe.reveal();
     lenis.start();
     busy = false;
   }
@@ -206,26 +203,29 @@
     if (busy) return;
     busy = true;
     lenis.stop();
-    gsap.to(veil, { autoAlpha: 1, duration: 0.55, ease: "power2.inOut", onComplete: () => (window.location.href = href) });
+    Wipe.mark();
+    Wipe.cover().then(() => (window.location.href = href));
   }
 
   // coming back with the browser's back button: never stay covered
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) { curtain.classList.remove("is-active"); gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
+    if (e.persisted) { curtain.classList.remove("is-active"); Wipe.clear(); gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
   });
 
   /* ---------- entrance: a soft fade, then the project info settles in ---------- */
   gsap.set("[data-intro]", { autoAlpha: 0, y: 24 });
   gsap.set($$("[data-intro-card]"), { autoAlpha: 0, y: 60 });
   gsap.set($$(".cs-hero__copy > *"), { autoAlpha: 0, y: 30 });
+  const wiped = Wipe.arrived();
   gsap.set(veil, { autoAlpha: 1 });
   veil.classList.remove("is-boot");
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1200)]);
   fontsReady.then(() => {
     ScrollTrigger.refresh();
     if (lines) lines.startIntro();
+    if (wiped) { gsap.set(veil, { autoAlpha: 0 }); Wipe.reveal(true); }
     gsap.timeline({ onComplete: () => lenis.start() })
-      .to(veil, { autoAlpha: 0, duration: 0.8, ease: "power2.out" }, 0)
+      .to(veil, { autoAlpha: 0, duration: wiped ? 0.01 : 0.8, ease: "power2.out" }, 0)
       .to("[data-intro]", { autoAlpha: 1, y: 0, duration: 1 }, 0.2)
       .to($$("[data-intro-card]"), { autoAlpha: 1, y: 0, duration: 1.3 }, 0.3)
       .from($$(".cs-hero__visual"), { scale: 1.08, duration: 1.8 }, 0.3)

@@ -211,7 +211,7 @@
     let key = null, dir = 1;
     if (onHome && file === "wanderlust.html") key = "out";
     else if (onWl && (file === "index.html" || file === "./" || file === "/")) { key = "home"; dir = -1; }
-    if (!key) return;
+    if (!key || window.Wipe) return; // the line wipe handles every page change
     e.preventDefault();
     e.stopImmediatePropagation();
     leave(href, key, dir);

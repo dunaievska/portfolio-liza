@@ -74,7 +74,7 @@
     let key = null;
     if (onHome && file === "bookland.html") key = "out";
     else if (onBk && (file === "index.html" || file === "./" || file === "/")) key = "home";
-    if (!key) return;
+    if (!key || window.Wipe) return; // the line wipe handles every page change
     e.preventDefault();
     e.stopImmediatePropagation();
     leave(href, key);

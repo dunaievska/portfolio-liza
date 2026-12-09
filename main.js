@@ -242,10 +242,11 @@
     if (busy) return;
     busy = true;
     lenis.stop();
-    gsap.to(veil, { autoAlpha: 1, duration: 0.55, ease: "power2.inOut", onComplete: () => (window.location.href = href) });
+    Wipe.mark();
+    Wipe.cover().then(() => (window.location.href = href));
   }
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) { gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
+    if (e.persisted) { Wipe.clear(); gsap.set(veil, { autoAlpha: 0 }); busy = false; lenis.start(); }
   });
 
   let busy = false;
@@ -253,13 +254,10 @@
     if (busy) return;
     busy = true;
     lenis.stop();
-    await coverIn();
-    labelIn(title, sub);
-    await wait(sub ? 1300 : 650);
+    await Wipe.cover();
     if (action && action() === false) return; // leaving the page
-    labelOut();
-    await wait(250);
-    await coverOut();
+    await wait(60);
+    await Wipe.reveal();
     lenis.start();
     busy = false;
   }
@@ -317,6 +315,7 @@
   );
 
   // returning from a case study: skip the counter, lift the curtain straight away
+  const wiped = Wipe.arrived();
   const returning = sessionStorage.getItem("ld-seen") === "1";
   sessionStorage.setItem("ld-seen", "1");
   if (returning) {
@@ -336,7 +335,8 @@
       ScrollTrigger.refresh();
       const target = location.hash && $(location.hash);
       if (target) lenis.scrollTo(target, { immediate: true, force: true });
-      gsap.to(veil, { autoAlpha: 0, duration: 0.7, ease: "power2.out" });
+      if (wiped) { gsap.set(veil, { autoAlpha: 0 }); Wipe.reveal(true); }
+      else gsap.to(veil, { autoAlpha: 0, duration: 0.7, ease: "power2.out" });
       heroIntro();
       return;
     }
@@ -346,10 +346,9 @@
         .to([".loader__top > *", ".loader__num"], { yPercent: -110, autoAlpha: 0, stagger: 0.05, duration: 0.7, ease: "power3.in" })
         .to(".loader__bar", { scaleX: 0, transformOrigin: "right", duration: 0.6, ease: "power3.in" }, 0)
     );
-    setCovered();
+    Wipe.reveal(true);
     gsap.set(".loader", { autoAlpha: 0 });
     ScrollTrigger.refresh();
-    coverOut();
     heroIntro();
   });
 
