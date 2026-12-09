@@ -1,105 +1,153 @@
 /* =====================================================================
-   Page transition: thin blue lines draw across a soft paper veil,
-   then wipe away. Short (≈0.7 s each way), no caption.
-   window.Wipe.cover() → Promise   lines in, page hidden
-   window.Wipe.reveal() → Promise  lines out, page shown
-   window.Wipe.set()               hidden instantly (arrival)
-   window.Wipe.clear()             shown instantly (bfcache)
+   Page transition: soft light clouds.
+   Leaving: pale clouds billow up from the bottom, the page softly blurs
+   and a milky haze settles over it. Arriving: the haze thins, the clouds
+   drift up and away and the page comes back into focus. No caption.
+   window.Wipe.cover()  → Promise   clouds in, page hidden
+   window.Wipe.reveal() → Promise   clouds out, page shown
+   window.Wipe.set()                hidden instantly
+   window.Wipe.clear()              shown instantly (bfcache)
    ===================================================================== */
 (() => {
   "use strict";
-  const NS = "http://www.w3.org/2000/svg";
-  const N = 18;
-  let el, bg, svg, paths, size = "";
+  let el, soft, haze, cv, g, W = 0, H = 0, M = 0, raf = 0, last = 0, tex = null;
+  const parts = [];
+  const st = { emit: 0, fade: 1, drift: 1 };
 
-  // lines in real pixels, so the stroke and the dash stay true at any window size
-  function layout() {
-    const W = window.innerWidth, H = window.innerHeight;
-    if (size === W + "x" + H) return;
-    size = W + "x" + H;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const top = H * 0.06, span = H * 0.88, step = Math.max(16, W / 60);
-    paths.forEach((p, i) => {
-      const y = top + (i * span) / (N - 1);
-      const amp = H * (0.026 + (i % 4) * 0.009);
-      const ph = i * 0.55;
-      let d = "";
-      for (let x = -40; x <= W + 40; x += step) {
-        const u = x / W;
-        const yy = y + amp * Math.sin(u * Math.PI * 2.2 + ph) + H * 0.014 * Math.sin(u * Math.PI * 5 + ph * 2);
-        d += (d ? " L" : "M") + x.toFixed(0) + " " + yy.toFixed(1);
-      }
-      p.setAttribute("d", d);
-    });
+  /* ---------- cloud puff textures: lumpy, soft, light tints ---------- */
+  const puff = (rgb) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const x2 = c.getContext("2d");
+    for (let i = 0; i < 11; i++) {
+      const x = 128 + (Math.random() - 0.5) * 100, y = 128 + (Math.random() - 0.5) * 80, r = 46 + Math.random() * 72;
+      const gr = x2.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, `rgba(${rgb},0.6)`);
+      gr.addColorStop(0.55, `rgba(${rgb},0.24)`);
+      gr.addColorStop(1, `rgba(${rgb},0)`);
+      x2.fillStyle = gr;
+      x2.fillRect(0, 0, 256, 256);
+    }
+    return c;
+  };
+
+  function size() {
+    W = window.innerWidth; H = window.innerHeight; M = Math.min(W, H);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width = W * dpr; cv.height = H * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function build() {
-    if (el) { layout(); return; }
+    if (el) { if (W !== window.innerWidth || H !== window.innerHeight) size(); return; }
     el = document.createElement("div");
     el.className = "wipe";
     el.setAttribute("aria-hidden", "true");
-    bg = document.createElement("i");
-    bg.className = "wipe__bg";
-    el.appendChild(bg);
-    svg = document.createElementNS(NS, "svg");
-    paths = [];
-    for (let i = 0; i < N; i++) {
-      const p = document.createElementNS(NS, "path");
-      p.setAttribute("pathLength", "1");
-      svg.appendChild(p);
-      paths.push(p);
-    }
-    el.appendChild(svg);
+    haze = document.createElement("i");
+    haze.className = "wipe__haze";
+    soft = document.createElement("i");
+    soft.className = "wipe__soft";
+    cv = document.createElement("canvas");
+    cv.className = "wipe__cv";
+    el.append(soft, haze, cv);
     document.body.appendChild(el);
-    layout();
+    g = cv.getContext("2d");
+    tex = [puff("255,255,255"), puff("255,255,255"), puff("226,228,255"), puff("236,232,250")];
+    size();
   }
 
+  const add = (o) => parts.push(Object.assign({
+    x: Math.random() * W, y: H + M * 0.25, r: M * (0.2 + Math.random() * 0.2), gr: 0.8 + Math.random() * 1.1,
+    vx: (Math.random() - 0.5) * W * 0.05, vy: -H * (0.45 + Math.random() * 0.45), rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.5,
+    a: 0.55 + Math.random() * 0.4, age: 0, life: 2 + Math.random() * 1.4, t: tex[(Math.random() * tex.length) | 0], ph: Math.random() * 6.28,
+  }, o));
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const n = Math.round(st.emit * dt * 60);
+    for (let i = 0; i < n; i++) add();
+    g.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.age += dt;
+      if (p.age > p.life) { parts.splice(i, 1); continue; }
+      const k = p.age / p.life;
+      p.x += (p.vx + Math.sin(p.ph + p.age * 1.3) * M * 0.04) * dt;
+      p.y += p.vy * st.drift * dt;
+      p.vy *= 1 - 0.4 * dt;
+      p.rot += p.vr * dt;
+      const r = p.r * (1 + p.gr * k);
+      const al = p.a * Math.min(1, k * 4) * (1 - k * k) * st.fade;
+      if (al <= 0.003) continue;
+      g.globalAlpha = al;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+      g.drawImage(p.t, -r, -r, r * 2, r * 2);
+      g.restore();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; parts.length = 0; if (g) g.clearRect(0, 0, W, H); };
+
+  // clouds already spread over the whole screen
+  const seed = (count) => {
+    for (let i = 0; i < count; i++) add({ y: Math.random() * H * 1.15, age: Math.random() * 0.8, life: 2.2 + Math.random() * 1.4, vy: -H * (0.12 + Math.random() * 0.2) });
+  };
+
   const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // lines nearest the middle lead, the edges follow
-  const order = (i) => Math.abs(i - (N - 1) / 2) / ((N - 1) / 2);
 
   function set() {
     build();
+    gsap.killTweensOf([soft, haze, st]);
     el.classList.add("is-on");
-    gsap.set(bg, { autoAlpha: 1 });
-    gsap.set(paths, { strokeDashoffset: 0, autoAlpha: 1 });
+    gsap.set([soft, haze], { autoAlpha: 1 });
+    st.fade = 1; st.drift = 1;
   }
 
   function clear() {
     if (!el) return;
-    gsap.killTweensOf([bg, ...paths]);
+    gsap.killTweensOf([soft, haze, st]);
+    stop();
     el.classList.remove("is-on");
   }
 
   function cover() {
     build();
-    gsap.killTweensOf([bg, ...paths]);
+    gsap.killTweensOf([soft, haze, st]);
     el.classList.add("is-on");
     if (reduce()) { set(); return Promise.resolve(); }
-    gsap.set(paths, { strokeDashoffset: 1, autoAlpha: 1 });
-    gsap.set(bg, { autoAlpha: 0 });
+    st.fade = 1; st.drift = 1; st.emit = 0;
+    gsap.set([soft, haze], { autoAlpha: 0 });
+    run();
     return new Promise((res) =>
       gsap.timeline({ onComplete: res })
-        .to(paths, { strokeDashoffset: 0, duration: 0.55, ease: "power3.inOut", stagger: (i) => order(i) * 0.18 }, 0)
-        .to(bg, { autoAlpha: 1, duration: 0.45, ease: "power2.inOut" }, 0.15)
+        .to(st, { emit: 6, duration: 0.3, ease: "power2.out" }, 0)
+        .to(soft, { autoAlpha: 1, duration: 0.6, ease: "power2.in" }, 0.05)
+        .to(haze, { autoAlpha: 1, duration: 0.6, ease: "power2.inOut" }, 0.3)
+        .to(st, { emit: 2, duration: 0.3 }, 0.6)
     );
   }
 
-  function reveal(fadeIn) {
+  function reveal(fresh) {
     build();
-    gsap.killTweensOf([bg, ...paths]);
+    gsap.killTweensOf([soft, haze, st]);
     if (reduce()) { clear(); return Promise.resolve(); }
     el.classList.add("is-on");
-    gsap.set(bg, { autoAlpha: 1 });
-    gsap.set(paths, { strokeDashoffset: 0, autoAlpha: fadeIn ? 0 : 1 });
-    const tl = gsap.timeline({ onComplete: clear });
-    if (fadeIn) tl.to(paths, { autoAlpha: 1, duration: 0.15, ease: "none" }, 0);
-    tl.to(paths, { strokeDashoffset: -1, duration: 0.6, ease: "power3.inOut", stagger: (i) => order(i) * 0.18 }, fadeIn ? 0.08 : 0)
-      .to(bg, { autoAlpha: 0, duration: 0.5, ease: "power2.inOut" }, fadeIn ? 0.2 : 0.12);
-    return new Promise((res) => tl.eventCallback("onComplete", () => { clear(); res(); }));
+    gsap.set([soft, haze], { autoAlpha: 1 });
+    st.fade = 1; st.drift = 1; st.emit = 1.5;
+    if (fresh || !parts.length) seed(46);
+    run();
+    return new Promise((res) =>
+      gsap.timeline({ onComplete: () => { clear(); res(); } })
+        .to(st, { emit: 0, duration: 0.3 }, 0)
+        .to(haze, { autoAlpha: 0, duration: 0.8, ease: "power2.inOut" }, 0.05)
+        .to(soft, { autoAlpha: 0, duration: 0.9, ease: "power2.out" }, 0.15)
+        .to(st, { drift: 2.2, duration: 0.6, ease: "power1.in" }, 0.2)
+        .to(st, { fade: 0, duration: 0.75, ease: "power2.in" }, 0.35)
+    );
   }
 
-  // remember that the next page should open by wiping the lines away
+  // remember that the next page should open by clearing the clouds
   const mark = () => { try { sessionStorage.setItem("ld-wipe", String(Date.now())); } catch (e) {} };
   const arrived = () => {
     try {
