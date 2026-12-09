@@ -256,7 +256,7 @@
     lenis.stop();
     await Wipe.cover();
     if (action && action() === false) return; // leaving the page
-    await wait(60);
+    await wait(180);
     await Wipe.reveal();
     lenis.start();
     busy = false;

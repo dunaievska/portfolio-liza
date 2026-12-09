@@ -77,7 +77,7 @@
       p.vy *= 1 - 0.4 * dt;
       p.rot += p.vr * dt;
       const r = p.r * (1 + p.gr * k);
-      const al = p.a * Math.min(1, k * 4) * (1 - k * k) * st.fade;
+      const e = Math.min(1, k * 2.5), al = p.a * e * e * (3 - 2 * e) * (1 - k * k) * st.fade;
       if (al <= 0.003) continue;
       g.globalAlpha = al;
       g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
@@ -121,10 +121,10 @@
     run();
     return new Promise((res) =>
       gsap.timeline({ onComplete: res })
-        .to(st, { emit: 6, duration: 0.3, ease: "power2.out" }, 0)
-        .to(soft, { autoAlpha: 1, duration: 0.6, ease: "power2.in" }, 0.05)
-        .to(haze, { autoAlpha: 1, duration: 0.6, ease: "power2.inOut" }, 0.3)
-        .to(st, { emit: 2, duration: 0.3 }, 0.6)
+        .to(st, { emit: 5, duration: 0.6, ease: "sine.inOut" }, 0)
+        .to(soft, { autoAlpha: 1, duration: 1.0, ease: "sine.inOut" }, 0.05)
+        .to(haze, { autoAlpha: 1, duration: 0.95, ease: "sine.inOut" }, 0.2)
+        .to(st, { emit: 2, duration: 0.5, ease: "sine.inOut" }, 0.7)
     );
   }
 
@@ -139,11 +139,11 @@
     run();
     return new Promise((res) =>
       gsap.timeline({ onComplete: () => { clear(); res(); } })
-        .to(st, { emit: 0, duration: 0.3 }, 0)
-        .to(haze, { autoAlpha: 0, duration: 0.8, ease: "power2.inOut" }, 0.05)
-        .to(soft, { autoAlpha: 0, duration: 0.9, ease: "power2.out" }, 0.15)
-        .to(st, { drift: 2.2, duration: 0.6, ease: "power1.in" }, 0.2)
-        .to(st, { fade: 0, duration: 0.75, ease: "power2.in" }, 0.35)
+        .to(st, { emit: 0, duration: 0.6, ease: "sine.inOut" }, 0)
+        .to(haze, { autoAlpha: 0, duration: 1.2, ease: "sine.inOut" }, 0.1)
+        .to(soft, { autoAlpha: 0, duration: 1.35, ease: "sine.inOut" }, 0.15)
+        .to(st, { drift: 1.7, duration: 1.1, ease: "sine.inOut" }, 0.15)
+        .to(st, { fade: 0, duration: 1.15, ease: "sine.inOut" }, 0.4)
     );
   }
 
