@@ -15,19 +15,23 @@
   const st = { emit: 0, fade: 1, drift: 1 };
 
   /* ---------- cloud puff textures: lumpy, soft, light tints ---------- */
-  const puff = (rgb) => {
+  const puff = (rgb, shade) => {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const x2 = c.getContext("2d");
-    for (let i = 0; i < 11; i++) {
-      const x = 128 + (Math.random() - 0.5) * 100, y = 128 + (Math.random() - 0.5) * 80, r = 46 + Math.random() * 72;
-      const gr = x2.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(${rgb},0.6)`);
-      gr.addColorStop(0.55, `rgba(${rgb},0.24)`);
-      gr.addColorStop(1, `rgba(${rgb},0)`);
+    const lumps = [];
+    for (let i = 0; i < 9; i++) lumps.push([128 + (Math.random() - 0.5) * 110, 132 + (Math.random() - 0.5) * 60, 34 + Math.random() * 52]);
+    const blob = (dx, dy, col, a0, a1) => lumps.forEach(([x, y, r]) => {
+      const gr = x2.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+      gr.addColorStop(0, `rgba(${col},${a0})`);
+      gr.addColorStop(0.55, `rgba(${col},${a1})`);
+      gr.addColorStop(0.8, `rgba(${col},${a1 * 0.35})`);
+      gr.addColorStop(1, `rgba(${col},0)`);
       x2.fillStyle = gr;
       x2.fillRect(0, 0, 256, 256);
-    }
+    });
+    blob(0, 16, shade, 0.7, 0.4);   // soft lavender underside gives the puff volume
+    blob(0, -6, rgb, 0.95, 0.7);   // bright top
     return c;
   };
 
@@ -52,14 +56,14 @@
     el.append(soft, haze, cv);
     document.body.appendChild(el);
     g = cv.getContext("2d");
-    tex = [puff("255,255,255"), puff("255,255,255"), puff("226,228,255"), puff("236,232,250")];
+    tex = [puff("255,255,255", "176,184,232"), puff("255,255,255", "190,182,232"), puff("250,250,255", "170,182,238"), puff("255,253,255", "198,188,236")];
     size();
   }
 
   const add = (o) => parts.push(Object.assign({
     x: Math.random() * W, y: H + M * 0.25, r: M * (0.2 + Math.random() * 0.2), gr: 0.8 + Math.random() * 1.1,
-    vx: (Math.random() - 0.5) * W * 0.05, vy: -H * (0.45 + Math.random() * 0.45), rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.5,
-    a: 0.55 + Math.random() * 0.4, age: 0, life: 2 + Math.random() * 1.4, t: tex[(Math.random() * tex.length) | 0], ph: Math.random() * 6.28,
+    vx: (Math.random() - 0.5) * W * 0.05, vy: -H * (0.65 + Math.random() * 0.55), rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.5,
+    a: 0.75 + Math.random() * 0.25, age: 0, life: 1.6 + Math.random() * 1.0, t: tex[(Math.random() * tex.length) | 0], ph: Math.random() * 6.28,
   }, o));
 
   function frame(now) {
@@ -91,7 +95,7 @@
 
   // clouds already spread over the whole screen
   const seed = (count) => {
-    for (let i = 0; i < count; i++) add({ y: Math.random() * H * 1.15, age: Math.random() * 0.8, life: 2.2 + Math.random() * 1.4, vy: -H * (0.12 + Math.random() * 0.2) });
+    for (let i = 0; i < count; i++) add({ y: Math.random() * H * 1.15, age: Math.random() * 0.8, life: 1.6 + Math.random() * 1.0, vy: -H * (0.2 + Math.random() * 0.25) });
   };
 
   const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,13 +122,14 @@
     if (reduce()) { set(); return Promise.resolve(); }
     st.fade = 1; st.drift = 1; st.emit = 0;
     gsap.set([soft, haze], { autoAlpha: 0 });
+    for (let i = 0; i < 14; i++) add({ y: H * (0.75 + Math.random() * 0.5), age: 0.25 });
     run();
     return new Promise((res) =>
       gsap.timeline({ onComplete: res })
-        .to(st, { emit: 5, duration: 0.6, ease: "sine.inOut" }, 0)
-        .to(soft, { autoAlpha: 1, duration: 1.0, ease: "sine.inOut" }, 0.05)
-        .to(haze, { autoAlpha: 1, duration: 0.95, ease: "sine.inOut" }, 0.2)
-        .to(st, { emit: 2, duration: 0.5, ease: "sine.inOut" }, 0.7)
+        .to(st, { emit: 6, duration: 0.35, ease: "sine.inOut" }, 0)
+        .to(soft, { autoAlpha: 1, duration: 0.6, ease: "sine.inOut" }, 0.05)
+        .to(haze, { autoAlpha: 1, duration: 0.5, ease: "sine.inOut" }, 0.25)
+        .to(st, { emit: 3, duration: 0.3, ease: "sine.inOut" }, 0.45)
     );
   }
 
@@ -139,11 +144,11 @@
     run();
     return new Promise((res) =>
       gsap.timeline({ onComplete: () => { clear(); res(); } })
-        .to(st, { emit: 0, duration: 0.6, ease: "sine.inOut" }, 0)
-        .to(haze, { autoAlpha: 0, duration: 1.2, ease: "sine.inOut" }, 0.1)
-        .to(soft, { autoAlpha: 0, duration: 1.35, ease: "sine.inOut" }, 0.15)
-        .to(st, { drift: 1.7, duration: 1.1, ease: "sine.inOut" }, 0.15)
-        .to(st, { fade: 0, duration: 1.15, ease: "sine.inOut" }, 0.4)
+        .to(st, { emit: 0, duration: 0.4, ease: "sine.inOut" }, 0)
+        .to(haze, { autoAlpha: 0, duration: 0.6, ease: "sine.inOut" }, 0.05)
+        .to(soft, { autoAlpha: 0, duration: 0.75, ease: "sine.inOut" }, 0.1)
+        .to(st, { drift: 2, duration: 0.7, ease: "sine.inOut" }, 0.1)
+        .to(st, { fade: 0, duration: 0.7, ease: "sine.inOut" }, 0.4)
     );
   }
 
