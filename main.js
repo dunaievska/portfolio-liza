@@ -535,7 +535,7 @@
   });
 
   /* ------------------------------------------------------------------
-   * Top bar: appears after the hero, hides on scroll down, returns on up
+   * Top bar: appears after the hero and stays while scrolling
    * ------------------------------------------------------------------ */
   const topbar = $(".topbar");
   let barShown = false;
@@ -548,7 +548,7 @@
   ScrollTrigger.create({
     start: () => hero.offsetHeight * 0.9,
     end: "max",
-    onUpdate: (self) => showBar(self.isActive && (self.direction < 0 || self.progress > 0.985)),
+    onUpdate: (self) => showBar(self.isActive), // stays put once past the hero
     onToggle: (self) => !self.isActive && showBar(false),
   });
   gsap.to(".topbar__progress", {

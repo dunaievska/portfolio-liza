@@ -422,7 +422,7 @@
     });
   });
 
-  /* ---------- top bar: shows after the hero, hides on scroll down ---------- */
+  /* ---------- top bar: shows after the hero and stays while scrolling ---------- */
   const topbar = $(".topbar");
   const hero = $(".cs-hero") || $("[data-hero]");
   let barShown = false;
@@ -435,7 +435,7 @@
   ScrollTrigger.create({
     start: () => hero.offsetHeight * 0.6,
     end: "max",
-    onUpdate: (self) => showBar(self.isActive && (self.direction < 0 || self.progress > 0.985)),
+    onUpdate: (self) => showBar(self.isActive), // stays put once past the hero
     onToggle: (self) => !self.isActive && showBar(false),
   });
   gsap.to(".topbar__progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
