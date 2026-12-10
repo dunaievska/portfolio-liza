@@ -736,3 +736,10 @@ canvas.cs-hero__wave { opacity: 0.75; }
 @keyframes cbSoon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .cb-store__soon { animation: none; } }
 @media (max-width: 767px) { .cb-store { padding: 8px 16px 8px 12px; border-radius: 12px; } .cb-store__soon { top: -11px; right: -12px; } }
+.cb-store--top { display: none; }
+@media (max-width: 767px) {
+  /* on phones the App Store badge sits on top of the hero card, seen before any scrolling */
+  .cs-hero__ctas .cb-store { display: none; }
+  .cb-store--top { display: inline-flex; position: absolute; top: 16px; left: 50%; translate: -50% 0; z-index: 3; }
+  .cs-hero__card:has(.cb-store--top) .cbh { margin-top: 64px; }
+}
