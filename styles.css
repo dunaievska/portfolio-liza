@@ -422,7 +422,6 @@ a:hover > .arr--up { transform: translateY(-25%); }
 }
 .services__list li span { display: inline-block; transition: color 0.4s var(--ease-out), -webkit-text-stroke-color 0.4s; }
 .services__list li.is-outline span { color: transparent; -webkit-text-stroke: max(1px, calc(2 * var(--u))) var(--bg); }
-.services__list li span:hover { color: var(--deep-sea); -webkit-text-stroke-color: var(--deep-sea); }
 
 /* =====================================================================
    03 About
@@ -737,6 +736,7 @@ html.bfx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 4
 @media (max-width: 767px) { .bfx__title { font-size: 13vw; white-space: normal; } }
 
 /* ---------- works: click a picture to see it large ---------- */
+a.card__media { display: block; cursor: pointer; }
 button.card__media { width: 100%; padding: 0; border: 0; font: inherit; color: inherit; cursor: zoom-in; }
 .zoom { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgba(8, 8, 14, 0); cursor: zoom-out; transition: background 0.5s ease; }
 .zoom.is-open { background: rgba(8, 8, 14, 0.88); }

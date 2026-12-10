@@ -509,11 +509,7 @@
   /* ------------------------------------------------------------------
    * Expertise: cards rise in when scrolled into view (information only, no hover)
    * ------------------------------------------------------------------ */
-  gsap.from(".xcard", {
-    y: 120, rotationX: -28, autoAlpha: 0, transformOrigin: "50% 0%",
-    stagger: 0.12, duration: 1.4,
-    scrollTrigger: { trigger: ".expertise__grid", start: "top 85%" },
-  });
+  // expertise title and cards stay static
 
   /* ------------------------------------------------------------------
    * Skills: list rows fade up
