@@ -516,11 +516,11 @@
   });
 
   /* ------------------------------------------------------------------
-   * Skills: tags pop in
+   * Skills: list rows fade up
    * ------------------------------------------------------------------ */
-  $$(".tags").forEach((list) =>
+  $$(".skill-list").forEach((list) =>
     gsap.from(list.children, {
-      autoAlpha: 0, y: 30, scale: 0.7, stagger: 0.035, duration: 0.9, ease: "back.out(1.8)",
+      autoAlpha: 0, y: 18, stagger: 0.03, duration: 0.8, ease: "power3.out",
       scrollTrigger: { trigger: list, start: "top 88%" },
     })
   );
