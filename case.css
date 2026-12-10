@@ -743,3 +743,28 @@ canvas.cs-hero__wave { opacity: 0.75; }
   .cb-store--top { display: inline-flex; position: absolute; top: 16px; left: 50%; translate: -50% 0; z-index: 3; }
   .cs-hero__card:has(.cb-store--top) .cbh { margin-top: 64px; }
 }
+
+/* ---------- Clean Break: short interviews & testing ---------- */
+.cbi-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(12 * var(--u)); margin: calc(50 * var(--u)) 0 0; padding: 0; list-style: none; }
+.cbi-facts li { padding: calc(24 * var(--u)) calc(22 * var(--u)); border-top: 2px solid #8ff0d6; }
+.cbi-facts b { display: block; font-weight: 400; font-size: max(44px, calc(84 * var(--u))); line-height: 1; color: #8ff0d6; }
+.cbi-facts b i { font-style: normal; font-size: 0.4em; color: rgba(255, 255, 255, 0.5); }
+.cbi-facts p { margin: calc(12 * var(--u)) 0 0; font-family: var(--sans); font-size: max(14px, calc(18 * var(--u))); line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
+.cbi-quotes--two { grid-template-columns: repeat(2, 1fr); }
+.cbt-short .cbt-status { grid-template-columns: repeat(4, 1fr); }
+.cbt-short .cbt-status li::before { background: #2fc79d; }
+.cbt-short .cbt-status li.is-done:nth-child(3)::before { background: repeating-linear-gradient(90deg, rgba(143, 240, 214, 0.45) 0 6px, transparent 6px 11px); }
+.cbt-short .cbt-status .is-done i { background: #2fc79d; color: #062a25; }
+.cbt-short .cbt-status .is-next i { border-color: rgba(143, 240, 214, 0.5); background: #062a25; color: #8ff0d6; }
+.cbt-short .cbt-status b { color: #fff; }
+.cbt-short .cbt-status .is-next b { color: rgba(255, 255, 255, 0.6); }
+.cbt-short .cbt-status small { color: rgba(255, 255, 255, 0.6); }
+.cbt-goalline { margin: calc(40 * var(--u)) 0 0; padding: calc(22 * var(--u)) calc(26 * var(--u)); border-radius: calc(16 * var(--u)); background: rgba(143, 240, 214, 0.1); font-family: var(--sans); font-size: max(15px, calc(19 * var(--u))); line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+.cbt-goalline b { margin-right: 12px; font-family: "Anton", sans-serif; font-weight: 400; letter-spacing: 0.04em; color: #8ff0d6; }
+@media (max-width: 767px) {
+  .cbi-facts { grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 28px; }
+  .cbi-facts li { padding: 14px 0; }
+  .cbi-quotes--two { grid-template-columns: 1fr; }
+  .cbt-short .cbt-status { grid-template-columns: 1fr; }
+  .cbt-goalline { padding: 16px; border-radius: 14px; }
+}
