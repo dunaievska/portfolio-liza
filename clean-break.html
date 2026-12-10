@@ -9,8 +9,8 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.remove("js-anim");
   </script>
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1796942282">
-  <link rel="stylesheet" href="case.css?v=1796942282">
+  <link rel="stylesheet" href="styles.css?v=1796942568">
+  <link rel="stylesheet" href="case.css?v=1796942568">
   <script>
     // arriving by plane or through smoke: keep the page covered until planefx.js / smokefx.js take over
     try {
@@ -310,11 +310,31 @@
       </ol>
 
       <p class="cbt-k" data-fade>( WHAT I FOUND → WHAT I CHANGED )</p>
-      <ol class="cbi-map">
-        <li data-fade><span>01</span><div><small>FOUND</small><p>Craving help was hidden behind the chat: 4+ taps in the hardest moment.</p></div><div><small>CHANGED</small><p>An SOS button on Home starts breathing in one tap.</p></div></li>
-        <li data-fade><span>02</span><div><small>FOUND</small><p>No way to log a slip: one cigarette reset all progress.</p></div><div><small>CHANGED</small><p>“Log a slip” saves the moment and keeps the smoke-free history.</p></div></li>
-        <li data-fade><span>03</span><div><small>FOUND</small><p>Light text on aqua failed WCAG contrast (2.3:1).</p></div><div><small>CHANGED</small><p>Dark teal text and filled buttons that pass AA.</p></div></li>
-        <li data-fade><span>04</span><div><small>FOUND</small><p>Health numbers had no source, so they felt made up.</p></div><div><small>CHANGED</small><p>A source line and an info tip on every health metric.</p></div></li>
+      <ol class="cbx">
+        <li class="cbx__card" data-fade>
+          <span class="cbx__n">01</span>
+          <h3>CRAVING HELP</h3>
+          <div class="cbx__swap"><s>4+ taps</s><i aria-hidden="true">→</i><b>1 tap</b></div>
+          <p>Help was hidden behind the chat. Now an SOS button on Home starts breathing right away.</p>
+        </li>
+        <li class="cbx__card" data-fade>
+          <span class="cbx__n">02</span>
+          <h3>A SLIP</h3>
+          <div class="cbx__swap"><s>Reset to zero</s><i aria-hidden="true">→</i><b>History kept</b></div>
+          <p>One cigarette wiped all progress. “Log a slip” saves the moment and keeps the smoke-free days.</p>
+        </li>
+        <li class="cbx__card" data-fade>
+          <span class="cbx__n">03</span>
+          <h3>CONTRAST</h3>
+          <div class="cbx__swap"><s>2.3:1</s><i aria-hidden="true">→</i><b>AA ✓</b></div>
+          <p>Light text on aqua was hard to read. Dark teal text and filled buttons now pass WCAG.</p>
+        </li>
+        <li class="cbx__card" data-fade>
+          <span class="cbx__n">04</span>
+          <h3>HEALTH DATA</h3>
+          <div class="cbx__swap"><s>No source</s><i aria-hidden="true">→</i><b>Source + tip</b></div>
+          <p>Numbers like “86% lungs cleansing” felt made up. Every metric now shows where it comes from.</p>
+        </li>
       </ol>
 
       <p class="cbt-goalline" data-fade><b>NEXT</b> A think-aloud test with 5 people. Ready to ship when 4 of 5 get craving help and find their progress without hints.</p>
@@ -539,11 +559,11 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="lines.js?v=1796942282"></script>
-  <script src="wipe.js?v=1796942282"></script>
-  <script src="case.js?v=1796942282"></script>
-  <script src="smokefx.js?v=1796942282"></script>
-  <script src="bookfx.js?v=1796942282"></script>
-  <script src="planefx.js?v=1796942282"></script>
+  <script src="lines.js?v=1796942568"></script>
+  <script src="wipe.js?v=1796942568"></script>
+  <script src="case.js?v=1796942568"></script>
+  <script src="smokefx.js?v=1796942568"></script>
+  <script src="bookfx.js?v=1796942568"></script>
+  <script src="planefx.js?v=1796942568"></script>
 </body>
 </html>

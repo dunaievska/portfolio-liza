@@ -768,3 +768,25 @@ canvas.cs-hero__wave { opacity: 0.75; }
   .cbt-short .cbt-status { grid-template-columns: 1fr; }
   .cbt-goalline { padding: 16px; border-radius: 14px; }
 }
+/* testing: found → changed cards */
+.cbx { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(16 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.cbx__card { position: relative; overflow: hidden; padding: calc(30 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)); border: 1px solid rgba(143, 240, 214, 0.18); border-radius: calc(22 * var(--u)); background: linear-gradient(160deg, rgba(143, 240, 214, 0.09), rgba(143, 240, 214, 0.02) 60%); transition: transform 0.5s var(--ease-out), border-color 0.5s, background 0.5s; }
+.cbx__card::after { content: ""; position: absolute; right: -30%; top: -50%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(47, 199, 157, 0.28), transparent 65%); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.cbx__card:hover { transform: translateY(-4px); border-color: rgba(143, 240, 214, 0.45); }
+.cbx__card:hover::after { opacity: 1; }
+.cbx__n { position: absolute; top: calc(22 * var(--u)); right: calc(28 * var(--u)); font-size: max(40px, calc(72 * var(--u))); line-height: 1; color: rgba(143, 240, 214, 0.14); }
+.cbx__card h3 { margin: 0; font-weight: 400; font-size: max(14px, calc(18 * var(--u))); letter-spacing: 0.06em; color: #8ff0d6; }
+.cbx__swap { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--u)); margin: calc(22 * var(--u)) 0 0; }
+.cbx__swap s { padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: 999px; background: rgba(255, 107, 107, 0.12); color: #ff9b9b; font-family: var(--sans); font-size: max(14px, calc(18 * var(--u))); text-decoration-thickness: 2px; }
+.cbx__swap i { font-style: normal; font-size: max(20px, calc(30 * var(--u))); color: rgba(255, 255, 255, 0.5); }
+.cbx__swap b { font-weight: 400; font-size: max(32px, calc(58 * var(--u))); line-height: 1; color: #fff; text-shadow: 0 0 30px rgba(47, 199, 157, 0.55); }
+.cbx__card p { margin: calc(20 * var(--u)) 0 0; max-width: 34em; font-family: var(--sans); font-size: max(14px, calc(17 * var(--u))); line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 767px) {
+  .cbx { grid-template-columns: 1fr; gap: 10px; }
+  .cbx__card { padding: 20px 18px 22px; border-radius: 16px; }
+  .cbx__n { top: 14px; right: 16px; }
+  .cbx__swap { gap: 10px; margin-top: 14px; }
+  .cbx__swap s { padding: 5px 12px; }
+  .cbx__card p { margin-top: 12px; }
+}
+@media (hover: none) { .cbx__card:hover { transform: none; } }
