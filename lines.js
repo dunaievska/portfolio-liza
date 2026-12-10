@@ -118,7 +118,7 @@ window.HeroLines = function (canvas, host, opts) {
     ctx.lineJoin = "round";
 
     // the cursor opens a small round window in the lines (screen px)
-    const RAD = Math.max(30, 56 * Math.min(sx, sy)), PAD = RAD * 0.6;
+    const RAD = Math.max(16, 30 * Math.min(sx, sy)), WID = RAD * 0.85, FALL = RAD * 1.3;
     const mx = mouse.x * sx, my = (mouse.y - Y0) * sy;
     const lens = mouse.power > 0.01;
     if (PX.length < sampleXs.length) { PX = new Float32Array(sampleXs.length); PY = new Float32Array(sampleXs.length); }
@@ -151,14 +151,12 @@ window.HeroLines = function (canvas, host, opts) {
         let px = PX[k], py = PY[k];
         if (lens) {
           const rx = px - mx, ry = py - my;
-          const u = rx * tx + ry * ty, Ho2 = (RAD + PAD) * (RAD + PAD) - u * u;
-          if (Ho2 > 0) {
-            const Ho = Math.sqrt(Ho2), H = Math.sqrt(Math.max(0, RAD * RAD - u * u));
+          const u = (rx * tx + ry * ty) / WID;
+          if (u > -3 && u < 3) {
+            // a soft bell instead of a hard circle: no corners where the lines leave it
             const a = side * (-rx * ty + ry * tx);
-            if (a < Ho) {
-              const push = (H + Math.max(0, a) * (Ho - H) / Ho - a) * side * mouse.power;
-              px += -ty * push; py += tx * push;
-            }
+            const push = RAD * Math.exp(-u * u) * Math.exp(-Math.max(0, a) / FALL) * side * mouse.power;
+            px += -ty * push; py += tx * push;
           }
         }
         if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
