@@ -514,12 +514,7 @@
   /* ------------------------------------------------------------------
    * Skills: list rows fade up
    * ------------------------------------------------------------------ */
-  $$(".skill-list").forEach((list) =>
-    gsap.from(list.children, {
-      autoAlpha: 0, y: 18, stagger: 0.03, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: list, start: "top 88%" },
-    })
-  );
+  // skill lists stay static
 
   /* ------------------------------------------------------------------
    * Footer: rises from beneath, LET'S TALK assembles with the scroll
