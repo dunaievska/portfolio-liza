@@ -744,3 +744,12 @@ button.card__media { width: 100%; padding: 0; border: 0; font: inherit; color: i
 .zoom__close { position: absolute; top: 22px; right: 28px; color: #fff; font-size: 18px; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.4s; }
 .zoom.is-open .zoom__close { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .zoom, .zoom__img { transition: none; } }
+/* About: photo, text and highlights centred against each other */
+@media (min-width: 768px) {
+  .about__grid { align-items: center; }
+  .about__photo { width: 100%; align-self: center; transform-origin: 50% 50%; }
+  .about__photo:hover, .about__photo.is-big { transform: scale(1.35); }
+  .about__text { margin-top: 0; }
+  .about__text p:last-child { margin-bottom: 0; }
+  .stat:last-child { padding-bottom: calc(18 * var(--u)); }
+}
